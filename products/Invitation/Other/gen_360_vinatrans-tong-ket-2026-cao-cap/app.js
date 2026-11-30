@@ -190,7 +190,7 @@
         var key = CFG.rsvpKey || 'vinatrans360_rsvp';
         var choice = $('#rsvpChoice'), form = $('#rsvpForm'), card = $('#confirmCard');
         var btnYes = $('#btnAttend'), btnNo = $('#btnDecline');
-        var formChoice = $('#formChoiceText'), out = $('#formMsg');
+        var out = $('#formMsg');
         var badge = $('#confirmBadge'), cName = $('#confirmName'), cNote = $('#confirmNote');
         if (!choice || !form || !card) return;
 
@@ -221,10 +221,6 @@
             choice.hidden = true;
             card.hidden = true;
             form.hidden = false;
-            formChoice.textContent = attend
-                ? 'Bạn đã chọn: Tham gia hội nghị'
-                : 'Bạn đã chọn: Không tham gia';
-            formChoice.className = 'form-choice ' + (attend ? 'yes' : 'no');
             if (attend) { btnYes.classList.add('selected-yes'); btnNo.classList.remove('selected-no'); }
             else { btnNo.classList.add('selected-no'); btnYes.classList.remove('selected-yes'); }
             out.textContent = '';
