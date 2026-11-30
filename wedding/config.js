@@ -352,11 +352,11 @@ var WEDDING = {
         description: 'Trân trọng kính mời dự tiệc mừng — 11:30 Chủ nhật 03/01/2027 tại Nhà hàng Cường Vy — Sảnh Vita, 234 Hoàng Văn Thụ, P1 Bảo Lộc, Lâm Đồng',
         image: '../../products/Invitation/Wedding/khach_viet-anh-thao-vy/og-cover.jpg',
     },
-    // Gia Nghĩa - Mỹ Phương — job-gia-nghia-my-phuong (bản gốc SunWedding trinh-ngoc-test — file zip user gửi 30/11)
-    'gia-nghia-my-phuong': {
-        src: '../../products/Invitation/Wedding/khach_gia-nghia-my-phuong/index.html',
+    // Hồng Điệp - Lương Nguyên — job-gia-nghia-my-phuong (bản gốc SunWedding trinh-ngoc-test — file zip user gửi 30/11)
+    'hong-diep-luong-nguyen': {
+        src: '../../products/Invitation/Wedding/khach_hong-diep-luong-nguyen/index.html',
         title: 'Võ Lương Nguyên & Nguyễn Thị Hồng Điệp — Thiệp Cưới',
         description: 'Trân trọng kính mời dự Lễ Vu Quy — 08:00 Chủ nhật 27/12/2026 và tiệc chung vui 16:30 Thứ Bảy 26/12/2026 tại Tư Gia, Thạnh Lộc, An Giang',
-        image: '../../products/Invitation/Wedding/khach_gia-nghia-my-phuong/og-cover.jpg',
+        image: '../../products/Invitation/Wedding/khach_hong-diep-luong-nguyen/og-cover.jpg',
     },
 };
