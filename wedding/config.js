@@ -355,8 +355,8 @@ var WEDDING = {
     // Gia Nghĩa - Mỹ Phương — job-gia-nghia-my-phuong (bản gốc SunWedding trinh-ngoc-test — file zip user gửi 30/11)
     'gia-nghia-my-phuong': {
         src: '../../products/Invitation/Wedding/khach_gia-nghia-my-phuong/index.html',
-        title: 'Võ Gia Nghĩa & Nguyễn Mỹ Phương — Thiệp Cưới',
-        description: 'Trân trọng kính mời dự Lễ Thành Hôn — 9:40 Chủ nhật 27/12/2026 tại Tư Gia; tiệc 17:30 tại Nhà hàng Cánh Buồm, Rạch Giá, An Giang',
+        title: 'Võ Lương Nguyên & Nguyễn Thị Hồng Điệp — Thiệp Cưới',
+        description: 'Trân trọng kính mời dự Lễ Vu Quy — 08:00 Chủ nhật 27/12/2026 và tiệc chung vui 16:30 Thứ Bảy 26/12/2026 tại Tư Gia, Thạnh Lộc, An Giang',
         image: '../../products/Invitation/Wedding/khach_gia-nghia-my-phuong/og-cover.jpg',
     },
 };
