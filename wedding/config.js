@@ -357,6 +357,6 @@ var WEDDING = {
         src: '../../products/Invitation/Wedding/khach_hong-diep-luong-nguyen/index.html',
         title: 'Võ Lương Nguyên & Nguyễn Thị Hồng Điệp — Thiệp Cưới',
         description: 'Trân trọng kính mời dự Lễ Vu Quy — 08:00 Chủ nhật 27/12/2026 và tiệc chung vui 16:30 Thứ Bảy 26/12/2026 tại Tư Gia, Thạnh Lộc, An Giang',
-        image: '../../products/Invitation/Wedding/khach_hong-diep-luong-nguyen/og-cover.jpg',
+        image: '../../products/Invitation/Wedding/khach_hong-diep-luong-nguyen/og-cover.jpg?v=2',
     },
 };
