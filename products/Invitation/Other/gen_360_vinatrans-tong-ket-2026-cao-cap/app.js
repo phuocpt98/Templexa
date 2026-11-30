@@ -25,6 +25,7 @@
 
     /* ---------- Tên khách ---------- */
     var guestName = 'Quý khách';
+    var guestPos = ''; // chức vụ từ ?chucvu= — gửi kèm phản hồi lên Sheet (cột D)
     (function () {
         var q = new URLSearchParams(location.search);
         var raw = q.get('ten') || q.get('to') || q.get('name');
@@ -74,6 +75,7 @@
             if (t) title = t.slice(0, 100);
         }
         if (title) {
+            guestPos = title;
             $$('.guest-position').forEach(function (el) { el.textContent = title; });
         } else {
             $$('.guest-title').forEach(function (el) { el.style.display = 'none'; });
@@ -188,6 +190,7 @@
     /* ---------- Xác nhận tham dự (localStorage) ---------- */
     (function () {
         var key = CFG.rsvpKey || 'vinatrans360_rsvp';
+        var SHEET_ID = 'khach_53'; // tab phản hồi trong file 'data thiệp cưới'
         var choice = $('#rsvpChoice'), form = $('#rsvpForm'), card = $('#confirmCard');
         var btnYes = $('#btnAttend'), btnNo = $('#btnDecline');
         var out = $('#formMsg');
@@ -262,8 +265,20 @@
             state.name = name;
             state.phone = $('#wPhone').value.trim();
             state.note = $('#wMsg').value.trim();
-            // Demo: chỉ lưu local — bản production sẽ nối Google Sheet tại đây.
+            // Lưu local (bản sao) + gửi lên Google Sheet (tab khach_53).
             saveStored();
+            if (window.sheetsAPI) {
+                var now = new Date();
+                var time = now.getDate() + '/' + (now.getMonth() + 1) + '/' + now.getFullYear() + ' ' + now.getHours() + ':' + String(now.getMinutes()).padStart(2, '0');
+                sheetsAPI.post(SHEET_ID, {
+                    A: state.name,
+                    B: state.phone,
+                    C: state.attend ? 'Tham dự' : 'Không tham dự',
+                    D: guestPos,
+                    E: state.note,
+                    F: time
+                }).catch(function () { /* đã lưu local, không chặn thẻ xác nhận */ });
+            }
             showConfirm();
         });
 
