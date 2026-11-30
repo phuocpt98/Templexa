@@ -352,7 +352,7 @@ var WEDDING = {
         description: 'Trân trọng kính mời dự tiệc mừng — 11:30 Chủ nhật 03/01/2027 tại Nhà hàng Cường Vy — Sảnh Vita, 234 Hoàng Văn Thụ, P1 Bảo Lộc, Lâm Đồng',
         image: '../../products/Invitation/Wedding/khach_viet-anh-thao-vy/og-cover.jpg',
     },
-    // Gia Nghĩa - Mỹ Phương — job-gia-nghia-my-phuong (mẫu SunWedding 362 — Phong Bì Hồng, clone gen_362)
+    // Gia Nghĩa - Mỹ Phương — job-gia-nghia-my-phuong (bản gốc SunWedding trinh-ngoc-test — file zip user gửi 30/11)
     'gia-nghia-my-phuong': {
         src: '../../products/Invitation/Wedding/khach_gia-nghia-my-phuong/index.html',
         title: 'Võ Gia Nghĩa & Nguyễn Mỹ Phương — Thiệp Cưới',
