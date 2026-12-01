@@ -359,4 +359,11 @@ var WEDDING = {
         description: 'Trân trọng kính mời dự Lễ Vu Quy — 08:00 Chủ nhật 27/12/2026 và tiệc chung vui 16:30 Thứ Bảy 26/12/2026 tại Tư Gia, Thạnh Lộc, An Giang',
         image: '../../products/Invitation/Wedding/khach_hong-diep-luong-nguyen/og-cover.jpg?v=3',
     },
+    // Minh Tuấn - Trần Thương — job-minh-tuan-tran-thuong (mẫu 271, Navy Pearl Song Hỷ)
+    'minh-tuan-tran-thuong': {
+        src: '../../products/Invitation/Wedding/khach_minh-tuan-tran-thuong/index.html',
+        title: 'Minh Tuấn & Trần Thương — Thiệp Cưới',
+        description: 'Trân trọng kính mời dự Tiệc Cưới — 16:00 Thứ Bảy 02/01/2027 tại thôn Tiên Kha, Phúc Thịnh, Hà Nội',
+        image: '../../products/Invitation/Wedding/khach_minh-tuan-tran-thuong/og-cover.jpg',
+    },
 };
