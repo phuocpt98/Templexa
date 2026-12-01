@@ -167,10 +167,10 @@ section{position:relative;overflow:hidden}
 .pola-a{top:0;right:0;width:60%;transform:rotate(2.6deg);z-index:2}
 .pola-b{bottom:0;left:0;width:58%;transform:rotate(-3.4deg);z-index:1}
 .role{position:absolute;z-index:3}
-.role-lbl{font-family:var(--font-script);font-size:clamp(1.55rem,7vw,2.1rem);
+.role-lbl{font-family:var(--font-script);font-size:clamp(1.25rem,5.4vw,1.55rem);
   color:var(--navy-soft);line-height:1}
 .role-name{font-family:var(--font-display);font-weight:500;
-  font-size:clamp(1.25rem,5.6vw,1.7rem);letter-spacing:.09em;text-transform:uppercase;
+  font-size:clamp(1rem,4.2vw,1.2rem);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
   color:var(--navy);margin-top:-.1em}
 .role-a{top:1%;left:0;text-align:left}
 .role-b{bottom:12%;right:0;text-align:right}
@@ -311,7 +311,7 @@ section{position:relative;overflow:hidden}
   opacity:.85}
 .strip::before{top:0}.strip::after{bottom:0}
 .strip-track{display:flex;gap:6px;animation:slide 34s linear infinite;width:max-content}
-.strip-track img{width:118px;height:88px;object-fit:cover;object-position:center 20%;flex:0 0 auto}
+.strip-track img{width:118px;height:88px;object-fit:cover;object-position:center 20%;flex:0 0 auto;background:var(--navy)}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ══════════════════════════════════════════════
@@ -474,6 +474,10 @@ textarea.field{resize:vertical;min-height:74px}
   .strip-track img{width:98px;height:74px}
   .floating-wishes-box{padding-left:64px}
 }
+/* Dải phim: màn hình nhỏ thì 4 ảnh vừa trọn khung (không bị cắt ảnh thứ 4) */
+@media (max-width:520px){
+  .strip-track img{width:calc((100vw - 24px)/4);height:calc((100vw - 24px)/4*0.75)}
+}
 @media (min-width:481px){
   body{background-color:#E6E1D6}
   .card-frame{margin:0 auto;min-height:100svh}
@@ -558,7 +562,7 @@ textarea.field{resize:vertical;min-height:74px}
       <div class="divider"></div>
       <div>
         <h4>Nhà Gái</h4>
-        <p>Bà Hoàng Thị Thuỷ</p>
+        <p>&nbsp;<br>Bà Hoàng Thị Thuỷ</p>
       </div>
     </div>
 
@@ -827,10 +831,10 @@ textarea.field{resize:vertical;min-height:74px}
   function buildGalleries() {
     var track = document.getElementById('stripTrack');
     if (track) {
-      // nhân đôi để cuộn liền mạch
+      // nhân đôi để cuộn liền mạch — tải ngay (eager) để ảnh không hiện ô xám khi cuộn tới
       PHOTOS.concat(PHOTOS).forEach(function (src) {
         var im = new Image();
-        im.src = src; im.alt = ''; im.loading = 'lazy';
+        im.src = src; im.alt = ''; im.loading = 'eager';
         track.appendChild(im);
       });
     }
