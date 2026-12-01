@@ -1370,7 +1370,7 @@ const PRODUCTS = [
         thumbnail: './products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/og-cover.jpg',
         mobileView: './products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/open.webp',
         path: './products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/',
-        demoUrl: './products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/index.html?v=1',
+        demoUrl: './products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/index.html?v=2',
         variants: [],
         features: [
             'Nền caro màu nước vẽ tay, dải ảnh 4 tấm viền đen nghiêng, bánh sinh nhật vẽ tay',
