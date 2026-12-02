@@ -89,6 +89,9 @@ h2 small{font-size:13px;color:var(--muted);font-weight:400}
 .progress > div{height:100%;background:var(--gold);width:0%}
 .status{font-size:13px;color:var(--muted);margin-top:8px;min-height:18px}
 .status.err{color:var(--red)}
+.dl-card{display:none;margin-top:10px;border:1px solid var(--gold);background:#fff8e1;border-radius:12px;padding:12px 14px;align-items:center;gap:12px;flex-wrap:wrap}
+.dl-card.show{display:flex}
+.dl-card b{color:var(--navy)}
 .notes{font-size:13px;color:var(--muted);margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
 .notes li{margin-bottom:6px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
@@ -120,6 +123,7 @@ h2 small{font-size:13px;color:var(--muted);font-weight:400}
 </div>
 <div class="progress" id="progressWrap"><div id="progressBar"></div></div>
 <div class="status" id="status"></div>
+<div id="downloadArea"></div>
 
 <div class="layout">
   <div class="mix-main">
@@ -148,7 +152,7 @@ h2 small{font-size:13px;color:var(--muted);font-weight:400}
   <b>Lưu ý:</b>
   <ul>
     <li><b>Nhạc YouTube:</b> trình duyệt không tải trực tiếp từ YouTube được — bạn gửi link YouTube cho mình, mình tải file MP3 về rồi đưa vào kho (đã có sẵn luồng yt-mp3). Sau đó bạn mở trang này là thấy bài mới trong thư viện.</li>
-    <li><b>Xuất MP3:</b> mọi xử lý chạy ngay trên trình duyệt của bạn (không gửi nhạc lên server), chất lượng 128kbps stereo. Bản ghép dài thì lúc xuất chờ vài giây.</li>
+    <li><b>Xuất MP3:</b> mọi xử lý chạy ngay trên trình duyệt của bạn (không gửi nhạc lên server), chất lượng 128kbps stereo. Bản ghép dài thì lúc xuất chờ vài giây. Sau khi xuất xong sẽ hiện nút <b>“Tải file MP3”</b> ngay dưới thanh công cụ — nếu file chưa tự tải xuống (thường gặp trên điện thoại), bấm vào nút đó là được.</li>
     <li><b>Project:</b> trang tự lưu bản ghép vào trình duyệt này; nút <b>Lưu project</b> tải file .json để gửi kèm, <b>Mở project</b> để mở lại đúng bản ghép đó (nhạc đã tải lên thì cần tải lại file).</li>
     <li><b>Gửi yêu cầu:</b> nút <b>Sao chép yêu cầu gửi Muse</b> sẽ copy toàn bộ danh sách đoạn + thời gian cắt + âm lượng — bạn dán vào chat là mình làm theo đúng y vậy.</li>
   </ul>
@@ -582,14 +586,33 @@ $('#btnExport').addEventListener('click', async ()=>{
     }
     const tail = enc.flush(); if(tail.length) chunks.push(new Int8Array(tail));
     const blob = new Blob(chunks, {type:'audio/mpeg'});
+    const url = URL.createObjectURL(blob);
+    const fname = name+'.mp3';
+    // Tải tự động: gắn thẻ a vào trang trước khi bấm — một số trình duyệt
+    // trên điện thoại bỏ qua cú bấm từ thẻ a chưa gắn vào trang.
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = name+'.mp3'; a.click();
-    setTimeout(()=>URL.revokeObjectURL(a.href), 5000);
+    a.href = url; a.download = fname; a.style.display='none';
+    document.body.appendChild(a); a.click(); a.remove();
+    // Nút tải hiển thị rõ: nếu trình duyệt chặn tải tự động thì bấm vào đây.
+    showDownloadLink(url, fname, blob.size, total);
     showProgress(1, true); setTimeout(()=>showProgress(0,false), 800);
-    setStatus('Đã xuất: '+name+'.mp3 ('+fmt(total)+', '+(blob.size/1048576).toFixed(1)+' MB).');
+    setStatus('Đã xuất xong: '+fname+' ('+fmt(total)+', '+(blob.size/1048576).toFixed(1)+' MB). Nếu file chưa tự tải xuống, bấm nút “Tải file MP3” ngay bên dưới.');
     toast('Đã xuất file MP3 xong.');
   }catch(e){ showProgress(0,false); setStatus('Xuất file lỗi: '+e.message, true); }
 });
+
+/* ---- Hiển thị nút tải file rõ ràng sau khi xuất xong ---- */
+let lastDlUrl = null;
+function showDownloadLink(url, fname, size, total){
+  if(lastDlUrl) URL.revokeObjectURL(lastDlUrl);
+  lastDlUrl = url;
+  const el = document.getElementById('downloadArea');
+  el.innerHTML = '<div class="dl-card show"><span>🎵 <b>'+esc(fname)+'</b> · '+fmt(total)+' · '+(size/1048576).toFixed(1)+' MB</span>'+
+    '<a class="btn gold" href="'+url+'" download="'+esc(fname)+'">⬇ Tải file MP3</a>'+
+    '<button class="btn" id="btnOpenAudio">Mở nghe thử</button></div>';
+  const openBtn = document.getElementById('btnOpenAudio');
+  if(openBtn) openBtn.onclick = ()=>window.open(url, '_blank');
+}
 
 /* ================= Project: lưu / mở / copy yêu cầu ================= */
 function projectJSON(){
