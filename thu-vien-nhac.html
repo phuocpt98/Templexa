@@ -15,7 +15,7 @@
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
 a{color:var(--gold)}
-.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 80px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 80px}
 header{margin-bottom:18px}
 header h1{margin:0;font-size:26px;color:var(--navy)}
 header h1 span{color:var(--gold)}
@@ -32,6 +32,15 @@ header p a{color:var(--muted)}
 .btn.playing{background:var(--green);color:#fff;border-color:var(--green)}
 h2{font-size:18px;color:var(--navy);margin:26px 0 10px}
 h2 small{font-size:13px;color:var(--muted);font-weight:400}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start;margin-top:18px}
+.layout h2{margin-top:8px}
+.lib-aside{position:sticky;top:66px}
+.lib-aside .liblist{max-height:calc(100vh - 340px);min-height:280px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .lib-aside{position:static}
+  .lib-aside .liblist{max-height:420px}
+}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
 .searchrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .searchrow input[type=text]{flex:1 1 220px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;background:#fff}
@@ -112,23 +121,28 @@ h2 small{font-size:13px;color:var(--muted);font-weight:400}
 <div class="progress" id="progressWrap"><div id="progressBar"></div></div>
 <div class="status" id="status"></div>
 
-<h2>1 · Thư viện nhạc <small id="libCount"></small></h2>
-<div class="card">
-  <div class="searchrow">
-    <input type="text" id="libSearch" placeholder="Tìm tên bài… (vd: mot doi, perfect, le duong)">
-    <div class="chips" id="genreChips"></div>
+<div class="layout">
+  <div class="mix-main">
+    <h2>1 · Bản ghép <small>kéo thả để đổi thứ tự · kéo trên sóng nhạc để cắt đoạn · kéo thanh vàng để chỉnh âm lượng</small></h2>
+    <div class="total" id="totalInfo">Chưa có đoạn nào — bấm <b>+ Thêm</b> ở thư viện bên phải để đưa nhạc vào bản ghép.</div>
+    <div id="segList"></div>
   </div>
-  <div class="liblist" id="libList"><div class="empty">Đang tải danh sách nhạc…</div></div>
-  <div class="upload" id="uploadZone">
-    <b>+ Thêm nhạc của bạn</b> — kéo thả file MP3 vào đây, hoặc bấm để chọn file.<br>
-    <span style="font-size:12px">Nhạc tải lên chỉ lưu trong trình duyệt này (đóng tab là mất) — muốn đưa vào kho chung thì gửi file cho mình.</span>
-    <input type="file" id="uploadInput" accept="audio/*,.mp3" multiple hidden>
-  </div>
+  <aside class="lib-aside">
+    <h2>2 · Thư viện nhạc <small id="libCount"></small></h2>
+    <div class="card">
+      <div class="searchrow">
+        <input type="text" id="libSearch" placeholder="Tìm tên bài hát… (vd: mot doi, perfect, le duong)">
+        <div class="chips" id="genreChips"></div>
+      </div>
+      <div class="liblist" id="libList"><div class="empty">Đang tải danh sách nhạc…</div></div>
+      <div class="upload" id="uploadZone">
+        <b>+ Thêm nhạc của bạn</b> — kéo thả file MP3 vào đây, hoặc bấm để chọn file.<br>
+        <span style="font-size:12px">Nhạc tải lên chỉ lưu trong trình duyệt này (đóng tab là mất) — muốn đưa vào kho chung thì gửi file cho mình.</span>
+        <input type="file" id="uploadInput" accept="audio/*,.mp3" multiple hidden>
+      </div>
+    </div>
+  </aside>
 </div>
-
-<h2>2 · Bản ghép <small>kéo thả để đổi thứ tự · kéo trên sóng nhạc để cắt đoạn · kéo thanh vàng để chỉnh âm lượng</small></h2>
-<div class="total" id="totalInfo">Chưa có đoạn nào — bấm <b>+ Thêm</b> ở thư viện để đưa nhạc vào bản ghép.</div>
-<div id="segList"></div>
 
 <div class="notes">
   <b>Lưu ý:</b>
@@ -305,7 +319,7 @@ function renderSegments(){
   const total = totalDuration();
   $('#totalInfo').innerHTML = segments.length
     ? 'Bản ghép: <b>'+segments.length+' đoạn</b> · tổng thời lượng <b>'+fmt(total)+'</b> ('+fmt1(total)+' giây)'
-    : 'Chưa có đoạn nào — bấm <b>+ Thêm</b> ở thư viện để đưa nhạc vào bản ghép.';
+    : 'Chưa có đoạn nào — bấm <b>+ Thêm</b> ở thư viện bên phải để đưa nhạc vào bản ghép.';
   $('#btnExport').disabled = !segments.length;
   $('#btnPreviewMix').disabled = !segments.length;
   list.innerHTML = segments.map((s,i)=>
