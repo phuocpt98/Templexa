@@ -49,6 +49,30 @@
         if (input && guestName !== 'Quý khách') input.value = guestName;
     })();
 
+    /* ---------- Tên khách dài: tự thu nhỏ để vừa 1 dòng ----------
+       Chỉ thu khi tên tràn khỏi khung (tên ngắn giữ nguyên cỡ chữ).
+       Chạy sau khi gán tên, khi font đã tải xong và khi đổi cỡ màn hình. ---------- */
+    function fitGuestNames() {
+        $$('.guest-name').forEach(function (el) {
+            el.style.fontSize = '';
+            el.style.whiteSpace = '';
+            var cs = getComputedStyle(el);
+            var avail = (cs.display === 'inline' && el.parentElement) ? el.parentElement.clientWidth : el.clientWidth;
+            if (!avail) return;
+            el.style.whiteSpace = 'nowrap';
+            var w = el.scrollWidth;
+            if (w > avail) {
+                var size = parseFloat(cs.fontSize);
+                var next = Math.max(size * avail / w * 0.98, size * 0.55);
+                el.style.fontSize = next + 'px';
+            }
+        });
+    }
+    fitGuestNames();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGuestNames);
+    var _fitT;
+    window.addEventListener('resize', function () { clearTimeout(_fitT); _fitT = setTimeout(fitGuestNames, 150); });
+
     /* ---------- Mã khách: VIN-XXXX theo tên (djb2, giống mẫu 359) ----------
        Mã hiển thị dưới mã QR ở mục check-in và ở thẻ xác nhận sau khi
        khách đã xác nhận tham gia. ---------- */
