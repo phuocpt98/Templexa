@@ -137,7 +137,6 @@
             env.classList.add('done');
             document.body.classList.remove('locked');
         }, 2400);
-        setTimeout(startConfetti, 2800);
     }
     if (env) {
         env.addEventListener('click', openEnvelope);
@@ -162,31 +161,6 @@
         revealEls.forEach(function (el) { io.observe(el); });
     } else {
         revealEls.forEach(function (el) { el.classList.add('in'); });
-    }
-
-    /* ---------- Hạt vàng bay nhẹ ---------- */
-    var confettiTimer = null;
-    function startConfetti() {
-        if (reduce || confettiTimer || navigator.webdriver) return;
-        var box = $('#confetti');
-        if (!box) return;
-        var spawn = function () {
-            if (document.hidden) return;
-            var b = document.createElement('span');
-            b.className = 'confetti-bit' + (Math.random() < 0.45 ? ' dot' : '');
-            var t = 10 + Math.random() * 8;
-            b.style.left = (Math.random() * 100) + '%';
-            b.style.setProperty('--s', (5 + Math.random() * 7).toFixed(1) + 'px');
-            b.style.setProperty('--t', t.toFixed(1) + 's');
-            b.style.setProperty('--sw', (2.5 + Math.random() * 2.5).toFixed(1) + 's');
-            b.style.setProperty('--dx', (Math.random() * 120 - 60).toFixed(0) + 'px');
-            b.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
-            b.style.opacity = (0.5 + Math.random() * 0.45).toFixed(2);
-            box.appendChild(b);
-            setTimeout(function () { b.remove(); }, t * 1000 + 200);
-        };
-        for (var i = 0; i < 5; i++) setTimeout(spawn, i * 400);
-        confettiTimer = setInterval(spawn, 1100);
     }
 
     /* ---------- Đếm ngược ---------- */
