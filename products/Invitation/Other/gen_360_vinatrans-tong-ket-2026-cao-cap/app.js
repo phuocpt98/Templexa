@@ -2,7 +2,7 @@
    Vinatrans — Hội nghị Tổng kết 2026 (gen_360)
    - Tên khách ?ten= / ?to= / ?name=, giải mã lặp (tối đa 5 lần)
    - Phong bì bấm để mở, reveal khi cuộn, hạt vàng bay nhẹ
-   - Đếm ngược tới 2026-12-22T09:00:00+07:00
+   - Đếm ngược tới 2026-12-22T11:30:00+07:00
    - Mã QR check-in: tạo từ api.qrserver.com với URL thiệp hiện tại
      (kèm ?ten=...); chỉ hiện ở thẻ xác nhận sau khi khách đã xác nhận
      (để đối chiếu tại sự kiện), không dùng để mở mục xác nhận.
