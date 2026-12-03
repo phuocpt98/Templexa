@@ -1,0 +1,140 @@
+/* Trang chiếu slide ảnh cưới (xem-slide.php) — dùng chung khung show.css (nút, gợi ý, logo, nhạc),
+   chỉ đổi những chỗ cần cho nền sáng của slide ảnh. Cảnh vẽ trên canvas nên không có CSS riêng cho nội dung. */
+
+html,
+body.photo-show {
+  background: #f6efe5;
+}
+
+.photo-stage {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Logo sáng trên nền sáng: đặt trong viên thuốc tối mờ (video tải về vẽ y hệt — photo-player.js drawBrand) */
+.photo-show .brand-mark {
+  padding: .55em .9em;
+  border-radius: 999px;
+  background: rgba(38, 28, 22, .5);
+  color: #f4ede4;
+  text-shadow: none;
+  opacity: .85;
+}
+
+.photo-show .brand-mark span { border-left-color: rgba(255, 255, 255, .35); }
+
+.photo-show .hint,
+.photo-show .music-hint {
+  background: rgba(38, 28, 22, .66);
+  color: #f6efe6;
+}
+
+.photo-loading {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(38, 28, 22, .62);
+  color: #f6efe6;
+  font: 14px/1.4 "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  transform: translate(-50%, -50%);
+  transition: opacity .5s;
+  pointer-events: none;
+}
+
+.is-ready .photo-loading { opacity: 0; }
+
+.photo-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, .35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: photo-spin .9s linear infinite;
+}
+
+@keyframes photo-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-spinner { animation-duration: 2.4s; }
+}
+
+/* Logo riêng của gói Pro: không phải link nên không có con trỏ bàn tay, và có thể chỉ có chữ hoặc chỉ có ảnh */
+.brand-mark--own { cursor: default; pointer-events: none; }
+.brand-mark--own img:only-child { margin: 0; }
+
+/* ── xem-mau.php: xem thử mẫu không cần đăng nhập (2026-11-06) ──
+   Thanh trên LUÔN hiện (không mờ theo .is-idle) vì đây là chỗ bấm "Dùng mẫu này". */
+.try-bar {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 5px 5px 5px 6px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 999px;
+  background: rgba(14, 16, 28, .66);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: #eef1fb;
+  font: 500 14px/1.2 "Be Vietnam Pro", system-ui, sans-serif;
+  transform: translateX(-50%);
+}
+.try-back,
+.try-use {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s, filter .2s;
+}
+.try-back { padding-left: 8px; color: #dfe5f7; }
+.try-back:hover, .try-back:focus-visible { background: rgba(255, 255, 255, .1); }
+.try-back svg { width: 18px; height: 18px; }
+.try-use { background: linear-gradient(135deg, #fd8e86, #f25f8b); color: #fff; font-weight: 600; }
+.try-use:hover, .try-use:focus-visible { filter: brightness(1.08); }
+.try-name { overflow: hidden; min-width: 0; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+.try-kicker { color: rgba(223, 229, 247, .65); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; }
+.try-name strong { font-weight: 600; }
+.try-note {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 5;
+  max-width: min(420px, calc(100vw - 260px));
+  margin: 0;
+  color: rgba(238, 241, 251, .72);
+  font: 400 12.5px/1.45 "Be Vietnam Pro", system-ui, sans-serif;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  transition: opacity .45s ease;
+}
+.is-idle .try-note { opacity: 0; }
+.is-fullscreen .try-bar { opacity: .35; transition: opacity .3s; }
+.is-fullscreen .try-bar:hover, .is-fullscreen .try-bar:focus-within { opacity: 1; }
+@media (max-width: 560px) {
+  .try-bar { gap: 4px; font-size: 13px; }
+  .try-back span, .try-kicker { display: none; }
+  .try-back { padding: 0 6px; }
+  .try-use { padding: 0 12px; }
+  .try-note { display: none; }
+}
