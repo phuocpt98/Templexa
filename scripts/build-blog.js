@@ -333,9 +333,9 @@ function headerHtml(rel, active) {
                 <ul class="nav-menu">
                     <li><a href="${rel}"${a('home')}>Trang chủ</a></li>
                     <li><a href="${rel}thiep-online.html"${a('thiep')}>Mẫu thiệp</a></li>
-                    <li><a href="${rel}xem-ngay-cuoi-dep.html"${a('xem-ngay')}>Ngày cưới</a></li>
-                    <li><a href="${rel}tao-loi-nhan.html"${a('loi-nhan')}>Lời nhắn</a></li>
-                    <li><a href="${rel}blogs/index.html"${a('blogs')}>Blogs</a></li>
+                    <li><a href="${rel}slide-cuoi.html"${a('slide')}>Slide/Video</a></li>
+                    <li><a href="${rel}nhac-cuoi.html"${a('nhac')}>Nhạc cưới</a></li>
+                    <li><a href="${rel}blogs/index.html"${a('blogs')}>Blog</a></li>
                     <li><a href="${rel}tien-ich.html"${a('tien-ich')}>Tiện ích</a></li>
                     <li><a href="${rel}contact.html"${a('contact')}>Dịch vụ</a></li>
                 </ul>

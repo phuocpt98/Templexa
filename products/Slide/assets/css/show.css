@@ -1,0 +1,479 @@
+/* Trang trình chiếu (chieu.php) — khung chung cho mọi mẫu.
+   Kiểu chữ và màu riêng của từng mẫu nằm trong templates/<id>/template.css */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+}
+
+body.show {
+  /* Đơn vị kích thước chữ: theo chiều ngang, nhưng không vượt quá chiều cao (màn siêu rộng / LED) */
+  --u: min(1vw, 1.78vh);
+  -webkit-font-smoothing: antialiased;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Link trình chiếu đã xuất bản: iOS nhấn giữ không hiện menu lưu ảnh (chuột phải / Android: assets/js/no-context.js) */
+body.show:not(.is-preview) { -webkit-touch-callout: none; }
+
+@media (max-aspect-ratio: 4/5) {
+  body.show { --u: min(1.45vw, 1.15vh); }
+}
+
+.fx {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.no-webgl .fx { display: none; }
+.no-webgl {
+  background:
+    radial-gradient(ellipse 60% 22% at 50% 80%, rgba(160, 178, 235, .38), transparent 70%),
+    radial-gradient(ellipse 85% 20% at 50% 16%, rgba(160, 178, 235, .2), transparent 70%),
+    #04050a;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--u) * 3) calc(var(--u) * 5);
+  pointer-events: none;
+}
+
+/* Cảnh cũ và cảnh mới chồng cùng một ô lưới -> chuyển cảnh không xô lệch bố cục */
+.scene {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: calc(var(--u) * 92);
+  text-align: center;
+}
+
+.sc-fitbox {
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.sc-line {
+  opacity: 0;
+  animation: sc-in 1600ms cubic-bezier(.16, .7, .2, 1) both;
+  animation-delay: calc(var(--i, 0) * 190ms);
+}
+
+.is-static .sc-line {
+  animation: none;
+  opacity: 1;
+}
+
+.is-leaving .sc-line {
+  animation: sc-out 1000ms cubic-bezier(.5, 0, .75, 0) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes sc-in {
+  0% { opacity: 0; transform: translateY(calc(var(--u) * 1.4)); filter: blur(14px); }
+  60% { filter: blur(0); }
+  100% { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes sc-out {
+  0% { opacity: 1; transform: none; filter: blur(0); }
+  100% { opacity: 0; transform: translateY(calc(var(--u) * -1.2)); filter: blur(12px); }
+}
+
+.is-placeholder { opacity: .45; }
+
+/* ── Điều khiển ─────────────────────────────────────────────────────────── */
+.controls {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(14, 16, 28, .6);
+  border: 1px solid rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: opacity .45s ease, transform .45s ease;
+}
+
+.controls button,
+.controls a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #dfe5f7;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color .2s;
+}
+
+.controls button:hover,
+.controls a:hover,
+.controls button:focus-visible,
+.controls a:focus-visible {
+  background: rgba(255, 255, 255, .12);
+  outline: none;
+}
+
+.controls svg { width: 20px; height: 20px; }
+.controls .ic-play { display: none; }
+.is-paused .controls .ic-play { display: block; }
+.is-paused .controls .ic-pause { display: none; }
+
+.hint {
+  position: fixed;
+  left: 50%;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 4;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(14, 16, 28, .6);
+  color: #c9d0e6;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: hint 8s ease both;
+}
+
+.hint kbd {
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 4px;
+  font: inherit;
+}
+
+@keyframes hint {
+  0%, 10% { opacity: 0; }
+  18%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.is-fullscreen .hint { display: none; }
+
+/* Quản trị viên xem slide khách chưa bấm "Tạo link trình chiếu" (xem-slide.php ?adm=): nhắc một lúc rồi mờ hẳn,
+   không che slide. Không dùng chung .hint vì .hint bị ẩn khi toàn màn hình, còn nhắc này nên hiện ở mọi chế độ. */
+.adm-peek {
+  position: fixed;
+  left: 50%;
+  top: max(14px, env(safe-area-inset-top));
+  z-index: 5;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, .45);
+  background: rgba(69, 39, 6, .72);
+  color: #fde68a;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: hint 9s ease both;
+}
+
+.demo-pill {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 50%;
+  z-index: 5;
+  max-width: calc(100% - 32px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(14, 16, 28, .66);
+  border: 1px solid rgba(255, 255, 255, .14);
+  color: #d5dbee;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  transform: translateX(-50%);
+  transition: opacity .45s ease;
+}
+
+.demo-pill strong { color: #fff; }
+
+.is-idle { cursor: none; }
+.is-idle .controls { opacity: 0; transform: translateY(8px); pointer-events: none; }
+.is-idle .demo-pill { opacity: 0; pointer-events: none; }
+
+@media (max-width: 720px) {
+  /* Nhường góc trên cho logo */
+  .demo-pill { top: calc(max(14px, env(safe-area-inset-top)) + 36px); }
+}
+
+/* ── Logo + link nhỏ ở góc trái (luôn hiện, kể cả khi nút điều khiển đã ẩn) ── */
+/* Logo lồng chữ cái đầu (user đặt hàng 2026-10-02). Ô chờ rỗng, scenes.js vẽ một <canvas> vào —
+   màu chữ và phông lấy từ CSS của mẫu nên mỗi mẫu ra một vẻ, không phải khai lại.
+   Mẫu nào muốn đổi màu viền tách nét thì đặt --mono-sep trong template.css. */
+.sc-mono { display: inline-block; line-height: 0; }
+.sc-mono canvas { display: block; }
+/* Gói Pro dùng ảnh riêng: cao 1,15 lần cỡ chữ — khớp đúng imgBox() trong monogram.js
+   để ảnh ở màn thông tin và ảnh trên slide ảnh bằng nhau */
+.sc-mono.is-img img { display: block; height: 1.15em; width: auto; }
+.sc-mono-row { display: flex; justify-content: center; }
+/* Dấu & đã bị logo thay chỗ: bỏ cỡ chữ của & đi, cỡ do chính ô logo quyết định */
+.sc-amp.is-mono { font-size: 0; line-height: 0; }
+/* Biểu tượng / ảnh thay dấu "&" (gói Pro, 2026-10-25): GIỮ font-size của mẫu — cỡ icon tính theo nó (scenes.js
+   paintAmp), chỉ bỏ khoảng thừa của dòng chữ để hàng không cao lên. */
+.sc-amp.is-icon { line-height: 0; }
+.sc-amp-icon, .sc-amp-img { display: inline-block; vertical-align: middle; }
+.sc-amp-img { width: auto; max-width: 4em; object-fit: contain; }
+
+/* Logo ở góc màn hình — hiện ở MỌI cảnh. Đặt góc trên-PHẢI cho khỏi đụng .brand-mark ở góc trái. */
+.mono-mark {
+  position: fixed;
+  top: max(calc(var(--u) * 1.6), 12px, env(safe-area-inset-top));
+  right: max(calc(var(--u) * 1.8), 14px, env(safe-area-inset-right));
+  z-index: 4;
+  opacity: .85;
+  pointer-events: none;
+}
+
+.brand-mark {
+  position: fixed;
+  top: max(calc(var(--u) * 1.4), 12px, env(safe-area-inset-top));
+  left: max(calc(var(--u) * 1.6), 14px, env(safe-area-inset-left));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  color: #e2e7f5;
+  /* `--brand-scale` do chieu.php / xem-slide.php in ra theo cai dat cua goi Pro (1 = co chuan). */
+  font: 500 calc(clamp(10px, calc(var(--u) * .72), 16px) * var(--brand-scale, 1))/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: .02em;
+  text-decoration: none;
+  text-shadow: 0 0 6px rgba(0, 0, 8, .95);
+  opacity: .72;
+  transition: opacity .3s;
+}
+
+.brand-mark:hover,
+.brand-mark:focus-visible { opacity: 1; }
+
+.brand-mark img {
+  display: block;
+  width: auto;
+  height: calc(clamp(14px, calc(var(--u) * 1.25), 30px) * var(--brand-scale, 1));
+}
+
+.brand-mark span {
+  padding-left: .7em;
+  border-left: 1px solid rgba(255, 255, 255, .3);
+}
+
+/* ── Nhạc nền YouTube ───────────────────────────────────────────────────── */
+/* Trình phát nằm dưới canvas, trong suốt, không nhận chuột -> không bao giờ lộ giao diện / thanh điều khiển YouTube.
+   Giữ kích thước >= 200px vì YouTube không phát trong khung nhỏ hơn. */
+.yt-wrap {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.yt-wrap iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+.music-hint {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 48px);
+  z-index: 5;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 9px 18px;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 999px;
+  background: rgba(14, 16, 28, .72);
+  color: #e3e8f7;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+  animation: music-glow 2.6s ease-in-out infinite;
+}
+
+.music-hint[hidden] { display: none; }
+
+@keyframes music-glow {
+  0%, 100% { box-shadow: 0 0 0 rgba(185, 198, 255, 0); }
+  50% { box-shadow: 0 0 22px rgba(185, 198, 255, .35); }
+}
+
+.controls .ic-sound-on { display: none; }
+[data-music="on"] .controls .ic-sound-on { display: block; }
+[data-music="on"] .controls .ic-sound-off { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-line, .is-leaving .sc-line { animation-duration: 1ms; animation-delay: 0ms; }
+  .music-hint { animation: none; }
+}
+
+/* ── Bố cục tên NẰM NGANG (gói trả phí, user đặt hàng 2026-10-01) ──────────────
+   Mặc định ba dòng tên / & / tên xếp dọc. Bật bố cục ngang thì gom cả ba vào một hàng.
+   ⚠️ Cỡ chữ phải thu lại: hai cái tên cộng dấu & nằm cùng một dòng nên dài gấp đôi, để nguyên cỡ của
+   bố cục dọc là tên dài tràn ra khỏi màn. Chọn bằng 3 class để thắng quy tắc ".tpl-<mẫu> .sc-name"
+   của từng mẫu (2 class) mà không phải sửa 21 tệp CSS. */
+.scene--names.is-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 calc(var(--u) * 1.6);
+}
+.scene--names.is-row > .sc-kicker { flex-basis: 100%; }
+/* ⚠️ LOGO LỒNG CHỮ CÁI (vị trí "trên"/"dưới") cũng phải CHIẾM TRỌN MỘT DÒNG. Thiếu dòng này thì ô
+   logo thành một món trong chính hàng tên: nó nằm bên trái, cả cụm tên bị đẩy sang phải, nhìn như
+   lệch hẳn khỏi tâm màn (user báo 2026-10-14 — đo được logo lệch 290px, tên lệch 256px).
+   Trước đây lỗi này BỊ CHE khi khách có gõ "Dòng chữ phía trên tên": ô tiêu đề đứng ngay sau ô logo
+   và nó chiếm trọn dòng, vô tình đẩy logo ra một dòng riêng. Để trống ô ấy là lộ ra. */
+.scene--names.is-row > .sc-mono-row { flex-basis: 100%; }
+.scene--names.is-row > .sc-date-line { flex-basis: 100%; margin-top: calc(var(--u) * 1.2); }
+.scene--names.is-row .sc-name { font-size: calc(var(--size) * var(--fit, 1) * .62); }
+/* ⚠️ .sc-fitbox mặc định rộng 100% -> trong hàng ngang mỗi hộp chiếm trọn một dòng và tên lại xuống dòng.
+   Cho rộng theo nội dung, chặn trần 42% để tên dài vẫn tự thu nhỏ (fitAll đo theo clientWidth của hộp này). */
+.scene--names.is-row .sc-fitbox { width: auto; max-width: 42%; }
+.scene--names.is-row .sc-amp { margin: 0; font-size: calc(var(--u) * 2.8); }
+/* Biểu tượng / logo thay dấu & (2026-11-13): hàng tên canh theo ĐƯỜNG CHÂN CHỮ, mà ô biểu tượng không có chữ nên rơi xuống
+   sát chân chữ — trông thấp hẳn so với thân chữ tên (user báo). Đưa ô này về GIỮA chiều cao hàng cho thẳng hàng với tên. */
+.scene--names.is-row .sc-amp.is-icon,
+.scene--names.is-row .sc-amp.is-mono { align-self: center; }
+.scene--names.is-row .sc-amp.is-icon > * { display: block; }
+/* CĂN & VÀO CHÍNH GIỮA (nm=1): hai ô tên rộng BẰNG NHAU (chia đều phần còn lại của hàng) → dấu & ở đúng tâm màn dù
+   tên dài ngắn khác nhau. Tên trái dồn phải, tên phải dồn trái để sát dấu &. */
+.scene--names.is-row.is-giua > .sc-fitbox { flex: 1 1 0; min-width: 0; max-width: 42%; }
+.scene--names.is-row.is-giua > .sc-fitbox:first-of-type { text-align: right; }
+.scene--names.is-row.is-giua > .sc-fitbox:last-of-type { text-align: left; }
+
+/* ══ TUỲ CHỈNH CHỮ của màn thông tin CƯỚI (user 2026-10-27) ══════════════════════════════════════════════════
+   show.js đặt BIẾN CSS + LỚP trên <html>; khung dựng video là con của <body> nên tự ăn theo (bộ xuất đọc màu,
+   phông, vị trí thẳng từ DOM). Các bộ chọn viết dài (.scene .sc-date.sc-date--gon …) là CỐ Ý: template.css của mẫu
+   nạp SAU tệp này và có bộ chọn 0-2-0 (.tpl-x .sc-date-day), phải nặng hơn mới thắng được.
+   ⚠️ Khung viền dùng BORDER thẳng góc, không bo góc, không tô nền: bộ xuất video chỉ vẽ lại viền thẳng. */
+
+/* ── Kiểu hiện ngày (gói trả phí) ── */
+.scene .sc-date.sc-date--gon { display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: calc(var(--u) * 1.4); }
+.scene .sc-date.sc-date--gon .sc-date-day { font-size: calc(var(--u) * 8.4); line-height: 1; }
+.scene .sc-date.sc-date--gon .sc-date-dot { font-size: calc(var(--u) * 5); line-height: 1; opacity: .75; }
+.scene .sc-date.sc-date--doc { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .9); }
+.scene .sc-date.sc-date--doc .sc-date-side { min-width: 0; padding: 0; border: 0; }
+.scene .sc-date.sc-date--chu { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1.2); width: 100%; }
+.scene .sc-date.sc-date--chu .sc-date-side { min-width: 0; padding: 0; border: 0; }
+.scene .sc-cal {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: calc(var(--u) * 26);
+  padding: calc(var(--u) * 1.4) calc(var(--u) * 3) calc(var(--u) * 1.8);
+  border: max(1px, calc(var(--u) * .12)) solid var(--rule, currentColor);
+}
+.scene .sc-cal .sc-cal-head {
+  align-self: stretch;
+  min-width: 0;
+  margin: 0 0 calc(var(--u) * 1);
+  padding: 0 0 calc(var(--u) * .9);
+  border-top: 0;
+  border-bottom: max(1px, calc(var(--u) * .08)) solid var(--rule, currentColor);
+  text-align: center;
+}
+.scene .sc-cal .sc-cal-day { font-size: calc(var(--u) * 11); line-height: 1; }
+.scene .sc-cal .sc-cal-foot {
+  margin-top: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 1.9);
+  font-weight: 600;
+  letter-spacing: .3em;
+  margin-right: -.3em;
+  text-transform: uppercase;
+}
+
+/* ── Kiểu hiện tên cha mẹ (gói trả phí) ── */
+.scene .sc-families.sc-families--doc { flex-direction: column; align-items: center; gap: calc(var(--u) * 2.2); }
+.scene .sc-families.sc-families--doc .sc-family { flex: none; width: 100%; }
+.scene .sc-families.sc-families--doc .sc-family-divider { width: calc(var(--u) * 24); height: 1px; align-self: center; }
+.scene .sc-families.sc-families--khung .sc-family-divider { visibility: hidden; }
+.scene .sc-family.sc-family--khung {
+  padding: calc(var(--u) * 2) calc(var(--u) * 2.4);
+  border: max(1px, calc(var(--u) * .1)) solid var(--rule, currentColor);
+}
+
+/* ── Màu chữ từng phần (gói trả phí) ──
+   ⚠️ Phải gỡ cả nền gradient + -webkit-text-fill-color: nhiều mẫu tô tên bằng background-clip:text, đổi mỗi `color`
+   thì chữ vẫn ra màu gradient của mẫu. Gỡ nền xong bộ xuất video cũng thôi vẽ gradient (nó chỉ vẽ khi có
+   linear-gradient) và lấy đúng `color` này. */
+html.uc-kicker .scene--names .sc-kicker-text {
+  color: var(--uc-kicker) !important; -webkit-text-fill-color: var(--uc-kicker) !important; background-image: none !important;
+}
+html.uc-name .sc-name:not(.sc-date-text),
+html.uc-name .scene--names .sc-amp {
+  color: var(--uc-name) !important; -webkit-text-fill-color: var(--uc-name) !important; background-image: none !important;
+}
+html.uc-date .scene--date .sc-kicker-text,
+html.uc-date .scene--date .sc-date-side,
+html.uc-date .scene--date .sc-date-day,
+html.uc-date .scene--date .sc-date-dot,
+html.uc-date .scene--date .sc-date-text,
+html.uc-date .scene--date .sc-cal-foot,
+html.uc-date .scene--date .sc-lunar,
+html.uc-date .scene--names .sc-date-line {
+  color: var(--uc-date) !important; -webkit-text-fill-color: var(--uc-date) !important; background-image: none !important;
+}
+html.uc-family .sc-family-label,
+html.uc-family .sc-parent,
+html.uc-family .sc-child-role,
+html.uc-family .sc-child-name {
+  color: var(--uc-family) !important; -webkit-text-fill-color: var(--uc-family) !important; background-image: none !important;
+}
+
+/* ── Phông từng phần (miễn phí — mục "Nâng cao" của thẻ Font chữ) ── */
+html.uf-title .scene--names .sc-kicker-text { font-family: var(--user-font-title) !important; }
+html.uf-date .scene--date .sc-kicker-text,
+html.uf-date .scene--date .sc-date-side,
+html.uf-date .scene--date .sc-date-day,
+html.uf-date .scene--date .sc-date-dot,
+html.uf-date .scene--date .sc-date-text,
+html.uf-date .scene--date .sc-cal-foot,
+html.uf-date .scene--date .sc-lunar,
+html.uf-date .scene--names .sc-date-line { font-family: var(--user-font-date) !important; }
+html.uf-parents .sc-family-label,
+html.uf-parents .sc-parent,
+html.uf-parents .sc-child-role { font-family: var(--user-font-parents) !important; }
+
+/* ── Khoảng cách ở cảnh tên (miễn phí) ── số dương = xa tên hơn, âm = sát lại. Dùng thuộc tính `translate` (độc lập
+   với `transform` mà keyframes chữ vào / ra đang dùng) nên không đụng hiệu ứng chữ của mẫu nào. */
+html.ug-kicker .scene--names > .sc-kicker { translate: 0 calc(var(--u) * var(--ug-kicker, 0) * -1); }
+html.ug-date .scene--names > .sc-date-line { translate: 0 calc(var(--u) * var(--ug-date, 0)); }
+html.ug-kicker .scene--names > .sc-mono-row:first-child,
+html.ug-logo .scene--names > .sc-mono-row:first-child {
+  translate: 0 calc(var(--u) * (var(--ug-kicker, 0) + var(--ug-logo, 0)) * -1);
+}
+html.ug-date .scene--names > .sc-mono-row:last-child:not(:first-child),
+html.ug-logo .scene--names > .sc-mono-row:last-child:not(:first-child) {
+  translate: 0 calc(var(--u) * (var(--ug-date, 0) + var(--ug-logo, 0)));
+}

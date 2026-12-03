@@ -25,7 +25,7 @@ import time
 
 AGY = pathlib.Path.home() / ".local/bin/agy"
 BRAIN = pathlib.Path.home() / ".gemini/antigravity-cli/brain"
-MODEL = "gemini-3.8-flash-medium"
+MODEL = "gemini-4-carbon-medium"
 IMG_EXT = (".png", ".jpg", ".jpeg", ".webp")
 
 

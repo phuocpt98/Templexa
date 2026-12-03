@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3e2c4">
+<title>Rạp xiếc tí hon · Slide sinh nhật | Templexa</title>
+<base href="../../">
+<meta name="description" content="Slide sinh nhật mẫu Rạp xiếc tí hon của Templexa: chiếu trên màn hình tiệc hoặc xuất thành video để chia sẻ.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/show.css">
+<link rel="stylesheet" href="assets/css/photo-show.css">
+<style>html, body.photo-show { background: #f3e2c4; }</style>
+</head>
+<body class="show photo-show">
+<canvas id="stage" class="photo-stage" role="img" aria-label="Slide Sinh Nhật Rạp xiếc tí hon"></canvas>
+
+<p class="photo-loading" id="loading" role="status"><span class="photo-spinner" aria-hidden="true"></span>Đang tải slide…</p>
+
+<div class="controls" id="controls">
+  <button type="button" data-act="prev" title="Cảnh trước (←)" aria-label="Cảnh trước">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button type="button" data-act="pause" title="Tạm dừng / tiếp tục (Space)" aria-label="Tạm dừng hoặc tiếp tục">
+    <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+  </button>
+  <button type="button" data-act="next" title="Cảnh sau (→)" aria-label="Cảnh sau">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <button type="button" data-act="fullscreen" title="Toàn màn hình (F)" aria-label="Toàn màn hình">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg>
+  </button>
+</div>
+
+<script>
+window.SLIDE_PHOTO = {
+  "key": "",
+  "template": "sn-rap-xiec",
+  "data": {
+    "template": "sn-rap-xiec",
+    "kind": "birthday",
+    "title": "Mừng Sinh Nhật",
+    "name": "Bé Mimi",
+    "age": 1,
+    "ageLabel": "Tuổi",
+    "time": "10:00",
+    "place": "Nhà hàng Hoa Sen, 12 Lê Lợi, Quận 1",
+    "wish": "Chúc bé tuổi mới thật khoẻ mạnh, ngoan ngoãn và luôn rạng rỡ nụ cười.",
+    "heroPhoto": "a8e5a6f50a60def1.webp",
+    "brideFirst": false,
+    "date": "2027-01-16",
+    "lunar": false,
+    "storyOn": false,
+    "story": [],
+    "order": [
+      "bdOpening",
+      "bdHero",
+      "story",
+      "segment",
+      "bdParty",
+      "bdWish",
+      "thanks"
+    ],
+    "hidden": [],
+    "segments": 6,
+    "photos": [
+      "a8e5a6f50a60def1.webp",
+      "360cd41fcb2bd7c7.webp",
+      "41702d8c0af7359e.webp",
+      "a739aedfc332951b.webp",
+      "a8d2ae2a28356ac1.webp",
+      "329372d65b534b27.webp",
+      "4359de2fc89945cc.webp",
+      "d67923b389dd0fac.webp",
+      "7c5a61660c6dbe72.webp",
+      "9f8e64237fc65ac6.webp",
+      "53fdf7f2e5249afd.webp",
+      "1843b683cb1c0d87.webp",
+      "a8e5a6f50a60def1.webp",
+      "360cd41fcb2bd7c7.webp",
+      "41702d8c0af7359e.webp",
+      "a739aedfc332951b.webp",
+      "a8d2ae2a28356ac1.webp",
+      "329372d65b534b27.webp",
+      "4359de2fc89945cc.webp",
+      "d67923b389dd0fac.webp",
+      "7c5a61660c6dbe72.webp",
+      "9f8e64237fc65ac6.webp",
+      "53fdf7f2e5249afd.webp",
+      "1843b683cb1c0d87.webp",
+      "a8e5a6f50a60def1.webp",
+      "360cd41fcb2bd7c7.webp",
+      "41702d8c0af7359e.webp",
+      "a739aedfc332951b.webp",
+      "a8d2ae2a28356ac1.webp",
+      "329372d65b534b27.webp",
+      "4359de2fc89945cc.webp",
+      "d67923b389dd0fac.webp",
+      "7c5a61660c6dbe72.webp",
+      "9f8e64237fc65ac6.webp",
+      "53fdf7f2e5249afd.webp",
+      "1843b683cb1c0d87.webp",
+      "a8e5a6f50a60def1.webp",
+      "360cd41fcb2bd7c7.webp",
+      "41702d8c0af7359e.webp",
+      "a739aedfc332951b.webp",
+      "a8d2ae2a28356ac1.webp",
+      "329372d65b534b27.webp",
+      "4359de2fc89945cc.webp",
+      "d67923b389dd0fac.webp",
+      "7c5a61660c6dbe72.webp",
+      "9f8e64237fc65ac6.webp",
+      "53fdf7f2e5249afd.webp",
+      "1843b683cb1c0d87.webp",
+      "a8e5a6f50a60def1.webp",
+      "360cd41fcb2bd7c7.webp",
+      "41702d8c0af7359e.webp",
+      "a739aedfc332951b.webp",
+      "a8d2ae2a28356ac1.webp",
+      "329372d65b534b27.webp",
+      "4359de2fc89945cc.webp",
+      "d67923b389dd0fac.webp",
+      "7c5a61660c6dbe72.webp",
+      "9f8e64237fc65ac6.webp",
+      "53fdf7f2e5249afd.webp",
+      "1843b683cb1c0d87.webp"
+    ],
+    "crops": {
+      "0": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "5": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "6": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "10": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "12": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "17": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "18": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "22": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "24": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "29": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "30": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "34": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "36": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "41": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "42": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "46": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "48": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "53": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "54": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "58": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "heroPhoto": [
+        0,
+        0.03,
+        1,
+        0.8205980066445183
+      ]
+    },
+    "photoSize": 1,
+    "segSize": [],
+    "photoEl": [],
+    "textScale": [],
+    "textEl": [],
+    "openGap": 1,
+    "sceneAudio": [],
+    "sceneDur": [],
+    "nameRow": false,
+    "ampGiua": false,
+    "noTrans": false,
+    "fx": [],
+    "mono": "",
+    "monoFont": "",
+    "monoFont2": "",
+    "monoSize": 100,
+    "monoGapX": 26,
+    "monoGapY": 7,
+    "monoTop": "1",
+    "monoCustom": false,
+    "monoA": "",
+    "monoB": "",
+    "monoAmp": false,
+    "monoAmpSize": 70,
+    "monoAmpFont": "",
+    "monoImage": false,
+    "greetTitle": "",
+    "greetText": "",
+    "thanksTitle": "Thank You",
+    "thanksText": "Cảm ơn quý vị đã dành thời gian đến chung vui cùng gia đình chúng tôi trong ngày trọng đại này.",
+    "fontName": "",
+    "fontBody": "",
+    "textColor": [],
+    "dateStyle": "",
+    "familyStyle": "",
+    "gap": [],
+    "fontTitle": "",
+    "fontDate": "",
+    "fontParents": "",
+    "musicList": [],
+    "music": "",
+    "musicStart": 0,
+    "musicEnd": 0
+  },
+  "photos": {
+    "a8e5a6f50a60def1.webp": {
+      "url": "../shared/images/baby/mimi/mimi-11-tuxedo-trang.webp",
+      "w": 494,
+      "h": 602
+    },
+    "360cd41fcb2bd7c7.webp": {
+      "url": "../shared/images/baby/mimi/mimi-18-sieu-nhan.webp",
+      "w": 561,
+      "h": 581
+    },
+    "41702d8c0af7359e.webp": {
+      "url": "../shared/images/baby/mimi/mimi-17-hoa-si.webp",
+      "w": 595,
+      "h": 593
+    },
+    "a739aedfc332951b.webp": {
+      "url": "../shared/images/baby/mimi/mimi-10-ao-dai-do.webp",
+      "w": 558,
+      "h": 584
+    },
+    "a8d2ae2a28356ac1.webp": {
+      "url": "../shared/images/baby/mimi/mimi-14-dau-bep.webp",
+      "w": 561,
+      "h": 617
+    },
+    "329372d65b534b27.webp": {
+      "url": "../shared/images/baby/mimi/mimi-12-phi-cong.webp",
+      "w": 531,
+      "h": 589
+    },
+    "4359de2fc89945cc.webp": {
+      "url": "../shared/images/baby/mimi/mimi-15-tieu-phu.webp",
+      "w": 531,
+      "h": 617
+    },
+    "d67923b389dd0fac.webp": {
+      "url": "../shared/images/baby/mimi/mimi-04-bunny.webp",
+      "w": 659,
+      "h": 562
+    },
+    "7c5a61660c6dbe72.webp": {
+      "url": "../shared/images/baby/mimi/mimi-13-gau-xam.webp",
+      "w": 567,
+      "h": 569
+    },
+    "9f8e64237fc65ac6.webp": {
+      "url": "../shared/images/baby/mimi/mimi-16-thuy-thu.webp",
+      "w": 573,
+      "h": 599
+    },
+    "53fdf7f2e5249afd.webp": {
+      "url": "../shared/images/baby/mimi/mimi-03-knit.webp",
+      "w": 504,
+      "h": 603
+    },
+    "1843b683cb1c0d87.webp": {
+      "url": "../shared/images/baby/mimi/mimi-05-cake-smash.webp",
+      "w": 591,
+      "h": 612
+    }
+  },
+  "manifests": {
+    "sn-rap-xiec": {
+      "kind": "birthday",
+      "pattern": [
+        "single",
+        "pair",
+        "full",
+        "trio",
+        "single",
+        "collage4",
+        "pair",
+        "film",
+        "single",
+        "trio",
+        "full",
+        "collage5"
+      ],
+      "layouts": {
+        "single": {
+          "label": "Một ảnh",
+          "count": 1,
+          "seconds": 5.5
+        },
+        "full": {
+          "label": "Ảnh tràn màn hình",
+          "count": 1,
+          "seconds": 6
+        },
+        "pair": {
+          "label": "Ảnh cặp",
+          "count": 2,
+          "seconds": 6.5
+        },
+        "trio": {
+          "label": "Ảnh nhóm",
+          "count": 3,
+          "seconds": 7
+        },
+        "collage4": {
+          "label": "Bộ 4 ảnh",
+          "count": 4,
+          "seconds": 8
+        },
+        "collage5": {
+          "label": "Bộ 5 ảnh",
+          "count": 5,
+          "seconds": 8.5
+        },
+        "film": {
+          "label": "Dải ảnh trôi",
+          "count": 6,
+          "seconds": 10
+        }
+      },
+      "scenes": {
+        "opening": 7,
+        "couple": 8.5,
+        "storyTitle": 4.5,
+        "story": 8.5,
+        "date": 7.5,
+        "family": 8,
+        "thanks": 9
+      }
+    }
+  },
+  "fonts": {
+    "sn-rap-xiec": {
+      "name": "\"Grandstander\", cursive",
+      "body": "\"Nunito\", sans-serif",
+      "ui": "\"Be Vietnam Pro\", system-ui, sans-serif"
+    }
+  },
+  "fontBase": "",
+  "preview": false,
+  "logo": "assets/img/logo-light.webp",
+  "brand": "templexa.vn",
+  "brandShow": true,
+  "brandSize": 100,
+  "exportAssets": [],
+  "musicApi": "",
+  "musicTicket": "",
+  "audioBase": ""
+};
+window.SLIDE_MONO_FONTS = {};
+window.SLIDE_MONO_LIMITS = {"sizeMin": 60, "sizeMax": 200, "gapXMin": -20, "gapXMax": 100, "gapXDef": 26, "gapYMin": -35, "gapYMax": 35, "gapYDef": 7, "ampMin": 20, "ampMax": 200, "ampDef": 70, "charMax": 4, "top": [1, 2], "pos": ["tt", "amp", "dt", "gc"]};
+window.SLIDE_MONO_IMG = "";
+</script>
+<script src="assets/js/lunar.js"></script>
+<script src="assets/js/monogram.js"></script>
+<script src="assets/js/wedding.js"></script>
+<script src="assets/js/album-data.js"></script>
+<script src="assets/js/photo-kit.js"></script>
+<script src="assets/js/effect-2d.js"></script>
+<script src="templates/sn-rap-xiec/effect.js"></script>
+<script src="photo-templates/sn-rap-xiec/renderer.js"></script>
+<script src="assets/js/photo-player.js"></script>
+</body>
+</html>
