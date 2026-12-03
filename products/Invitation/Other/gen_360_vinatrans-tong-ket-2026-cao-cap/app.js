@@ -70,18 +70,52 @@
             }
         });
     }
-    fitGuestNames();
+    /* ---------- Khách Đảng uỷ: nhãn "Thư mời" thành tên Đảng uỷ ----------
+       Chỉ áp dụng khi tên khách là Đảng uỷ Phường Cầu Ông Lãnh: trang Thư mời
+       mang tiêu đề Đảng uỷ (như ảnh user gửi) thay cho nhãn "Thư mời" chung.
+       Chữ serif đậm, màu đen như trong ảnh, căn giữa, 2 dòng. ---------- */
+    var ORG_LABEL_1 = 'ĐẢNG ỦY CÔNG TY CỔ PHẦN GIAO NHẬN KHO VẬN';
+    var ORG_LABEL_2 = 'NGOẠI THƯƠNG VIỆT NAM';
+    function fitOrgLabel() {
+        var label = document.querySelector('#invite .label');
+        if (!label) return;
+        if (guestName !== 'Đảng uỷ Phường Cầu Ông Lãnh, TP HCM') return;
+        label.innerHTML = ORG_LABEL_1 + '<br>' + ORG_LABEL_2;
+        label.style.color = '#0f0b07';
+        label.style.fontFamily = '"Times New Roman", Times, serif';
+        label.style.fontWeight = '700';
+        label.style.letterSpacing = '0.02em';
+        label.style.textTransform = 'none';
+        label.style.textAlign = 'center';
+        label.style.lineHeight = '1.4';
+        label.style.fontSize = '1.2rem';
+        var avail = label.clientWidth;
+        if (!avail) return;
+        /* Đo dòng 1 (dòng dài nhất) bằng Range để thu cỡ chữ cho vừa khung. */
+        label.style.whiteSpace = 'nowrap';
+        var range = document.createRange();
+        range.setStart(label.firstChild, 0);
+        range.setEnd(label.firstChild, label.firstChild.length);
+        var w = range.getBoundingClientRect().width;
+        label.style.whiteSpace = '';
+        if (w > avail) {
+            var size = parseFloat(getComputedStyle(label).fontSize);
+            label.style.fontSize = Math.max(size * avail / w * 0.98, size * 0.5) + 'px';
+        }
+    }
+    function fitAll() { fitGuestNames(); fitOrgLabel(); }
+    fitAll();
     /* Chạy lại sau khi font chữ thật đã tải xong: lúc script chạy lần đầu
        trình duyệt có thể vẫn dùng font dự phòng (hẹp hơn), đo sai nên
        không thu — phải đo lại khi Playfair Display đã về. */
     if (document.fonts) {
-        if (document.fonts.ready) document.fonts.ready.then(fitGuestNames);
-        if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitGuestNames);
-        if (document.fonts.load) document.fonts.load('800 20px "Playfair Display"').then(fitGuestNames).catch(function () {});
+        if (document.fonts.ready) document.fonts.ready.then(fitAll);
+        if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitAll);
+        if (document.fonts.load) document.fonts.load('800 20px "Playfair Display"').then(fitAll).catch(function () {});
     }
-    window.addEventListener('load', fitGuestNames);
+    window.addEventListener('load', fitAll);
     var _fitT;
-    window.addEventListener('resize', function () { clearTimeout(_fitT); _fitT = setTimeout(fitGuestNames, 150); });
+    window.addEventListener('resize', function () { clearTimeout(_fitT); _fitT = setTimeout(fitAll, 150); });
 
     /* ---------- Mã khách: VIN-XXXX theo tên (djb2, giống mẫu 359) ----------
        Mã hiển thị dưới mã QR ở mục check-in và ở thẻ xác nhận sau khi
