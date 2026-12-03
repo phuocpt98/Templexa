@@ -12,7 +12,7 @@
   var modal = document.getElementById('slModal');
   var frame = document.getElementById('slFrame');
   var params = new URLSearchParams(location.search);
-  var WEDDING_GROUPS = ['sang-trong', 'truyen-thong', 'lang-man', 'dem-lung-linh', 'toi-gian'];
+  var WEDDING_GROUPS = ['sang-trong', 'truyen-thong', 'lang-man', 'dem-lung-linh', 'toi-gian', 'vui-nhon'];
 
   var state = { main: 'all', sub: 'all' };
 
