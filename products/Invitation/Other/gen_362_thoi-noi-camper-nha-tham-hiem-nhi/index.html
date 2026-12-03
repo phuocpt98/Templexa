@@ -374,6 +374,20 @@
       padding: 6px 18px;
     }
 
+    /* Khi mở phong bì: tiêu đề + nút "Chạm để mở thiệp" mờ đi NGAY khi bấm,
+       trước khi nắp phong bì lật lên — nắp lật qua vùng trống, không đè lên chữ.
+       (Nắp lật rotateX(-176deg) trong 0.82s, đầu nắp chạm tới vùng tiêu đề chỉ
+       sau ~150ms nên phải mờ trong 0.18s; animation: none để thắng hiệu ứng
+       fadeSlideUp/softPulse đang chạy trên 2 phần tử này.) */
+    #screen-envelope.cover-opening .cover-title,
+    #screen-envelope.cover-opening .tap-open-btn {
+      animation: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
+    }
+
     /* ============================================================
        SCREEN 2: MAIN INVITATION PAGE
     ============================================================ */
@@ -2709,6 +2723,10 @@
               runTypewriterSequence();
               observeReveals();
             }
+
+            if (nextName === "envelope") {
+              toEl.classList.remove("cover-opening");
+            }
           });
         });
       }, 360);
@@ -2721,6 +2739,7 @@
     function handleOpenEnvelope() {
       if (isTransitioning || envelopeTrigger.classList.contains("opening")) return;
       envelopeTrigger.classList.add("opening");
+      document.getElementById("screen-envelope").classList.add("cover-opening");
       playOpenChime();
       setTimeout(() => {
         switchScreen("invitation");

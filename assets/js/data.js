@@ -1335,7 +1335,7 @@ const PRODUCTS = [
         thumbnail: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/og-cover.jpg',
         mobileView: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/shots/open.webp',
         path: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/',
-        demoUrl: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/index.html?v=1',
+        demoUrl: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/index.html?v=2',
         variants: [],
         features: [
             'Phong bì xanh rừng sọc dọc với dấu sáp lửa trại, bóng bay, cây thông, lửa trại',
