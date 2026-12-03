@@ -81,7 +81,7 @@
         if (!label) return;
         if (guestName !== 'Đảng uỷ Phường Cầu Ông Lãnh, TP HCM') return;
         label.innerHTML = ORG_LABEL_1 + '<br>' + ORG_LABEL_2;
-        label.style.color = '#0f0b07';
+        label.style.color = '#1c2a52';
         label.style.fontFamily = '"Times New Roman", Times, serif';
         label.style.fontWeight = '700';
         label.style.letterSpacing = '0.02em';
