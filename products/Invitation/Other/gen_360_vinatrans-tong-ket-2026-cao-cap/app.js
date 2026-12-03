@@ -60,7 +60,9 @@
             var avail = (cs.display === 'inline' && el.parentElement) ? el.parentElement.clientWidth : el.clientWidth;
             if (!avail) return;
             el.style.whiteSpace = 'nowrap';
-            var w = el.scrollWidth;
+            /* Đo bằng rect: scrollWidth trả về 0 với phần tử inline (span),
+               nên không dùng được để đo độ rộng tên. */
+            var w = el.getBoundingClientRect().width;
             if (w > avail) {
                 var size = parseFloat(cs.fontSize);
                 var next = Math.max(size * avail / w * 0.98, size * 0.55);
@@ -69,7 +71,15 @@
         });
     }
     fitGuestNames();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGuestNames);
+    /* Chạy lại sau khi font chữ thật đã tải xong: lúc script chạy lần đầu
+       trình duyệt có thể vẫn dùng font dự phòng (hẹp hơn), đo sai nên
+       không thu — phải đo lại khi Playfair Display đã về. */
+    if (document.fonts) {
+        if (document.fonts.ready) document.fonts.ready.then(fitGuestNames);
+        if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitGuestNames);
+        if (document.fonts.load) document.fonts.load('800 20px "Playfair Display"').then(fitGuestNames).catch(function () {});
+    }
+    window.addEventListener('load', fitGuestNames);
     var _fitT;
     window.addEventListener('resize', function () { clearTimeout(_fitT); _fitT = setTimeout(fitGuestNames, 150); });
 
