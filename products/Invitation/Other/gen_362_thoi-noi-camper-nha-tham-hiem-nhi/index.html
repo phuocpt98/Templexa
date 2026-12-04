@@ -2744,10 +2744,13 @@
       envelopeTrigger.classList.add("opening");
       document.getElementById("screen-envelope").classList.add("cover-opening");
       playOpenChime();
+      // Doi nap lat xong (0.82s) + giu phong bi da mo hien ro mot nhip truoc khi
+      // chuyen man — neu chuyen som (720ms) nap chua lat het, user chi thay tam
+      // giac be lai roi man mo dan, khong thay duoc phong bi mo han nhu anh mau.
       setTimeout(() => {
         switchScreen("invitation");
         setTimeout(() => envelopeTrigger.classList.remove("opening"), 600);
-      }, 720);
+      }, 1150);
     }
 
     envelopeTrigger.addEventListener("click", handleOpenEnvelope);
