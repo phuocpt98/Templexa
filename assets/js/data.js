@@ -1394,6 +1394,48 @@ const PRODUCTS = [
         "updatedAt": "2026-12-01"
     },
     {
+        "id": 364,
+        "name": "Thôi Nôi Bé Sóc — Wild One Safari",
+        "slug": "thoi-noi-wild-one-be-soc",
+        "description": "Thiệp mời thôi nôi online phong cách safari Wild One: phong bì xanh lá xô thơm với con dấu sư tử, bốn bạn thú safari ngồi trên phong bì, ảnh bé Sóc đội mũ sinh nhật, chữ WILD ONE, tên bé BÉ SÓC tròn 1 tuổi, ngày giờ địa điểm 3 cột, đếm ngược, nút xem bản đồ, gợi ý quà tặng, form xác nhận RSVP.",
+        "category": "other",
+        "type": "invitation",
+        "style": "playful",
+        "event": "thoi-noi",
+        "tags": [
+            "thoi-noi",
+            "safari",
+            "wild-one",
+            "1-tuoi",
+            "rsvp",
+            "countdown",
+            "birthday"
+        ],
+        "price": "",
+        "images": [
+            "./products/Invitation/Other/gen_364_thoi-noi-wild-one-be-soc/shots/open.webp",
+            "./products/Invitation/Other/gen_364_thoi-noi-wild-one-be-soc/shots/cover.webp"
+        ],
+        "thumbnail": "./products/Invitation/Other/gen_364_thoi-noi-wild-one-be-soc/og-cover.jpg",
+        "mobileView": "./products/Invitation/Other/gen_364_thoi-noi-wild-one-be-soc/shots/open.webp",
+        "path": "./products/Invitation/Other/gen_364_thoi-noi-wild-one-be-soc/",
+        "demoUrl": "./products/Invitation/Other/gen_364_thoi-noi-wild-one-be-soc/index.html?v=1",
+        "variants": [],
+        "features": [
+            "Phong bì xanh lá xô thơm với con dấu sư tử, bốn bạn thú safari ngồi trên phong bì",
+            "Ảnh bé Sóc đội mũ sinh nhật, chữ WILD ONE, tên bé BÉ SÓC tròn 1 tuổi",
+            "Ngày giờ địa điểm 3 cột, đếm ngược, nút xem bản đồ, gợi ý quà tặng, form RSVP"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": -4,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": true,
+        "updatedAt": "2026-12-04"
+    },
+    {
         "id": 347,
         "name": "Thôi Nôi Bé Dương — Khu Rừng Kỳ Diệu (Gấu Con)",
         "slug": "thoi-noi-be-duong-gau-con-rung-xanh",
