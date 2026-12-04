@@ -103,7 +103,22 @@
             label.style.fontSize = Math.max(size * avail / w * 0.98, size * 0.5) + 'px';
         }
     }
-    function fitAll() { fitGuestNames(); fitOrgLabel(); }
+    function fitAll() { fitGuestNames(); fitOrgLabel(); fitSignRole(); }
+    /* ---------- Khách Đảng uỷ: chữ ký "Tổng Giám đốc" thành "T/M ĐẢNG ỦY / BÍ THƯ" ----------
+       Chỉ áp dụng khi tên khách là Đảng uỷ Phường Cầu Ông Lãnh. Trình bày như
+       ảnh user gửi: serif nghiêng, căn giữa, 2 dòng; màu chữ giữ nguyên bản gốc. */
+    function fitSignRole() {
+        if (guestName !== 'Đảng uỷ Phường Cầu Ông Lãnh, TP HCM') return;
+        var role = document.querySelector('.sign-role');
+        if (!role) return;
+        role.innerHTML = 'T/M ĐẢNG ỦY<br>BÍ THƯ';
+        role.style.fontFamily = 'var(--font-display)';
+        role.style.fontStyle = 'italic';
+        role.style.fontWeight = '600';
+        role.style.fontSize = '1.05rem';
+        role.style.letterSpacing = '0.02em';
+        role.style.textTransform = 'none';
+    }
     fitAll();
     /* Chạy lại sau khi font chữ thật đã tải xong: lúc script chạy lần đầu
        trình duyệt có thể vẫn dùng font dự phòng (hẹp hơn), đo sai nên
