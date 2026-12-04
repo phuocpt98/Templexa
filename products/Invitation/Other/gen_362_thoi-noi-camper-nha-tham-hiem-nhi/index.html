@@ -248,6 +248,21 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Terracotta outline around the envelope body (left/right/bottom only —
+       the top edge meets the flap, no line across) so the open envelope
+       matches the reference: one continuous terracotta outline. */
+    .envelope-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      border: 4px solid #C7622C;
+      border-top: none;
+      border-radius: 7px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
     .envelope-scene:hover .envelope-box {
       transform: translateY(-3px);
     }
@@ -262,13 +277,14 @@
       pointer-events: none;
     }
 
-    /* 3D Animated Top Flap */
+    /* 3D Animated Top Flap — height 56% of the box so the open triangle
+       matches the reference (flap ~0.56x body height, not 0.68x). */
     .envelope-flap-wrap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 68%;
+      height: 56%;
       transform-origin: top center;
       transform-style: preserve-3d;
       transition: transform 0.82s cubic-bezier(0.4, 0, 0.2, 1);
@@ -1798,39 +1814,36 @@
 
         <!-- Dark Forest Green Envelope -->
         <div class="envelope-box">
-          <!-- Envelope lower fold seams -->
+          <!-- Envelope V-fold seams (from top corners down to the seal) -->
           <svg class="envelope-pocket-svg" viewBox="0 0 320 208" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,208 L138,108 L182,108 L320,208 Z" fill="rgba(18, 32, 19, 0.28)" />
-            <path d="M0,0 L140,108 L0,208 Z" fill="rgba(255, 255, 255, 0.03)" />
-            <path d="M320,0 L180,108 L320,208 Z" fill="rgba(0, 0, 0, 0.08)" />
-            <path d="M4,205 L140,109 M316,205 L180,109" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+            <path d="M2,2 L160,112 M318,2 L160,112" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
           </svg>
 
           <!-- Animated 3D Flap -->
           <div class="envelope-flap-wrap">
-            <!-- Front of Flap (Dark green with terracotta curved piping) -->
-            <svg class="envelope-flap-front" viewBox="0 0 320 142" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Front of Flap (Dark green, straight triangle like the reference) -->
+            <svg class="envelope-flap-front" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
                   <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D190E" flood-opacity="0.4" />
                 </filter>
               </defs>
-              <path d="M0,4 C0,1 2,0 6,0 L314,0 C318,0 320,1 320,4 C318,32 238,88 160,126 C82,88 2,32 0,4 Z"
+              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
                     fill="#2A442C" filter="url(#flapShadow)" />
               <!-- Terracotta trim piping -->
-              <path d="M2,5 C4,31 82,86 160,124 C238,86 316,31 318,5"
-                    fill="none" stroke="#C7622C" stroke-width="5.2" stroke-linecap="round" />
+              <path d="M5,7 L160,108 L315,7"
+                    fill="none" stroke="#C7622C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <!-- Back of Flap (Gingham lining revealed as it opens) -->
-            <svg class="envelope-flap-back" viewBox="0 0 320 142" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="envelope-flap-back" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <pattern id="coverGingham" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <rect width="22" height="22" fill="#F8F1E1" />
-                  <rect width="11" height="22" fill="rgba(136,152,99,0.45)" />
-                  <rect width="22" height="11" fill="rgba(136,152,99,0.45)" />
+                <pattern id="coverGingham" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="24" height="24" fill="#F8F1E1" />
+                  <rect width="12" height="24" fill="rgba(136,152,99,0.55)" />
+                  <rect width="24" height="12" fill="rgba(136,152,99,0.55)" />
                 </pattern>
               </defs>
-              <path d="M0,4 C0,1 2,0 6,0 L314,0 C318,0 320,1 320,4 C318,32 238,88 160,126 C82,88 2,32 0,4 Z"
+              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
                     fill="url(#coverGingham)" stroke="#C7622C" stroke-width="5" />
             </svg>
           </div>
