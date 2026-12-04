@@ -277,15 +277,18 @@
       pointer-events: none;
     }
 
-    /* Gingham lining inside the envelope (upper interior, the red-boxed area
-       in the user's screenshot) — hidden while closed, revealed as the flap
-       opens, so the open envelope has caro on the flap AND inside. */
+    /* Gingham interior triangle inside the envelope — the mirror of the
+       flap across the body's top edge: base = full body width at the top,
+       tip = the seal's centre (~50% of body height). Together with the open
+       flap it forms one gingham diamond. Hidden while closed, revealed as
+       the flap opens. NOT a rectangle: the dark-green body shows on both
+       sides of the triangle. */
     .envelope-inner-lining {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 60%;
+      height: 50%;
       z-index: 1;
       pointer-events: none;
       opacity: 0;
@@ -296,14 +299,14 @@
       opacity: 1;
     }
 
-    /* 3D Animated Top Flap — height 56% of the box so the open triangle
-       matches the reference (flap ~0.56x body height, not 0.68x). */
+    /* 3D Animated Top Flap — height 49% of the box so the open triangle
+       matches the reference (flap ~0.49x body height). */
     .envelope-flap-wrap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 56%;
+      height: 49%;
       transform-origin: top center;
       transform-style: preserve-3d;
       transition: transform 0.82s cubic-bezier(0.4, 0, 0.2, 1);
@@ -328,11 +331,12 @@
       transform: rotateY(180deg);
     }
 
-    /* Terracotta Campfire Wax Seal */
+    /* Terracotta Campfire Wax Seal — centre at 50% of the body height,
+       the tip of the interior gingham triangle. */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 56%;
+      top: 50%;
       transform: translate(-50%, -50%);
       width: 54px;
       height: 54px;
@@ -1838,8 +1842,9 @@
             <path d="M2,2 L160,112 M318,2 L160,112" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
           </svg>
 
-          <!-- Gingham lining inside the envelope (revealed when opening) -->
-          <svg class="envelope-inner-lining" viewBox="0 0 320 125" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Gingham interior triangle (revealed when opening): base = body
+               top edge, tip = seal centre. Mirror of the flap triangle. -->
+          <svg class="envelope-inner-lining" viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <pattern id="innerGingham" width="24" height="24" patternUnits="userSpaceOnUse">
                 <rect width="24" height="24" fill="#F8F1E1" />
@@ -1847,7 +1852,7 @@
                 <rect width="24" height="12" fill="rgba(136,152,99,0.55)" />
               </pattern>
             </defs>
-            <rect width="320" height="125" fill="url(#innerGingham)" />
+            <polygon points="0,0 320,0 160,104" fill="url(#innerGingham)" />
           </svg>
 
           <!-- Animated 3D Flap -->
