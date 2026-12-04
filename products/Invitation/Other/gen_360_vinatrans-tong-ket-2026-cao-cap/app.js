@@ -106,14 +106,14 @@
     function fitAll() { fitGuestNames(); fitOrgLabel(); fitSignRole(); }
     /* ---------- Khách Đảng uỷ: chữ ký "Tổng Giám đốc" thành "T/M ĐẢNG ỦY / BÍ THƯ" ----------
        Chỉ áp dụng khi tên khách là Đảng uỷ Phường Cầu Ông Lãnh. Trình bày như
-       ảnh user gửi: serif nghiêng, căn giữa, 2 dòng; màu chữ giữ nguyên bản gốc. */
+       ảnh user gửi: serif thẳng (không nghiêng), căn giữa, 2 dòng; màu chữ giữ nguyên bản gốc. */
     function fitSignRole() {
         if (guestName !== 'Đảng uỷ Phường Cầu Ông Lãnh, TP HCM') return;
         var role = document.querySelector('.sign-role');
         if (!role) return;
         role.innerHTML = 'T/M ĐẢNG ỦY<br>BÍ THƯ';
         role.style.fontFamily = 'var(--font-display)';
-        role.style.fontStyle = 'italic';
+        role.style.fontStyle = 'normal';
         role.style.fontWeight = '600';
         role.style.fontSize = '1.05rem';
         role.style.letterSpacing = '0.02em';
