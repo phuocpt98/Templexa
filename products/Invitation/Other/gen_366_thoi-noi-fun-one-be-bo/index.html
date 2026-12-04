@@ -1,0 +1,2074 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Thiệp Thôi Nôi — Bé Bơ Tròn 1 Tuổi!</title>
+  <meta name="description" content="Bé Bơ tròn 1 tuổi! Trân trọng kính mời bạn đến chung vui cùng gia đình — Thứ Ba 17/08/2027, 14:00, 123 Đường Ánh Dương, Quận 1, TP. HCM." />
+  <meta property="og:title" content="Bé Bơ tròn 1 tuổi!" />
+  <meta property="og:description" content="Thứ Ba 17/08/2027 • 14:00 • 123 Đường Ánh Dương, Quận 1, TP. HCM" />
+  <meta property="og:image" content="images/og-cover.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mali:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-desk: #EAE2D6;
+      --env-paper: #EFDECB;
+      --wax-red: #C61F1E;
+      --card-cream: #F9EAD3;
+      --stripe-cream: #F8E9D2;
+      --cobalt-blue: #1666AF;
+      --marigold-yellow: #F4A426;
+      --forest-green: #366B42;
+      --cherry-red: #DB251E;
+      --pill-red: #CF2723;
+      --ribbon-yellow: #F5B53D;
+      --font-display: 'Baloo 2', cursive, sans-serif;
+      --font-script: 'Mali', cursive, sans-serif;
+      --font-body: 'Quicksand', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-desk);
+      font-family: var(--font-body);
+      color: var(--cobalt-blue);
+      overflow-x: hidden;
+    }
+
+    /* Centered Mobile-First Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--stripe-cream);
+      box-shadow: 0 20px 55px rgba(55, 42, 26, 0.2);
+      overflow: hidden;
+    }
+
+    /* Floating Offline Music Toggle */
+    .music-btn {
+      position: fixed;
+      top: 12px;
+      right: max(12px, calc(50vw - 203px));
+      z-index: 140;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(22, 102, 175, 0.35);
+      background: rgba(249, 234, 211, 0.92);
+      backdrop-filter: blur(6px);
+      color: var(--cobalt-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(22, 102, 175, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .music-btn:hover { transform: scale(1.08); }
+    .music-btn.playing {
+      background: var(--cherry-red);
+      color: #FFFDF8;
+      border-color: var(--cherry-red);
+    }
+    .music-btn.playing svg { animation: spinSlow 4s linear infinite; }
+
+    /* ============================================================
+       SCREEN 1: FULL-HEIGHT HANDMADE PAPER ENVELOPE + RED WAX SEAL
+       ============================================================ */
+    #screen-envelope {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100dvh;
+      z-index: 100;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.5s ease 0.45s, visibility 0.5s ease 0.45s;
+    }
+    #screen-envelope.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Right / Backing Envelope Paper Panel */
+    .env-panel-right {
+      position: absolute;
+      inset: 0;
+      background-color: var(--env-paper);
+      background-image:
+        radial-gradient(ellipse at 70% 35%, rgba(255,250,242,0.5), transparent 65%),
+        url("data:image/svg+xml,%3Csvg width='180' height='180' viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C98744' opacity='0.38'%3E%3Cellipse cx='24' cy='30' rx='1.2' ry='3.5' transform='rotate(28 24 30)'/%3E%3Cellipse cx='92' cy='18' rx='1' ry='3' transform='rotate(-40 92 18)'/%3E%3Cellipse cx='145' cy='64' rx='1.1' ry='4' transform='rotate(16 145 64)'/%3E%3Cellipse cx='60' cy='112' rx='1.2' ry='3.2' transform='rotate(72 60 112)'/%3E%3Cellipse cx='158' cy='142' rx='1' ry='3.5' transform='rotate(-22 158 142)'/%3E%3Cellipse cx='35' cy='162' rx='1.1' ry='2.8' transform='rotate(45 35 162)'/%3E%3Ccircle cx='120' cy='92' r='1.1'/%3E%3Ccircle cx='80' cy='58' r='0.9'/%3E%3C/g%3E%3C/svg%3E");
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    #screen-envelope.opening .env-panel-right {
+      transform: translateX(105%);
+    }
+
+    /* Left Angled Triangular Flap + Red Piping + 3D Wax Seal */
+    .env-panel-left {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      transition: transform 0.85s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    #screen-envelope.opening .env-panel-left {
+      transform: translateX(-105%);
+    }
+
+    .env-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Glossy 3D Crimson Wax Seal */
+    .wax-seal-btn {
+      position: absolute;
+      left: 63%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 106px;
+      height: 106px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 8;
+      filter: drop-shadow(3px 7px 10px rgba(74, 24, 18, 0.4));
+      animation: sealPulse 2.6s ease-in-out infinite;
+    }
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    .env-hint {
+      position: absolute;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      background: rgba(249, 234, 211, 0.92);
+      border: 1.5px solid rgba(198, 31, 30, 0.35);
+      color: var(--wax-red);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      padding: 7px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(100, 40, 26, 0.14);
+      transition: opacity 0.3s ease;
+    }
+    #screen-envelope.opening .env-hint {
+      opacity: 0;
+    }
+
+    /* ============================================================
+       SHARED CARNIVAL STRIPE + COBALT WAVY CARD SHELL
+       ============================================================ */
+    .card-screen {
+      display: none;
+      width: 100%;
+      min-height: 100dvh;
+      /* Bold Retro Primary-Color Vertical Stripes */
+      background-color: var(--stripe-cream);
+      background-image: repeating-linear-gradient(
+        90deg,
+        #F8E9D2 0px, #F8E9D2 14px,
+        #1666AF 14px, #1666AF 38px,
+        #F8E9D2 38px, #F8E9D2 52px,
+        #F4A426 52px, #F4A426 76px,
+        #F8E9D2 76px, #F8E9D2 90px,
+        #366B42 90px, #366B42 114px,
+        #F8E9D2 114px, #F8E9D2 128px,
+        #DB251E 128px, #DB251E 152px
+      );
+      padding: 34px 13px 34px;
+      position: relative;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .card-screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 1;
+    }
+
+    /* Subtle vintage print texture over stripes & card */
+    .card-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0.16;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    .wavy-shell {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 18px 24px;
+      z-index: 2;
+    }
+
+    .wavy-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 12px rgba(36, 48, 66, 0.14));
+    }
+
+    .wavy-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    #screen-details .wavy-shell {
+      flex: 0 0 auto;
+      padding: 18px 18px 22px;
+    }
+
+    /* ============================================================
+       SCREEN 2: PAGE 1 — IT'S FUN TO BE ONE!
+       ============================================================ */
+    .bunting-top-svg {
+      width: 94%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin-top: 2px;
+      margin-bottom: -4px;
+    }
+
+    .hero-top-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      padding-top: 4px;
+    }
+
+    .star-left-accent {
+      position: absolute;
+      left: 6px;
+      top: -6px;
+      width: 28px;
+      height: 28px;
+      animation: floatGentle 3.6s ease-in-out infinite;
+    }
+    .star-right-accent {
+      position: absolute;
+      right: 4px;
+      top: -8px;
+      width: 28px;
+      height: 28px;
+      animation: floatGentle 3.8s ease-in-out infinite 0.5s;
+    }
+
+    .hero-title-block {
+      position: relative;
+      text-align: center;
+      padding-right: 42px;
+      z-index: 3;
+    }
+
+    .title-its-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transform: rotate(-4deg);
+      margin-bottom: -6px;
+    }
+    .title-its {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 36px;
+      line-height: 1;
+      color: #C92420;
+      letter-spacing: 0.02em;
+    }
+
+    .title-fun {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 66px;
+      line-height: 0.94;
+      letter-spacing: 0.01em;
+      transform: rotate(-4deg);
+      display: block;
+      margin: 4px 0 -2px;
+    }
+    .title-fun.vi-compact {
+      font-size: 52px;
+    }
+
+    .title-tobe {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 27px;
+      line-height: 1.05;
+      color: #C92420;
+      letter-spacing: 0.03em;
+      transform: rotate(-3deg);
+      margin-top: 2px;
+    }
+
+    /* 3 Floating Balloons Cluster */
+    .balloons-hero-svg {
+      position: absolute;
+      right: -2px;
+      top: 16px;
+      width: 112px;
+      height: 196px;
+      z-index: 4;
+      pointer-events: none;
+      animation: bobBalloon 4.2s ease-in-out infinite;
+    }
+
+    /* Circular Baby Portrait + Overlapping Gingham Party Hat */
+    .portrait-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 34px 0 10px;
+      padding-right: 44px;
+    }
+
+    .confetti-scatter-svg {
+      position: absolute;
+      left: 0;
+      top: -18px;
+      width: 100%;
+      height: 210px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .baby-circle-wrap {
+      position: relative;
+      width: 164px;
+      height: 164px;
+      z-index: 3;
+    }
+
+    .baby-circle-mask {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #E9DEC9;
+      box-shadow: 0 8px 20px rgba(48, 38, 26, 0.14);
+      border: 3px solid rgba(249, 234, 211, 0.9);
+    }
+    .baby-circle-mask img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 26%;
+      display: block;
+    }
+
+    /* Blue Gingham Party Hat perched on top-left of baby's head */
+    .baby-hat-svg {
+      position: absolute;
+      left: 6px;
+      top: -32px;
+      width: 72px;
+      height: 82px;
+      transform: rotate(-19deg);
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px rgba(34, 48, 72, 0.22));
+    }
+
+    /* Giant Multicolor "ONE!" / "1 TUỔI!" */
+    .giant-one {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 92px;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-align: center;
+      margin: 4px 0 6px;
+      user-select: none;
+    }
+    .giant-one.vi-mode {
+      font-size: 68px;
+      letter-spacing: 0.01em;
+      margin: 6px 0 8px;
+    }
+    .c-red { color: var(--cherry-red); }
+    .c-blue { color: var(--cobalt-blue); }
+    .c-yellow { color: var(--marigold-yellow); }
+    .c-green { color: var(--forest-green); }
+
+    /* Curved Yellow Swallowtail Ribbon Banner */
+    .ribbon-banner-wrap {
+      position: relative;
+      width: 94%;
+      max-width: 330px;
+      margin: 0 auto 10px;
+    }
+    .ribbon-banner-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ribbon-text-svg {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16.5px;
+      fill: var(--cobalt-blue);
+      letter-spacing: 0.04em;
+    }
+
+    /* Cherry-Red Pill Button ("LET'S PARTY!") */
+    .party-cta-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .party-cta-btn {
+      background: var(--pill-red);
+      color: #FFFDF8;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 26px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(207, 39, 35, 0.3);
+      transition: transform 0.22s cubic-bezier(0.34, 1.45, 0.64, 1), background 0.2s ease;
+    }
+    .party-cta-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      background: #B91E1A;
+    }
+    .party-cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* ============================================================
+       SCREEN 3: PAGE 2 — THE PARTY DETAILS
+       ============================================================ */
+    .details-arch-svg {
+      width: 98%;
+      max-width: 344px;
+      height: auto;
+      display: block;
+      margin-top: 2px;
+      overflow: visible;
+    }
+    .details-arch-text {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: 0.02em;
+    }
+
+    .details-sub-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: -12px;
+    }
+    .details-sub-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 32px;
+      line-height: 1;
+      color: #CF2723;
+      letter-spacing: 0.04em;
+    }
+
+    .gingham-bow-svg {
+      width: 68px;
+      height: 44px;
+      display: block;
+      margin: 2px auto 10px;
+    }
+
+    /* WHEN & WHERE 2-Column Grid */
+    .when-where-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .when-where-grid::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 34px;
+      bottom: 8px;
+      width: 1.5px;
+      background: rgba(244, 164, 38, 0.85);
+      transform: translateX(-50%);
+    }
+
+    .ww-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 8px;
+    }
+
+    .ww-pill {
+      display: inline-block;
+      background: #F6BE52;
+      border-radius: 999px;
+      padding: 3px 16px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      transform: rotate(-1.5deg);
+    }
+    .ww-pill.when { color: #C92420; }
+    .ww-pill.where { color: var(--cobalt-blue); transform: rotate(1.5deg); }
+
+    .ww-icon-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: transform 0.22s ease;
+    }
+    .ww-icon-btn:hover { transform: scale(1.06); }
+
+    .ww-icon {
+      width: 82px;
+      height: 76px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .ww-script {
+      font-family: var(--font-script);
+      font-style: italic;
+      font-weight: 600;
+      font-size: 11.5px;
+      line-height: 1.48;
+      color: var(--cobalt-blue);
+    }
+
+    /* THE PLAN 4-Column Timeline */
+    .plan-heading-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 2px 0 12px;
+    }
+    .plan-rule {
+      flex: 1;
+      height: 1.5px;
+      background: rgba(244, 164, 38, 0.85);
+    }
+    .plan-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .plan-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-bottom: 14px;
+    }
+
+    .plan-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2px 4px;
+      position: relative;
+    }
+    .plan-item + .plan-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 1.2px;
+      background: rgba(244, 164, 38, 0.72);
+    }
+
+    .plan-icon {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      display: block;
+      margin-bottom: 6px;
+    }
+    .plan-time {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--cobalt-blue);
+      line-height: 1.1;
+    }
+    .plan-desc {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 9.8px;
+      line-height: 1.25;
+      color: #215A8F;
+      margin-top: 2px;
+    }
+
+    /* Bottom Footer Vignette */
+    .details-footer {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: 4px;
+      min-height: 132px;
+    }
+
+    .hat-gift-wrap {
+      position: relative;
+      width: 44%;
+      flex-shrink: 0;
+    }
+    .hat-gift-img {
+      width: 100%;
+      max-width: 152px;
+      height: auto;
+      display: block;
+      animation: floatGentle 4.4s ease-in-out infinite;
+    }
+    .hat-rays-svg {
+      position: absolute;
+      top: -12px;
+      left: 42%;
+      width: 36px;
+      height: 28px;
+      pointer-events: none;
+    }
+
+    .motto-center {
+      flex: 1;
+      text-align: center;
+      padding: 0 4px 18px;
+      transform: rotate(-8deg);
+    }
+    .motto-text {
+      font-family: var(--font-script);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.3;
+      color: var(--cobalt-blue);
+    }
+    .motto-heart {
+      width: 14px;
+      height: 14px;
+      display: block;
+      margin: 6px auto 0;
+    }
+
+    .balloons-footer-svg {
+      width: 82px;
+      height: 142px;
+      flex-shrink: 0;
+      margin-right: -4px;
+      margin-bottom: -6px;
+      pointer-events: none;
+      animation: bobBalloon 4.1s ease-in-out infinite 0.4s;
+    }
+
+    /* Compact Interactive Action Dock below Page 2 Wavy Card */
+    .action-dock {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      margin-top: 16px;
+      background: var(--card-cream);
+      border: 3.5px solid var(--cobalt-blue);
+      border-radius: 20px;
+      padding: 14px 12px 12px;
+      box-shadow: 0 6px 18px rgba(22, 102, 175, 0.16);
+      text-align: center;
+    }
+
+    .mini-countdown {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mc-box {
+      background: #FFF9EE;
+      border: 1.5px solid rgba(244, 164, 38, 0.65);
+      border-radius: 10px;
+      min-width: 58px;
+      padding: 5px 4px;
+    }
+    .mc-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 20px;
+      line-height: 1;
+      color: var(--cherry-red);
+      display: block;
+    }
+    .mc-lbl {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 9px;
+      color: var(--cobalt-blue);
+      letter-spacing: 0.04em;
+    }
+
+    .dock-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .dock-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.18s ease;
+    }
+    .dock-btn:hover { transform: translateY(-2px); }
+    .dock-btn.primary {
+      background: var(--cherry-red);
+      color: #FFFDF8;
+    }
+    .dock-btn.secondary {
+      background: var(--cobalt-blue);
+      color: #FFFDF8;
+    }
+
+    .dock-nav-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 2px;
+    }
+    .dock-link-btn {
+      background: none;
+      border: none;
+      color: var(--forest-green);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 11.5px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* ============================================================
+       MODALS (RSVP & GOOGLE MAPS)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 42, 68, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 372px;
+      background: var(--card-cream);
+      border: 3.5px solid var(--cobalt-blue);
+      border-radius: 22px;
+      padding: 22px 18px 18px;
+      box-shadow: 0 22px 48px rgba(15, 36, 62, 0.34);
+      animation: popIn 0.28s cubic-bezier(0.34, 1.35, 0.64, 1);
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #F4DFBE;
+      color: var(--cherry-red);
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--cherry-red);
+      text-align: center;
+      margin-bottom: 10px;
+      /* Sửa: nút × tuyệt đối ở góc phải đè lên chữ tiêu đề
+         (đo thật: đè 22px ở mọi cỡ màn hình) — chừa rãnh 2 bên. */
+      padding: 0 34px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 12px;
+      color: var(--cobalt-blue);
+      margin-bottom: 5px;
+    }
+    .form-input {
+      width: 100%;
+      height: 38px;
+      border: 1.8px solid rgba(22, 102, 175, 0.35);
+      border-radius: 10px;
+      background: #FFFDF8;
+      padding: 0 11px;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 13.5px;
+      color: #163A5F;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--cherry-red);
+    }
+
+    .attend-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .attend-opt {
+      border: 2px solid rgba(22, 102, 175, 0.25);
+      border-radius: 10px;
+      background: #FFF8EA;
+      color: var(--cobalt-blue);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 9px 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .attend-opt.selected {
+      background: var(--marigold-yellow);
+      border-color: var(--marigold-yellow);
+      color: #522B00;
+    }
+
+    .modal-submit {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      background: var(--cherry-red);
+      color: #FFFDF8;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 16px;
+      padding: 11px;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+    .modal-submit.blue { background: var(--cobalt-blue); }
+    .modal-submit.yellow { background: var(--marigold-yellow); color: #4A2800; }
+
+    .rsvp-feedback {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #E8F5EB;
+      border: 1.5px solid var(--forest-green);
+      color: var(--forest-green);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-align: center;
+      line-height: 1.45;
+    }
+    .rsvp-feedback.show { display: block; animation: popIn 0.3s ease; }
+
+    .map-info-box {
+      background: #FFF9EE;
+      border: 1.8px dashed rgba(22, 102, 175, 0.38);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .map-venue {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--cobalt-blue);
+      margin-bottom: 4px;
+    }
+    .map-addr {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2B527A;
+      line-height: 1.45;
+    }
+    .modal-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .modal-link-cta {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      border-radius: 999px;
+      background: var(--cobalt-blue);
+      color: #FFFDF8;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 14px;
+      padding: 10px;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 9px;
+      height: 9px;
+      border-radius: 2px;
+      z-index: 300;
+      pointer-events: none;
+      animation: confettiFall 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+    }
+
+    /* Keyframes */
+    @keyframes sealPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); }
+      50% { transform: translate(-50%, -50%) scale(1.045); }
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes bobBalloon {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(95vh) rotate(560deg); opacity: 0; }
+    }
+
+    @media (max-width: 380px) {
+      .title-its { font-size: 32px; }
+      .title-fun { font-size: 54px; }
+      .title-fun.vi-compact { font-size: 44px; }
+      .giant-one { font-size: 74px; }
+      .giant-one.vi-mode { font-size: 54px; }
+      .baby-circle-wrap { width: 142px; height: 142px; }
+      .balloons-hero-svg { width: 96px; height: 168px; }
+      .plan-icon { width: 44px; height: 44px; }
+    }
+
+    /* Sửa: ở 381–480px (điện thoại 390px) bóng bay vẫn đè chữ "VUI KHI"
+       (đo thật: bóng che ~20px chữ I cuối ở 390px) — thu nhỏ bóng +
+       chữ hero theo đúng cỡ của breakpoint 380px. */
+    @media (max-width: 480px) {
+      .title-fun.vi-compact { font-size: 44px; }
+      .balloons-hero-svg { width: 96px; height: 168px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <!-- Offline Web Audio Music Toggle -->
+    <button class="music-btn" id="music-toggle" aria-label="Bật / tắt nhạc nền" title="Bật / tắt nhạc nền">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </button>
+
+    <!-- ============================================================
+         SCREEN 1: FULL-SCREEN TEXTURED ENVELOPE WITH RED WAX SEAL
+         ============================================================ -->
+    <section id="screen-envelope" role="button" tabindex="0" aria-label="Nhấn vào con dấu sáp đỏ để mở thiệp">
+      <!-- Right / Back Stationery Panel -->
+      <div class="env-panel-right">
+        <svg class="env-svg" viewBox="0 0 430 860" preserveAspectRatio="none" aria-hidden="true">
+          <!-- Subtle diagonal fold lines on right envelope backing -->
+          <line x1="296" y1="0" x2="150" y2="124" stroke="#CBB59B" stroke-width="2.5" />
+          <line x1="296" y1="0" x2="152" y2="125" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+          <line x1="150" y1="734" x2="298" y2="860" stroke="#CBB59B" stroke-width="2.5" />
+          <line x1="152" y1="733" x2="300" y2="859" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" />
+        </svg>
+      </div>
+
+      <!-- Left Angled Flap with Crimson Red Trim & 3D Wax Seal -->
+      <div class="env-panel-left">
+        <svg class="env-svg" viewBox="0 0 430 860" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <filter id="flapShadow" x="-10%" y="-5%" width="130%" height="110%">
+              <feDropShadow dx="6" dy="2" stdDeviation="8" flood-color="#5B4229" flood-opacity="0.28" />
+            </filter>
+            <pattern id="paperFlecks" width="160" height="160" patternUnits="userSpaceOnUse">
+              <rect width="160" height="160" fill="#F1E1CF" />
+              <g fill="#C88743" opacity="0.34">
+                <ellipse cx="22" cy="36" rx="1.1" ry="3.2" transform="rotate(30 22 36)" />
+                <ellipse cx="96" cy="24" rx="1" ry="3" transform="rotate(-35 96 24)" />
+                <ellipse cx="136" cy="78" rx="1.1" ry="3.6" transform="rotate(15 136 78)" />
+                <ellipse cx="52" cy="118" rx="1.1" ry="2.8" transform="rotate(64 52 118)" />
+                <ellipse cx="122" cy="144" rx="1" ry="3.2" transform="rotate(-24 122 144)" />
+                <circle cx="72" cy="72" r="1" />
+              </g>
+            </pattern>
+          </defs>
+
+          <!-- Left Triangular Envelope Flap -->
+          <polygon points="0,0 80,0 278,430 62,860 0,860" fill="url(#paperFlecks)" filter="url(#flapShadow)" />
+          <!-- Crimson Red Ribbon Piping Trim -->
+          <polyline points="74,0 272,430 56,860" fill="none" stroke="#BA1D1C" stroke-width="12" stroke-linejoin="round" />
+          <polyline points="74,0 272,430 56,860" fill="none" stroke="#F8E7D2" stroke-width="1.8" stroke-linejoin="round" />
+          <polyline points="70,0 268,430 52,860" fill="none" stroke="#9B1414" stroke-width="1.5" stroke-linejoin="round" />
+        </svg>
+
+        <!-- Glossy 3D Party-Hat Wax Seal -->
+        <button class="wax-seal-btn" id="wax-seal-btn" type="button" aria-label="Mở thiệp">
+          <svg viewBox="0 0 120 120" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#EB4842" />
+                <stop offset="50%" stop-color="#C31D1C" />
+                <stop offset="100%" stop-color="#7B0B0B" />
+              </radialGradient>
+              <radialGradient id="waxInner" cx="42%" cy="38%" r="65%">
+                <stop offset="0%" stop-color="#D42624" />
+                <stop offset="100%" stop-color="#8C0F0F" />
+              </radialGradient>
+            </defs>
+            <!-- Organic molten wax blob outer silhouette -->
+            <path
+              d="M60,7 C74,5 86,13 95,21 C106,30 113,44 112,60 C111,76 102,91 90,101 C77,111 63,115 47,112 C31,109 18,98 12,83 C6,68 7,50 15,35 C23,20 42,9 60,7 Z"
+              fill="url(#waxGrad)"
+            />
+            <!-- Specular wax rim shine -->
+            <path
+              d="M25,36 C33,22 48,15 66,15 C78,15 88,21 95,30"
+              fill="none"
+              stroke="rgba(255,214,205,0.45)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <!-- Inner sunken stamp ring -->
+            <circle cx="60" cy="60" r="37" fill="url(#waxInner)" stroke="#E34B45" stroke-width="2.5" />
+            <circle cx="60" cy="60" r="33" fill="none" stroke="rgba(90,6,6,0.55)" stroke-width="2" />
+            <!-- Embossed Party Hat + Pom-Pom + Sunburst Rays -->
+            <g fill="none" stroke="#F06860" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M60,40 L44,80 L76,80 Z" fill="#B51918" />
+              <line x1="54" y1="56" x2="67" y2="52" />
+              <line x1="50" y1="67" x2="71" y2="62" />
+              <line x1="47" y1="76" x2="74" y2="71" />
+              <!-- Pom-pom star -->
+              <circle cx="60" cy="36" r="4.5" fill="#DF3D39" />
+              <!-- Left rays -->
+              <line x1="35" y1="54" x2="42" y2="57" />
+              <line x1="33" y1="63" x2="41" y2="63" />
+              <line x1="35" y1="72" x2="42" y2="69" />
+              <!-- Right rays -->
+              <line x1="85" y1="54" x2="78" y2="57" />
+              <line x1="87" y1="63" x2="79" y2="63" />
+              <line x1="85" y1="72" x2="78" y2="69" />
+            </g>
+          </svg>
+        </button>
+      </div>
+
+      <div class="env-hint" data-i18n="envHint">NHẤN VÀO CON DẤU ĐỂ MỞ THIỆP</div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2: PAGE 1 — "IT'S FUN TO BE ONE!"
+         ============================================================ -->
+    <main class="card-screen active" id="screen-invitation">
+      <div class="wavy-shell">
+        <!-- Cobalt-Blue Wavy Scalloped Card Frame SVG -->
+        <svg class="wavy-border-svg" viewBox="0 0 400 780" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M 24,14
+               C 44,4 64,22 86,12 C 108,2 128,22 150,12 C 172,2 192,22 214,12 C 236,2 256,22 278,12 C 300,2 320,22 342,12 C 362,4 382,12 386,28
+               C 394,52 378,76 386,102 C 394,128 378,152 386,178 C 394,204 378,228 386,254 C 394,280 378,304 386,330
+               C 394,356 378,380 386,406 C 394,432 378,456 386,482 C 394,508 378,532 386,558 C 394,584 378,608 386,634
+               C 394,660 378,684 386,710 C 394,736 388,758 372,766
+               C 350,776 330,758 308,768 C 286,778 266,758 244,768 C 222,778 202,758 180,768 C 158,778 138,758 116,768 C 94,778 74,758 52,768 C 34,775 18,766 14,750
+               C 6,726 22,702 14,676 C 6,650 22,626 14,600 C 6,574 22,550 14,524 C 6,498 22,474 14,448
+               C 6,422 22,398 14,372 C 6,346 22,322 14,296 C 6,270 22,246 14,220 C 6,194 22,170 14,144
+               C 6,118 22,94 14,68 C 6,44 12,22 24,14 Z"
+            fill="#F9EAD3"
+            stroke="#1666AF"
+            stroke-width="6.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <div class="wavy-content">
+          <!-- Top 5-Flag Bunting Garland (with Blue Gingham center flag) -->
+          <svg class="bunting-top-svg" viewBox="0 0 340 72" aria-hidden="true">
+            <defs>
+              <pattern id="ginghamFlag" width="12" height="12" patternUnits="userSpaceOnUse">
+                <rect width="12" height="12" fill="#FFFFFF" />
+                <rect width="6" height="6" fill="#1666AF" />
+                <rect x="6" y="6" width="6" height="6" fill="#1666AF" />
+                <rect x="6" y="0" width="6" height="6" fill="#7AB0DF" opacity="0.55" />
+                <rect x="0" y="6" width="6" height="6" fill="#7AB0DF" opacity="0.55" />
+              </pattern>
+            </defs>
+            <!-- Twine string with cute end bows -->
+            <path d="M26,16 C18,6 10,12 18,19 M26,16 C16,22 14,28 22,26" fill="none" stroke="#221D1A" stroke-width="2" stroke-linecap="round" />
+            <path d="M314,16 C322,6 330,12 322,19 M314,16 C324,22 326,28 318,26" fill="none" stroke="#221D1A" stroke-width="2" stroke-linecap="round" />
+            <path d="M26,16 Q170,48 314,16" fill="none" stroke="#221D1A" stroke-width="2.2" stroke-linecap="round" />
+            <!-- 5 Pennant Flags -->
+            <polygon points="40,19 84,26 48,62" fill="#DB251E" />
+            <polygon points="88,27 134,31 104,67" fill="#F4A426" />
+            <polygon points="140,32 192,32 166,70" fill="url(#ginghamFlag)" />
+            <polygon points="198,31 246,27 230,67" fill="#366B42" />
+            <polygon points="252,26 296,19 288,62" fill="#F4A426" />
+          </svg>
+
+          <!-- Stacked Multicolor Hero Title + 3 Floating Balloons -->
+          <div class="hero-top-stage">
+            <!-- Yellow Star Left -->
+            <svg class="star-left-accent" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M18,3 L22,13 L33,14 L25,21 L27,32 L18,26 L9,32 L11,21 L3,14 L14,13 Z" fill="#F4A426" stroke="#F4A426" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+            <!-- Blue Star Right -->
+            <svg class="star-right-accent" viewBox="0 0 36 36" aria-hidden="true">
+              <path d="M18,3 L22,13 L33,14 L25,21 L27,32 L18,26 L9,32 L11,21 L3,14 L14,13 Z" fill="#1666AF" stroke="#1666AF" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+
+            <div class="hero-title-block">
+              <div class="title-its-row">
+                <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+                  <path d="M6,8 L22,16 M4,20 L20,22" stroke="#F4A426" stroke-width="4.2" stroke-linecap="round" />
+                </svg>
+                <span class="title-its" data-i18n="p1Top">THẬT LÀ</span>
+                <svg width="24" height="24" viewBox="0 0 28 28" aria-hidden="true">
+                  <path d="M22,8 L6,16 M24,20 L8,22" stroke="#F4A426" stroke-width="4.2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="title-fun vi-compact" id="p1-fun-word">
+                <span class="c-blue">V</span><span class="c-yellow">U</span><span class="c-green">I</span>
+                <span class="c-blue">K</span><span class="c-yellow">H</span><span class="c-green">I</span>
+              </div>
+              <div class="title-tobe" data-i18n="p1Sub">BÉ TRÒN</div>
+            </div>
+
+            <!-- 3 Bobbing Balloons (Red, Yellow Smiley, Blue) + Red Bow -->
+            <svg class="balloons-hero-svg" viewBox="0 0 130 220" aria-hidden="true">
+              <!-- Strings -->
+              <path d="M46,92 C58,120 66,144 64,166 C60,186 48,200 40,214" fill="none" stroke="#221D1A" stroke-width="2" stroke-linecap="round" />
+              <path d="M84,124 C78,144 70,156 64,166 C66,184 62,202 58,215" fill="none" stroke="#221D1A" stroke-width="2" stroke-linecap="round" />
+              <path d="M98,148 C86,158 74,162 64,166" fill="none" stroke="#221D1A" stroke-width="2" stroke-linecap="round" />
+
+              <!-- Blue Balloon (Back Right) -->
+              <g transform="rotate(24 98 118)">
+                <ellipse cx="98" cy="118" rx="22" ry="28" fill="#1666AF" />
+                <polygon points="94,145 102,145 98,151" fill="#1666AF" />
+                <path d="M87,104 C85,112 85,120 88,126" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+
+              <!-- Red Balloon (Top Left) -->
+              <g transform="rotate(-12 46 54)">
+                <ellipse cx="46" cy="54" rx="28" ry="35" fill="#DB251E" />
+                <polygon points="41,88 51,88 46,95" fill="#DB251E" />
+                <path d="M31,38 C28,48 29,60 34,68" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-linecap="round" />
+              </g>
+
+              <!-- Yellow Smiley Balloon (Center) -->
+              <g transform="rotate(10 86 84)">
+                <ellipse cx="86" cy="84" rx="25" ry="31" fill="#F4A426" />
+                <polygon points="81,114 91,114 86,120" fill="#F4A426" />
+                <!-- Cute Smiley Face -->
+                <ellipse cx="79" cy="79" rx="2.6" ry="4.2" fill="#221D1A" />
+                <ellipse cx="92" cy="79" rx="2.6" ry="4.2" fill="#221D1A" />
+                <path d="M75,88 C79,97 92,97 96,88" fill="none" stroke="#221D1A" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+
+              <!-- Cute Red Ribbon Bow around strings -->
+              <g transform="translate(62 166) rotate(-6)">
+                <path d="M0,0 C-12,-14 -24,-8 -20,2 C-16,10 -6,6 0,2 Z" fill="none" stroke="#DB251E" stroke-width="3.6" stroke-linejoin="round" />
+                <path d="M0,0 C12,-14 24,-8 20,2 C16,10 6,6 0,2 Z" fill="none" stroke="#DB251E" stroke-width="3.6" stroke-linejoin="round" />
+                <path d="M-2,2 L-14,18 M2,2 L12,20" stroke="#DB251E" stroke-width="3.6" stroke-linecap="round" />
+                <circle cx="0" cy="1" r="4" fill="#DB251E" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Centerpiece Baby Circle + Overlapping Blue Gingham Party Hat + Confetti -->
+          <div class="portrait-stage">
+            <!-- Colorful Confetti Dashes & Dots -->
+            <svg class="confetti-scatter-svg" viewBox="0 0 360 220" aria-hidden="true">
+              <line x1="20" y1="22" x2="32" y2="34" stroke="#DB251E" stroke-width="5" stroke-linecap="round" />
+              <line x1="26" y1="62" x2="18" y2="78" stroke="#366B42" stroke-width="5" stroke-linecap="round" />
+              <circle cx="38" cy="100" r="4.5" fill="#DB251E" />
+              <line x1="24" y1="126" x2="40" y2="134" stroke="#1666AF" stroke-width="5" stroke-linecap="round" />
+              <line x1="20" y1="158" x2="44" y2="156" stroke="#F4A426" stroke-width="5" stroke-linecap="round" />
+              <line x1="26" y1="186" x2="44" y2="176" stroke="#DB251E" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Around top-right of circle -->
+              <line x1="168" y1="18" x2="165" y2="40" stroke="#DB251E" stroke-width="5" stroke-linecap="round" />
+              <line x1="204" y1="26" x2="192" y2="44" stroke="#1666AF" stroke-width="5" stroke-linecap="round" />
+              <line x1="234" y1="10" x2="246" y2="-2" stroke="#F4A426" stroke-width="5" stroke-linecap="round" />
+              <line x1="224" y1="66" x2="244" y2="60" stroke="#F4A426" stroke-width="5" stroke-linecap="round" />
+              <line x1="216" y1="102" x2="246" y2="112" stroke="#DB251E" stroke-width="5" stroke-linecap="round" />
+
+              <!-- Far right edge confetti -->
+              <circle cx="332" cy="96" r="4.5" fill="#DB251E" />
+              <line x1="316" y1="138" x2="326" y2="154" stroke="#1666AF" stroke-width="5" stroke-linecap="round" />
+              <circle cx="294" cy="176" r="4.5" fill="#F4A426" />
+            </svg>
+
+            <div class="baby-circle-wrap">
+              <!-- Blue-and-White Gingham Party Hat perched on top-left -->
+              <svg class="baby-hat-svg" viewBox="0 0 84 96" aria-hidden="true">
+                <defs>
+                  <pattern id="hatGingham" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                    <rect width="14" height="14" fill="#FFFFFF" />
+                    <rect width="7" height="7" fill="#1666AF" />
+                    <rect x="7" y="7" width="7" height="7" fill="#1666AF" />
+                    <rect x="7" y="0" width="7" height="7" fill="#6AA5DB" opacity="0.55" />
+                    <rect x="0" y="7" width="7" height="7" fill="#6AA5DB" opacity="0.55" />
+                  </pattern>
+                </defs>
+                <!-- Hat cone -->
+                <path d="M42,20 L10,80 Q42,90 74,80 Z" fill="url(#hatGingham)" stroke="#1666AF" stroke-width="1.5" />
+                <!-- Fluffy cherry-red pom-pom on top -->
+                <circle cx="42" cy="16" r="10.5" fill="#C92420" />
+                <circle cx="38" cy="12" r="4.5" fill="#E33E37" />
+                <circle cx="46" cy="13" r="4" fill="#E33E37" />
+                <!-- Red scalloped brim pom-poms -->
+                <circle cx="14" cy="80" r="5" fill="#DB251E" />
+                <circle cx="24" cy="83" r="5" fill="#DB251E" />
+                <circle cx="36" cy="85" r="5" fill="#DB251E" />
+                <circle cx="48" cy="85" r="5" fill="#DB251E" />
+                <circle cx="60" cy="83" r="5" fill="#DB251E" />
+                <circle cx="70" cy="80" r="5" fill="#DB251E" />
+              </svg>
+
+              <div class="baby-circle-mask">
+                <img src="images/baby-photo.jpg" alt="Ảnh bé tròn 1 tuổi" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Giant Multicolor Block Letters ("1 TUỔI!" / "ONE!") -->
+          <div class="giant-one vi-mode" id="giant-one-word">
+            <span class="c-red">1</span>&nbsp;<span class="c-blue">T</span><span class="c-yellow">U</span><span class="c-green">Ổ</span><span class="c-blue">I</span><span class="c-red">!</span>
+          </div>
+
+          <!-- Curved Yellow Swallowtail Ribbon Banner with Typewriter Text -->
+          <div class="ribbon-banner-wrap">
+            <svg class="ribbon-banner-svg" viewBox="0 0 340 62" aria-label="Thông báo bé tròn 1 tuổi">
+              <defs>
+                <path id="ribbonCurve" d="M 52,37 Q 170,15 288,37" />
+              </defs>
+              <!-- Swallowtail Ribbon Shape -->
+              <path
+                d="M 14,26 Q 170,-4 326,26 L 314,40 L 330,54 Q 170,22 10,54 L 26,40 Z"
+                fill="#F5B53D"
+              />
+              <!-- Red Star Left -->
+              <polygon points="44,24 46.6,29.5 52.5,30 48,34 49.4,40 44,36.8 38.6,40 40,34 35.5,30 41.4,29.5" fill="#DB251E" />
+              <!-- Red Star Right -->
+              <polygon points="296,24 298.6,29.5 304.5,30 300,34 301.4,40 296,36.8 290.6,40 292,34 287.5,30 293.4,29.5" fill="#DB251E" />
+              <!-- Curved Cobalt Text -->
+              <text class="ribbon-text-svg" text-anchor="middle">
+                <textPath href="#ribbonCurve" startOffset="50%" id="ribbon-typewriter-text">BÉ BƠ ĐÃ TRÒN 1 TUỔI</textPath>
+              </text>
+            </svg>
+          </div>
+
+          <!-- Cherry-Red Pill CTA ("XEM CHI TIẾT TIỆC!" / "LET'S PARTY!") -->
+          <div class="party-cta-row">
+            <svg width="24" height="32" viewBox="0 0 26 36" aria-hidden="true">
+              <line x1="6" y1="6" x2="22" y2="11" stroke="#1666AF" stroke-width="4" stroke-linecap="round" />
+              <line x1="4" y1="18" x2="22" y2="18" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+              <line x1="6" y1="30" x2="22" y2="25" stroke="#366B42" stroke-width="4" stroke-linecap="round" />
+            </svg>
+
+            <button class="party-cta-btn" id="goto-details-btn" type="button" data-i18n="ctaParty">
+              XEM CHI TIẾT TIỆC!
+            </button>
+
+            <svg width="24" height="32" viewBox="0 0 26 36" aria-hidden="true">
+              <line x1="20" y1="6" x2="4" y2="11" stroke="#1666AF" stroke-width="4" stroke-linecap="round" />
+              <line x1="22" y1="18" x2="4" y2="18" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+              <line x1="20" y1="30" x2="4" y2="25" stroke="#366B42" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ============================================================
+         SCREEN 3: PAGE 2 — "THE PARTY DETAILS"
+         ============================================================ -->
+    <section class="card-screen" id="screen-details">
+      <div class="wavy-shell">
+        <!-- Cobalt-Blue Wavy Scalloped Card Frame SVG -->
+        <svg class="wavy-border-svg" viewBox="0 0 400 780" preserveAspectRatio="none" aria-hidden="true">
+          <path
+            d="M 24,14
+               C 44,4 64,22 86,12 C 108,2 128,22 150,12 C 172,2 192,22 214,12 C 236,2 256,22 278,12 C 300,2 320,22 342,12 C 362,4 382,12 386,28
+               C 394,52 378,76 386,102 C 394,128 378,152 386,178 C 394,204 378,228 386,254 C 394,280 378,304 386,330
+               C 394,356 378,380 386,406 C 394,432 378,456 386,482 C 394,508 378,532 386,558 C 394,584 378,608 386,634
+               C 394,660 378,684 386,710 C 394,736 388,758 372,766
+               C 350,776 330,758 308,768 C 286,778 266,758 244,768 C 222,778 202,758 180,768 C 158,778 138,758 116,768 C 94,778 74,758 52,768 C 34,775 18,766 14,750
+               C 6,726 22,702 14,676 C 6,650 22,626 14,600 C 6,574 22,550 14,524 C 6,498 22,474 14,448
+               C 6,422 22,398 14,372 C 6,346 22,322 14,296 C 6,270 22,246 14,220 C 6,194 22,170 14,144
+               C 6,118 22,94 14,68 C 6,44 12,22 24,14 Z"
+            fill="#F9EAD3"
+            stroke="#1666AF"
+            stroke-width="6.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+
+        <div class="wavy-content">
+          <!-- Curved Multicolor Arched Title -->
+          <svg class="details-arch-svg" viewBox="0 0 360 72" aria-label="Chi tiết buổi tiệc">
+            <defs>
+              <path id="detailsArchPath" d="M 16,68 Q 180,10 344,68" />
+            </defs>
+            <text class="details-arch-text" text-anchor="middle">
+              <textPath href="#detailsArchPath" startOffset="50%" id="details-arch-text"></textPath>
+            </text>
+          </svg>
+
+          <!-- Sub-heading with Yellow Burst Rays -->
+          <div class="details-sub-row">
+            <svg width="26" height="28" viewBox="0 0 28 32" aria-hidden="true">
+              <line x1="6" y1="6" x2="22" y2="12" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+              <line x1="4" y1="18" x2="22" y2="18" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+              <line x1="8" y1="29" x2="22" y2="23" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+            </svg>
+            <span class="details-sub-title" data-i18n="p2Sub">THÔI NÔI</span>
+            <svg width="26" height="28" viewBox="0 0 28 32" aria-hidden="true">
+              <line x1="22" y1="6" x2="6" y2="12" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+              <line x1="24" y1="18" x2="6" y2="18" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+              <line x1="20" y1="29" x2="6" y2="23" stroke="#F4A426" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
+
+          <!-- Blue-and-White Gingham Ribbon Bow -->
+          <svg class="gingham-bow-svg" viewBox="0 0 90 56" aria-hidden="true">
+            <defs>
+              <pattern id="bowGingham" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <rect width="10" height="10" fill="#FFFFFF" />
+                <rect width="5" height="5" fill="#1666AF" />
+                <rect x="5" y="5" width="5" height="5" fill="#1666AF" />
+                <rect x="5" y="0" width="5" height="5" fill="#77AEDF" opacity="0.6" />
+                <rect x="0" y="5" width="5" height="5" fill="#77AEDF" opacity="0.6" />
+              </pattern>
+            </defs>
+            <!-- Ribbon tails -->
+            <path d="M40,22 L16,46 L26,48 L30,54 L44,26 Z" fill="url(#bowGingham)" stroke="#1666AF" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M50,22 L74,46 L64,48 L60,54 L46,26 Z" fill="url(#bowGingham)" stroke="#1666AF" stroke-width="1.6" stroke-linejoin="round" />
+            <!-- Left & Right Loops -->
+            <path d="M43,19 C28,2 8,6 10,19 C12,30 30,27 43,21 Z" fill="url(#bowGingham)" stroke="#1666AF" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M47,19 C62,2 82,6 80,19 C78,30 60,27 47,21 Z" fill="url(#bowGingham)" stroke="#1666AF" stroke-width="1.8" stroke-linejoin="round" />
+            <!-- Center Knot -->
+            <rect x="39" y="13" width="12" height="12" rx="4" fill="url(#bowGingham)" stroke="#1666AF" stroke-width="1.8" />
+          </svg>
+
+          <!-- WHEN & WHERE 2-Column Section -->
+          <div class="when-where-grid">
+            <div class="ww-col">
+              <span class="ww-pill when" data-i18n="whenLabel">THỜI GIAN</span>
+              <img class="ww-icon" src="images/icon-calendar.png" alt="Lịch ngày tổ chức tiệc" />
+              <div class="ww-script" data-i18n="whenDetails">
+                Thứ Ba<br />17 Tháng 08, 2027<br />14:00 - 17:00
+              </div>
+            </div>
+
+            <div class="ww-col">
+              <span class="ww-pill where" data-i18n="whereLabel">ĐỊA ĐIỂM</span>
+              <button class="ww-icon-btn" id="house-map-btn" type="button" aria-label="Mở bản đồ địa điểm">
+                <img class="ww-icon" src="images/icon-house.png" alt="Ngôi nhà địa điểm tiệc" />
+              </button>
+              <div class="ww-script" data-i18n="whereDetails">
+                Nhà Hàng Ngôi Nhà Nhỏ<br />123 Đường Ánh Dương<br />Quận 1, TP. HCM
+              </div>
+            </div>
+          </div>
+
+          <!-- THE PLAN 4-Column Timeline -->
+          <div class="plan-heading-row">
+            <span class="plan-rule"></span>
+            <div class="plan-title" id="plan-heading-word">
+              <span class="c-blue">LỊCH</span> <span class="c-yellow">TRÌNH</span> <span class="c-green">TIỆC</span>
+            </div>
+            <span class="plan-rule"></span>
+          </div>
+
+          <div class="plan-grid">
+            <div class="plan-item">
+              <img class="plan-icon" src="images/plan-cupcake.png" alt="Bánh ngọt khai vị" />
+              <div class="plan-time" data-i18n="plan1Time">14:00</div>
+              <div class="plan-desc" data-i18n="plan1Label">Bánh &amp;<br />Tiệc Nhẹ</div>
+            </div>
+            <div class="plan-item">
+              <img class="plan-icon" src="images/plan-blocks.png" alt="Trò chơi vui nhộn" />
+              <div class="plan-time" data-i18n="plan2Time">15:00</div>
+              <div class="plan-desc" data-i18n="plan2Label">Trò Chơi<br />Vui Nhộn</div>
+            </div>
+            <div class="plan-item">
+              <img class="plan-icon" src="images/plan-cake.png" alt="Cắt bánh sinh nhật" />
+              <div class="plan-time" data-i18n="plan3Time">16:00</div>
+              <div class="plan-desc" data-i18n="plan3Label">Thổi Nến<br />Cắt Bánh</div>
+            </div>
+            <div class="plan-item">
+              <img class="plan-icon" src="images/plan-gift.png" alt="Mở quà tặng" />
+              <div class="plan-time" data-i18n="plan4Time">16:30</div>
+              <div class="plan-desc" data-i18n="plan4Label">Mở Quà<br />Sinh Nhật</div>
+            </div>
+          </div>
+
+          <!-- Bottom Vignette: Party Hat + Gift | Script Motto | 3 Smiley Balloons -->
+          <div class="details-footer">
+            <div class="hat-gift-wrap">
+              <svg class="hat-rays-svg" viewBox="0 0 42 32" aria-hidden="true">
+                <line x1="12" y1="26" x2="20" y2="6" stroke="#F4A426" stroke-width="4.5" stroke-linecap="round" />
+                <line x1="22" y1="28" x2="36" y2="18" stroke="#F4A426" stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+              <img class="hat-gift-img" src="images/party-hat-gift.png" alt="Mũ tiệc ca-rô xanh và hộp quà chấm bi" />
+            </div>
+
+            <div class="motto-center">
+              <div class="motto-text" data-i18n="motto">Bé Con Năm Ấy,<br />Niềm Vui Gấp Đôi</div>
+              <svg class="motto-heart" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="#CF2723" />
+              </svg>
+            </div>
+
+            <!-- 3 Floating Smiley Balloons -->
+            <svg class="balloons-footer-svg" viewBox="0 0 130 220" aria-hidden="true">
+              <path d="M46,92 C58,120 66,144 64,166 C60,186 48,200 40,214" fill="none" stroke="#221D1A" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M84,124 C78,144 70,156 64,166 C66,184 62,202 58,215" fill="none" stroke="#221D1A" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M98,148 C86,158 74,162 64,166" fill="none" stroke="#221D1A" stroke-width="2.2" stroke-linecap="round" />
+              <g transform="rotate(24 98 118)">
+                <ellipse cx="98" cy="118" rx="22" ry="28" fill="#1666AF" />
+                <polygon points="94,145 102,145 98,151" fill="#1666AF" />
+              </g>
+              <g transform="rotate(-12 46 54)">
+                <ellipse cx="46" cy="54" rx="28" ry="35" fill="#DB251E" />
+                <polygon points="41,88 51,88 46,95" fill="#DB251E" />
+              </g>
+              <g transform="rotate(10 86 84)">
+                <ellipse cx="86" cy="84" rx="25" ry="31" fill="#F4A426" />
+                <polygon points="81,114 91,114 86,120" fill="#F4A426" />
+                <ellipse cx="79" cy="79" rx="2.6" ry="4.2" fill="#221D1A" />
+                <ellipse cx="92" cy="79" rx="2.6" ry="4.2" fill="#221D1A" />
+                <path d="M75,88 C79,97 92,97 96,88" fill="none" stroke="#221D1A" stroke-width="2.6" stroke-linecap="round" />
+              </g>
+              <g transform="translate(62 166) rotate(-6)">
+                <path d="M0,0 C-12,-14 -24,-8 -20,2 C-16,10 -6,6 0,2 Z" fill="none" stroke="#DB251E" stroke-width="3.6" stroke-linejoin="round" />
+                <path d="M0,0 C12,-14 24,-8 20,2 C16,10 6,6 0,2 Z" fill="none" stroke="#DB251E" stroke-width="3.6" stroke-linejoin="round" />
+                <path d="M-2,2 L-14,18 M2,2 L12,20" stroke="#DB251E" stroke-width="3.6" stroke-linecap="round" />
+                <circle cx="0" cy="1" r="4" fill="#DB251E" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Countdown, RSVP & Google Maps Dock below the Wavy Card -->
+      <div class="action-dock">
+        <div class="mini-countdown" aria-label="Đếm ngược đến ngày tiệc">
+          <div class="mc-box"><span class="mc-num" id="cd-days">00</span><span class="mc-lbl" data-i18n="cdDays">NGÀY</span></div>
+          <div class="mc-box"><span class="mc-num" id="cd-hours">00</span><span class="mc-lbl" data-i18n="cdHours">GIỜ</span></div>
+          <div class="mc-box"><span class="mc-num" id="cd-mins">00</span><span class="mc-lbl" data-i18n="cdMins">PHÚT</span></div>
+          <div class="mc-box"><span class="mc-num" id="cd-secs">00</span><span class="mc-lbl" data-i18n="cdSecs">GIÂY</span></div>
+        </div>
+
+        <div class="dock-btn-row">
+          <button class="dock-btn primary" id="open-rsvp-modal-btn" type="button" data-i18n="btnRsvp">Xác Nhận Tham Dự</button>
+          <button class="dock-btn secondary" id="open-map-modal-btn" type="button" data-i18n="btnMaps">Chỉ Đường Bản Đồ</button>
+        </div>
+
+        <div class="dock-nav-links">
+          <button class="dock-link-btn" id="back-page1-btn" type="button" data-i18n="backPage1">← Trang đầu</button>
+          <button class="dock-link-btn" id="back-envelope-btn" type="button" data-i18n="backEnv">Đóng phong bì</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODAL 1: RSVP FORM
+         ============================================================ -->
+    <div class="modal-backdrop" id="modal-rsvp" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-close-modal="modal-rsvp" aria-label="Đóng">&times;</button>
+        <h2 class="modal-title" data-i18n="rsvpModalTitle">Xác Nhận Tham Dự (RSVP)</h2>
+        <form id="rsvp-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="rsvp-name" data-i18n="rsvpNameLbl">Tên của bạn / gia đình *</label>
+            <input class="form-input" id="rsvp-name" type="text" required autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label" data-i18n="rsvpAttendLbl">Bạn sẽ đến chung vui chứ? *</span>
+            <div class="attend-row">
+              <button class="attend-opt selected" type="button" data-attend="yes" data-i18n="rsvpYes">Chắc chắn đến!</button>
+              <button class="attend-opt" type="button" data-attend="no" data-i18n="rsvpNo">Tiếc quá, hẹn dịp khác</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-guests" data-i18n="rsvpGuestsLbl">Số người tham dự (cả các bé) *</label>
+            <input class="form-input" id="rsvp-guests" type="number" min="1" max="20" value="2" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="rsvp-phone" data-i18n="rsvpPhoneLbl">Số điện thoại liên hệ *</label>
+            <input class="form-input" id="rsvp-phone" type="tel" required autocomplete="tel" />
+          </div>
+
+          <button class="modal-submit" type="submit" data-i18n="rsvpSubmitBtn">Gửi Xác Nhận Ngay!</button>
+          <div class="rsvp-feedback" id="rsvp-feedback"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         MODAL 2: GOOGLE MAPS / LOCATION
+         ============================================================ -->
+    <div class="modal-backdrop" id="modal-maps" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-close-modal="modal-maps" aria-label="Đóng">&times;</button>
+        <h2 class="modal-title" data-i18n="mapsModalTitle">Địa Điểm Tổ Chức Tiệc</h2>
+        <div class="map-info-box">
+          <div class="map-venue" id="modal-venue-name"></div>
+          <div class="map-addr" id="modal-venue-addr"></div>
+        </div>
+        <div class="modal-btn-row">
+          <button class="modal-submit yellow" type="button" id="copy-addr-btn" data-i18n="copyAddr">Sao chép địa chỉ</button>
+          <a class="modal-link-cta" id="gmaps-link" target="_blank" rel="noopener" data-i18n="openGmaps">Mở Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       CENTRALIZED EVENT CONFIGURATION
+       Default: Vietnamese | Append ?lang=en for original English video wording
+       ============================================================ */
+    const EVENT_CONFIG = {
+      targetDateISO: "2027-08-17T14:00:00+07:00",
+      mapUrl: "https://maps.google.com/?q=123+Duong+Anh+Duong,+Quan+1,+TP+Ho+Chi+Minh",
+      storageKey: "fun_to_be_one_rsvp_v1",
+
+      copy: {
+        vi: {
+          pageTitle: "Thiệp Thôi Nôi — Bé Bơ Tròn 1 Tuổi!",
+          envHint: "NHẤN VÀO CON DẤU ĐỂ MỞ THIỆP",
+          p1Top: "THẬT LÀ",
+          p1FunHtml: '<span class="c-blue">V</span><span class="c-yellow">U</span><span class="c-green">I</span> <span class="c-blue">K</span><span class="c-yellow">H</span><span class="c-green">I</span>',
+          p1FunCompact: true,
+          p1Sub: "BÉ TRÒN",
+          giantOneHtml: '<span class="c-red">1</span>&nbsp;<span class="c-blue">T</span><span class="c-yellow">U</span><span class="c-green">Ổ</span><span class="c-blue">I</span><span class="c-red">!</span>',
+          giantOneCompact: true,
+          ribbonBanner: "BÉ BƠ ĐÃ TRÒN 1 TUỔI",
+          ctaParty: "XEM CHI TIẾT TIỆC!",
+          p2ArchLetters: [
+            ["C","#DB251E"],["H","#1666AF"],["I","#F4A426"],[" ","#1666AF"],
+            ["T","#366B42"],["I","#DB251E"],["Ế","#1666AF"],["T","#F4A426"],[" ","#1666AF"],
+            ["T","#366B42"],["I","#DB251E"],["Ệ","#1666AF"],["C","#F4A426"]
+          ],
+          p2Sub: "THÔI NÔI",
+          whenLabel: "THỜI GIAN",
+          whenDetails: "Thứ Ba<br />17 Tháng 08, 2027<br />14:00 - 17:00",
+          whereLabel: "ĐỊA ĐIỂM",
+          whereDetails: "Nhà Hàng Ngôi Nhà Nhỏ<br />123 Đường Ánh Dương<br />Quận 1, TP. HCM",
+          planHeadingHtml: '<span class="c-blue">LỊCH</span> <span class="c-yellow">TRÌNH</span> <span class="c-green">TIỆC</span>',
+          plan1Time: "14:00",
+          plan1Label: "Bánh &amp;<br />Tiệc Nhẹ",
+          plan2Time: "15:00",
+          plan2Label: "Trò Chơi<br />Vui Nhộn",
+          plan3Time: "16:00",
+          plan3Label: "Thổi Nến<br />Cắt Bánh",
+          plan4Time: "16:30",
+          plan4Label: "Mở Quà<br />Sinh Nhật",
+          motto: "Bé Con Năm Ấy,<br />Niềm Vui Gấp Đôi",
+          cdDays: "NGÀY",
+          cdHours: "GIỜ",
+          cdMins: "PHÚT",
+          cdSecs: "GIÂY",
+          btnRsvp: "Xác Nhận Tham Dự",
+          btnMaps: "Chỉ Đường Bản Đồ",
+          backPage1: "← Trang đầu",
+          backEnv: "Đóng phong bì",
+          rsvpModalTitle: "Xác Nhận Tham Dự (RSVP)",
+          rsvpNameLbl: "Tên của bạn / gia đình *",
+          rsvpAttendLbl: "Bạn sẽ đến chung vui chứ? *",
+          rsvpYes: "Chắc chắn đến!",
+          rsvpNo: "Tiếc quá, hẹn dịp khác",
+          rsvpGuestsLbl: "Số người tham dự (cả các bé) *",
+          rsvpPhoneLbl: "Số điện thoại liên hệ *",
+          rsvpSubmitBtn: "Gửi Xác Nhận Ngay!",
+          rsvpErr: "Vui lòng điền tên và số điện thoại nhé!",
+          rsvpOkYes: "Cảm ơn {name}! Hẹn gặp {guests} thành viên trong ngày thôi nôi thật vui của Bé Bơ!",
+          rsvpOkNo: "Cảm ơn {name} đã phản hồi! Tiếc quá khi bạn chưa tham dự được, hẹn dịp khác nhé.",
+          mapsModalTitle: "Địa Điểm Tổ Chức Tiệc",
+          venueName: "Nhà Hàng Ngôi Nhà Nhỏ (The Playhouse)",
+          venueAddrFull: "123 Đường Ánh Dương, Phường Bến Nghé, Quận 1, TP. Hồ Chí Minh (Có chỗ gửi xe rộng rãi)",
+          copyAddr: "Sao chép địa chỉ",
+          copiedAddr: "Đã sao chép!",
+          openGmaps: "Mở Google Maps"
+        },
+        en: {
+          pageTitle: "Alex's 1st Birthday — It's Fun To Be One!",
+          envHint: "TAP THE WAX SEAL TO OPEN",
+          p1Top: "IT'S",
+          p1FunHtml: '<span class="c-blue">F</span><span class="c-yellow">U</span><span class="c-green">N</span>',
+          p1FunCompact: false,
+          p1Sub: "TO BE",
+          giantOneHtml: '<span class="c-red">O</span><span class="c-blue">N</span><span class="c-yellow">E</span><span class="c-green">!</span>',
+          giantOneCompact: false,
+          ribbonBanner: "ALEX IS TURNING ONE",
+          ctaParty: "LET'S PARTY!",
+          p2ArchLetters: [
+            ["T","#DB251E"],["H","#1666AF"],["E","#F4A426"],[" ","#1666AF"],
+            ["P","#366B42"],["A","#DB251E"],["R","#1666AF"],["T","#F4A426"],["Y","#DB251E"]
+          ],
+          p2Sub: "DETAILS",
+          whenLabel: "WHEN",
+          whenDetails: "Tuesday<br />August 17, 2027<br />2:00 pm - 5:00 pm",
+          whereLabel: "WHERE",
+          whereDetails: "The Playhouse<br />123 Sunshine Lane<br />Orlando, FL 32801",
+          planHeadingHtml: '<span class="c-blue">T</span><span class="c-red">H</span><span class="c-yellow">E</span> <span class="c-green">P</span><span class="c-green">L</span><span class="c-blue">A</span><span class="c-blue">N</span>',
+          plan1Time: "2:00",
+          plan1Label: "Cake &amp;<br />Treats",
+          plan2Time: "3:00",
+          plan2Label: "Games<br />&amp; Fun",
+          plan3Time: "4:00",
+          plan3Label: "Cake Time",
+          plan4Time: "4:30",
+          plan4Label: "Presents",
+          motto: "Same Little One,<br />Bigger Fun",
+          cdDays: "DAYS",
+          cdHours: "HOURS",
+          cdMins: "MINS",
+          cdSecs: "SECS",
+          btnRsvp: "RSVP Now",
+          btnMaps: "Google Maps",
+          backPage1: "← Cover Card",
+          backEnv: "Close Envelope",
+          rsvpModalTitle: "Party RSVP",
+          rsvpNameLbl: "Your Name *",
+          rsvpAttendLbl: "Will you join us? *",
+          rsvpYes: "Yes, can't wait!",
+          rsvpNo: "Sorry, can't make it",
+          rsvpGuestsLbl: "Number of guests (incl. kids) *",
+          rsvpPhoneLbl: "Phone Number *",
+          rsvpSubmitBtn: "Confirm RSVP!",
+          rsvpErr: "Please enter your name and phone number.",
+          rsvpOkYes: "Yay! Thank you, {name}! Can't wait to celebrate with your party of {guests}!",
+          rsvpOkNo: "Thanks for letting us know, {name}! We'll miss you and hope to catch up soon.",
+          mapsModalTitle: "Party Location",
+          venueName: "The Playhouse",
+          venueAddrFull: "123 Sunshine Lane, Orlando, FL 32801 (Free guest parking available)",
+          copyAddr: "Copy Address",
+          copiedAddr: "Copied!",
+          openGmaps: "Open Google Maps"
+        }
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const LANG = params.get("lang") === "en" ? "en" : "vi";
+    const T = EVENT_CONFIG.copy[LANG];
+
+    /* ============================================================
+       LOCALIZATION & DYNAMIC SVG LETTERING
+       ============================================================ */
+    function applyLocalization() {
+      document.documentElement.lang = LANG;
+      document.title = T.pageTitle;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (T[key] !== undefined) el.innerHTML = T[key];
+      });
+
+      const funEl = document.getElementById("p1-fun-word");
+      funEl.innerHTML = T.p1FunHtml;
+      funEl.classList.toggle("vi-compact", T.p1FunCompact);
+
+      const oneEl = document.getElementById("giant-one-word");
+      oneEl.innerHTML = T.giantOneHtml;
+      oneEl.classList.toggle("vi-mode", T.giantOneCompact);
+
+      // Multicolor curved arch on Page 2
+      const archPath = document.getElementById("details-arch-text");
+      archPath.innerHTML = T.p2ArchLetters
+        .map(([ch, col]) => `<tspan fill="${col}">${ch}</tspan>`)
+        .join("");
+
+      document.getElementById("plan-heading-word").innerHTML = T.planHeadingHtml;
+      document.getElementById("modal-venue-name").textContent = T.venueName;
+      document.getElementById("modal-venue-addr").textContent = T.venueAddrFull;
+      document.getElementById("gmaps-link").href = EVENT_CONFIG.mapUrl;
+    }
+
+    /* ============================================================
+       RIBBON TYPEWRITER ANIMATION (MATCHING VIDEO 00:04 -> 00:05)
+       ============================================================ */
+    let ribbonTimer = null;
+    function runRibbonTypewriter() {
+      clearTimeout(ribbonTimer);
+      const target = document.getElementById("ribbon-typewriter-text");
+      const full = T.ribbonBanner;
+      target.textContent = "";
+      let idx = 0;
+      function tick() {
+        if (idx <= full.length) {
+          target.textContent = full.slice(0, idx);
+          idx++;
+          ribbonTimer = setTimeout(tick, 68);
+        }
+      }
+      tick();
+    }
+
+    /* ============================================================
+       OFFLINE WEB AUDIO CELEBRATION MUSICBOX
+       ============================================================ */
+    const MusicBox = (() => {
+      let ctx = null;
+      let playing = false;
+      let timer = null;
+      let i = 0;
+      const melody = [
+        392.00, 392.00, 440.00, 392.00, 523.25, 493.88, 0,
+        392.00, 392.00, 440.00, 392.00, 587.33, 523.25, 0,
+        392.00, 392.00, 783.99, 659.25, 523.25, 493.88, 440.00, 0,
+        698.46, 698.46, 659.25, 523.25, 587.33, 523.25, 0, 0
+      ];
+
+      function chime(freq) {
+        if (!ctx || !freq) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.48);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.5);
+      }
+
+      function step() {
+        if (!playing) return;
+        chime(melody[i % melody.length]);
+        i++;
+        timer = setTimeout(step, 400);
+      }
+
+      function start() {
+        try {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            ctx = new AC();
+          }
+          if (ctx.state === "suspended") ctx.resume();
+          if (playing) return;
+          playing = true;
+          document.getElementById("music-toggle").classList.add("playing");
+          step();
+        } catch (_) {}
+      }
+
+      function stop() {
+        playing = false;
+        clearTimeout(timer);
+        document.getElementById("music-toggle").classList.remove("playing");
+      }
+
+      return { start, stop, toggle: () => (playing ? stop() : start()) };
+    })();
+
+    /* ============================================================
+       SCREEN & ENVELOPE ROUTING
+       ============================================================ */
+    const envOverlay = document.getElementById("screen-envelope");
+    const page1 = document.getElementById("screen-invitation");
+    const page2 = document.getElementById("screen-details");
+
+    function showCardPage(which, updateHash = true) {
+      page1.classList.toggle("active", which === "invitation");
+      page2.classList.toggle("active", which === "details");
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (updateHash) {
+        history.replaceState(null, "", `#${which}`);
+      }
+      if (which === "invitation") {
+        runRibbonTypewriter();
+      }
+    }
+
+    function openEnvelope() {
+      if (envOverlay.classList.contains("opening")) return;
+      showCardPage("invitation", true);
+      envOverlay.classList.add("opening");
+      MusicBox.start();
+      setTimeout(() => {
+        envOverlay.classList.add("hidden");
+        runRibbonTypewriter();
+      }, 780);
+    }
+
+    function closeEnvelope() {
+      envOverlay.classList.remove("hidden", "opening");
+      history.replaceState(null, "", "#envelope");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    /* ============================================================
+       LIVE COUNTDOWN & CONFETTI
+       ============================================================ */
+    function updateCountdown() {
+      const target = new Date(EVENT_CONFIG.targetDateISO).getTime();
+      let diff = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      const days = Math.floor(diff / 86400); diff %= 86400;
+      const hours = Math.floor(diff / 3600); diff %= 3600;
+      const mins = Math.floor(diff / 60);
+      const secs = diff % 60;
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cd-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    function burstConfetti() {
+      const colors = ["#DB251E", "#1666AF", "#F4A426", "#366B42"];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = `${10 + Math.random() * 80}vw`;
+        p.style.top = `${-10 - Math.random() * 25}px`;
+        p.style.background = colors[i % colors.length];
+        p.style.animationDelay = `${Math.random() * 0.4}s`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 2600);
+      }
+    }
+
+    /* ============================================================
+       MODALS & RSVP FORM
+       ============================================================ */
+    let attendChoice = "yes";
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function initRSVP() {
+      const opts = document.querySelectorAll(".attend-opt");
+      opts.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          opts.forEach((b) => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          attendChoice = btn.getAttribute("data-attend");
+        });
+      });
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(EVENT_CONFIG.storageKey) || "null");
+        if (saved && saved.name) {
+          document.getElementById("rsvp-name").value = saved.name;
+          document.getElementById("rsvp-guests").value = saved.guests || 2;
+          document.getElementById("rsvp-phone").value = saved.phone || "";
+          attendChoice = saved.attend || "yes";
+          opts.forEach((b) => b.classList.toggle("selected", b.getAttribute("data-attend") === attendChoice));
+        }
+      } catch (_) {}
+
+      document.getElementById("rsvp-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("rsvp-name").value.trim();
+        const guests = document.getElementById("rsvp-guests").value.trim() || "1";
+        const phone = document.getElementById("rsvp-phone").value.trim();
+        const fb = document.getElementById("rsvp-feedback");
+
+        if (!name || !phone) {
+          fb.textContent = T.rsvpErr;
+          fb.style.background = "#FDECEA";
+          fb.style.borderColor = "#DB251E";
+          fb.style.color = "#A31815";
+          fb.classList.add("show");
+          return;
+        }
+        try {
+          localStorage.setItem(EVENT_CONFIG.storageKey, JSON.stringify({ name, guests, phone, attend: attendChoice }));
+        } catch (_) {}
+
+        const tmpl = attendChoice === "yes" ? T.rsvpOkYes : T.rsvpOkNo;
+        fb.textContent = tmpl.replace("{name}", name).replace("{guests}", guests);
+        fb.style.background = "#E8F5EB";
+        fb.style.borderColor = "#366B42";
+        fb.style.color = "#24542F";
+        fb.classList.add("show");
+        if (attendChoice === "yes") burstConfetti();
+      });
+    }
+
+    function initApp() {
+      applyLocalization();
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      initRSVP();
+
+      envOverlay.addEventListener("click", openEnvelope);
+      envOverlay.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openEnvelope();
+        }
+      });
+
+      document.getElementById("music-toggle").addEventListener("click", (e) => {
+        e.stopPropagation();
+        MusicBox.toggle();
+      });
+
+      document.getElementById("goto-details-btn").addEventListener("click", () => showCardPage("details"));
+      document.getElementById("back-page1-btn").addEventListener("click", () => showCardPage("invitation"));
+      document.getElementById("back-envelope-btn").addEventListener("click", closeEnvelope);
+      document.getElementById("open-rsvp-modal-btn").addEventListener("click", () => openModal("modal-rsvp"));
+      document.getElementById("open-map-modal-btn").addEventListener("click", () => openModal("modal-maps"));
+      document.getElementById("house-map-btn").addEventListener("click", () => openModal("modal-maps"));
+
+      document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close-modal")));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+        bd.addEventListener("click", (e) => {
+          if (e.target === bd) bd.classList.remove("open");
+        });
+      });
+
+      document.getElementById("copy-addr-btn").addEventListener("click", async () => {
+        const btn = document.getElementById("copy-addr-btn");
+        try { await navigator.clipboard.writeText(T.venueAddrFull); } catch (_) {}
+        btn.textContent = T.copiedAddr;
+        setTimeout(() => { btn.textContent = T.copyAddr; }, 1800);
+      });
+
+      function syncFromHash() {
+        const h = window.location.hash.replace("#", "").toLowerCase();
+        if (h === "invitation") {
+          envOverlay.classList.add("hidden");
+          showCardPage("invitation", false);
+        } else if (h === "details" || h === "rsvp") {
+          envOverlay.classList.add("hidden");
+          showCardPage("details", false);
+          if (h === "rsvp") openModal("modal-rsvp");
+        } else {
+          envOverlay.classList.remove("hidden", "opening");
+          showCardPage("invitation", false);
+        }
+      }
+      window.addEventListener("hashchange", syncFromHash);
+      syncFromHash();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

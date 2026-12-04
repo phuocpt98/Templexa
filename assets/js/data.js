@@ -1627,6 +1627,47 @@ const PRODUCTS = [
         "updatedAt": "2026-12-03"
     },
     {
+        "id": 366,
+        "name": "Thôi Nôi Bé Bơ — Fun One",
+        "slug": "thoi-noi-fun-one-be-bo",
+        "description": "Thiệp mời thôi nôi online phong cách tiệc vui Fun One: phong bì giấy kraft với con dấu sáp đỏ, ảnh bé Bơ đội mũ sinh nhật, chữ VUI KHI BÉ TRÒN 1 TUỔI! nhiều màu, thời gian & địa điểm 2 cột, lịch trình tiệc 4 mốc, đếm ngược, nút xem bản đồ, form xác nhận RSVP.",
+        "category": "other",
+        "type": "invitation",
+        "style": "playful",
+        "event": "thoi-noi",
+        "tags": [
+            "thoi-noi",
+            "fun-one",
+            "1-tuoi",
+            "rsvp",
+            "countdown",
+            "birthday"
+        ],
+        "price": "",
+        "images": [
+            "./products/Invitation/Other/gen_366_thoi-noi-fun-one-be-bo/shots/open.webp",
+            "./products/Invitation/Other/gen_366_thoi-noi-fun-one-be-bo/shots/cover.webp"
+        ],
+        "thumbnail": "./products/Invitation/Other/gen_366_thoi-noi-fun-one-be-bo/images/og-cover.jpg",
+        "mobileView": "./products/Invitation/Other/gen_366_thoi-noi-fun-one-be-bo/shots/open.webp",
+        "path": "./products/Invitation/Other/gen_366_thoi-noi-fun-one-be-bo/",
+        "demoUrl": "./products/Invitation/Other/gen_366_thoi-noi-fun-one-be-bo/index.html?v=1",
+        "variants": [],
+        "features": [
+            "Phong bì giấy kraft với con dấu sáp đỏ, nhấn vào con dấu để mở thiệp",
+            "Ảnh bé Bơ đội mũ sinh nhật, chữ VUI KHI BÉ TRÒN 1 TUỔI! nhiều màu",
+            "Thời gian & địa điểm 2 cột, lịch trình tiệc 4 mốc, đếm ngược, form xác nhận RSVP"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": -4,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": false,
+        "updatedAt": "2026-12-04"
+    },
+    {
         id: 199,
         name: 'Thiệp Cưới Chibi - Bảo & Ánh',
         slug: 'thiep-cuoi-chibi-bao-anh-demo',
