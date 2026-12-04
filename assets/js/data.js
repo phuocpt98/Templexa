@@ -1320,7 +1320,7 @@ const PRODUCTS = [
         id: 362,
         name: 'Thôi Nôi Bé Gia Bảo — Nhà Thám Hiểm Nhí',
         slug: 'thoi-noi-be-gia-bao-nha-tham-hiem-nhi',
-        description: 'Thiệp mời thôi nôi online phong cách cắm trại "Nhà Thám Hiểm Nhí": phong bì xanh rừng sọc dọc với dấu sáp lửa trại, thiệp chính khung caro xanh, gấu + cáo + gấu trúc bên lửa trại, tên bé Gia Bảo, ngày giờ địa điểm 3 cột, biển gấu "Xem bản đồ", thẻ nâu "Có gì chờ đón bé?", gợi ý quà tặng, thẻ "Gợi ý size đồ bé" (12–18 tháng, giày 20–21), ảnh bé khung oval, biển gỗ RSVP, sách "Chương Một", đếm ngược, nhạc hộp nhạc Happy Birthday, trang xác nhận RSVP riêng với pháo giấy.',
+        description: 'Thiệp mời thôi nôi online phong cách cắm trại "Nhà Thám Hiểm Nhí": phong bì xanh rừng sọc dọc với dấu sáp lửa trại, thiệp chính khung caro xanh, gấu + cáo + gấu trúc bên lửa trại, tên bé Gia Bảo, ngày giờ địa điểm 3 cột, biển gấu "Xem chỉ đường", thẻ nâu "Có gì chờ đón bé?", gợi ý quà tặng, thẻ "Gợi ý size đồ bé" (12–18 tháng, giày 20–21), ảnh bé khung oval, biển gỗ RSVP, sách "Chương Một", đếm ngược, nhạc hộp nhạc Happy Birthday, trang xác nhận RSVP riêng với pháo giấy.',
         category: 'other',
         type: 'invitation',
         style: 'rustic',
@@ -1335,7 +1335,7 @@ const PRODUCTS = [
         thumbnail: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/og-cover.jpg',
         mobileView: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/shots/open.webp',
         path: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/',
-        demoUrl: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/index.html?v=4',
+        demoUrl: './products/Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi/index.html?v=5',
         variants: [],
         features: [
             'Phong bì xanh rừng sọc dọc với dấu sáp lửa trại, bóng bay, cây thông, lửa trại',
