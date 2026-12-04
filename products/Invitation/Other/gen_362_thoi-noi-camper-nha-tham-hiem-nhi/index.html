@@ -252,48 +252,6 @@
       transform: translateY(-3px);
     }
 
-    /* Gingham lining inside the envelope — hidden while closed, revealed
-       as the flap opens so the open envelope matches the invitation hero
-       (gingham interior + dark pocket folds on top). */
-    .envelope-inner-lining {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border-radius: 7px;
-      background-color: #F8F1E1;
-      background-image:
-        repeating-linear-gradient(0deg, rgba(136, 152, 99, 0.45) 0 11px, transparent 11px 22px),
-        repeating-linear-gradient(90deg, rgba(136, 152, 99, 0.45) 0 11px, transparent 11px 22px);
-      opacity: 0;
-      transition: opacity 0.45s ease;
-      pointer-events: none;
-    }
-
-    .envelope-scene.opening .envelope-inner-lining {
-      opacity: 1;
-    }
-
-    /* Bunting above the envelope — same 7 flags as the invitation hero,
-       fades in while the envelope opens. */
-    .cover-bunting-svg {
-      position: absolute;
-      top: -30px;
-      left: -6%;
-      width: 112%;
-      height: auto;
-      z-index: 6;
-      pointer-events: none;
-      opacity: 0;
-      transform: translateY(-8px);
-      transition: opacity 0.45s ease, transform 0.45s ease;
-    }
-
-    .envelope-scene.opening .cover-bunting-svg {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     /* Subtle paper pocket fold lines on closed envelope */
     .envelope-pocket-svg {
       position: absolute;
@@ -1835,77 +1793,11 @@
       <h1 class="cover-title" data-i18n="coverTitle">Trân trọng kính mời</h1>
 
       <div id="envelope-trigger" class="envelope-scene" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
-        <!-- Bunting (same 7 flags as the invitation hero) — appears while opening -->
-        <svg class="cover-bunting-svg" viewBox="0 0 310 86" fill="none" aria-hidden="true">
-          <path d="M4,6 Q155,48 306,8" stroke="#8C6A4A" stroke-width="1.5" fill="none" />
-          <!-- Flag 1: Cream with Pine Tree -->
-          <g transform="translate(18,16) rotate(13)">
-            <rect x="11" y="-5" width="4" height="9" rx="1" fill="#C9A278"/>
-            <path d="M0,2 L26,2 L26,34 L13,27 L0,34 Z" fill="#FAF2E2" stroke="#D2C0A4" stroke-width="0.9"/>
-            <polygon points="13,7 6,21 20,21" fill="#43633D"/>
-            <polygon points="13,12 5,24 21,24" fill="#355231"/>
-            <rect x="11.8" y="23" width="2.4" height="4" fill="#7A4F2B"/>
-          </g>
-          <!-- Flag 2: Forest Green with Orange Tent -->
-          <g transform="translate(56,24) rotate(8)">
-            <rect x="12" y="-5" width="4" height="9" rx="1" fill="#C9A278"/>
-            <path d="M0,2 L28,2 L28,36 L14,29 L0,36 Z" fill="#324E34" stroke="#243A26" stroke-width="0.9"/>
-            <polygon points="14,10 5,25 23,25" fill="#D97336"/>
-            <polygon points="14,16 10,25 18,25" fill="#FDF3DF"/>
-          </g>
-          <!-- Flag 3: Sage Gingham with Campfire -->
-          <g transform="translate(97,30) rotate(3)">
-            <rect x="12" y="-5" width="4" height="9" rx="1" fill="#C9A278"/>
-            <path d="M0,2 L28,2 L28,36 L14,29 L0,36 Z" fill="#E8E4CC" stroke="#9AAA74" stroke-width="1"/>
-            <rect x="0" y="2" width="14" height="14" fill="rgba(136,154,99,0.4)"/>
-            <rect x="14" y="16" width="14" height="12" fill="rgba(136,154,99,0.4)"/>
-            <path d="M14,9 C17,13 18,18 14,22 C10,18 11,13 14,9 Z" fill="#E6792E"/>
-            <path d="M14,14 C15.8,16.5 16,19.5 14,21.5 C12,19.5 12.2,16.5 14,14 Z" fill="#FAD25A"/>
-            <line x1="8" y1="23" x2="20" y2="21" stroke="#7A4824" stroke-width="2.2" stroke-linecap="round"/>
-          </g>
-          <!-- Flag 4: Warm Brown with Teddy Bear -->
-          <g transform="translate(139,32) rotate(0)">
-            <rect x="12" y="-5" width="4" height="9" rx="1" fill="#C9A278"/>
-            <path d="M0,2 L28,2 L28,36 L14,29 L0,36 Z" fill="#9D6B46" stroke="#7A4E2F" stroke-width="0.9"/>
-            <circle cx="9.5" cy="12" r="2.8" fill="#D5A175"/>
-            <circle cx="18.5" cy="12" r="2.8" fill="#D5A175"/>
-            <circle cx="14" cy="16.5" r="6" fill="#C78E60"/>
-            <ellipse cx="14" cy="18.5" rx="3" ry="2.2" fill="#F2D7B9"/>
-            <circle cx="12" cy="15.2" r="0.9" fill="#3D2414"/>
-            <circle cx="16" cy="15.2" r="0.9" fill="#3D2414"/>
-            <circle cx="14" cy="17.8" r="1" fill="#5A3318"/>
-          </g>
-          <!-- Flag 5: Dusty Blue with Snowy Mountain -->
-          <g transform="translate(181,30) rotate(-3)">
-            <rect x="12" y="-5" width="4" height="9" rx="1" fill="#C9A278"/>
-            <path d="M0,2 L28,2 L28,36 L14,29 L0,36 Z" fill="#89A8B8" stroke="#6E8E9E" stroke-width="0.9"/>
-            <polygon points="14,9 4,26 24,26" fill="#5E7B8C"/>
-            <polygon points="14,9 10,16 14,14.5 18,16" fill="#FFFFFF"/>
-          </g>
-          <!-- Flag 6: Terracotta with Crescent Moon -->
-          <g transform="translate(222,24) rotate(-8)">
-            <rect x="12" y="-5" width="4" height="9" rx="1" fill="#C9A278"/>
-            <path d="M0,2 L28,2 L28,36 L14,29 L0,36 Z" fill="#CC6B36" stroke="#A65022" stroke-width="0.9"/>
-            <path d="M17,11 A7,7 0 1,0 17,23 A5.2,5.2 0 1,1 17,11 Z" fill="#FFF3DC"/>
-          </g>
-          <!-- Flag 7: Cream with Camping Lantern -->
-          <g transform="translate(260,15) rotate(-14)">
-            <rect x="11" y="-5" width="4" height="9" rx="1" fill="#C9A278"/>
-            <path d="M0,2 L26,2 L26,34 L13,27 L0,34 Z" fill="#FAF2E2" stroke="#D2C0A4" stroke-width="0.9"/>
-            <path d="M9,11 Q13,6 17,11" stroke="#365236" stroke-width="1.5" fill="none"/>
-            <rect x="8.5" y="11" width="9" height="12" rx="3" fill="#FBE193" stroke="#365236" stroke-width="1.5"/>
-            <rect x="7" y="22.5" width="12" height="2.4" rx="1" fill="#365236"/>
-          </g>
-        </svg>
-
         <!-- Left Balloons -->
         <img src="images/balloons.png" alt="Bóng bay cắm trại" class="cover-balloons" />
 
         <!-- Dark Forest Green Envelope -->
         <div class="envelope-box">
-          <!-- Gingham lining revealed while the flap opens -->
-          <div class="envelope-inner-lining" aria-hidden="true"></div>
-
           <!-- Envelope lower fold seams -->
           <svg class="envelope-pocket-svg" viewBox="0 0 320 208" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0,208 L138,108 L182,108 L320,208 Z" fill="rgba(18, 32, 19, 0.28)" />
