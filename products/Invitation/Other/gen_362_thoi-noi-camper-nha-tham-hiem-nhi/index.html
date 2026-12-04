@@ -277,6 +277,25 @@
       pointer-events: none;
     }
 
+    /* Gingham lining inside the envelope (upper interior, the red-boxed area
+       in the user's screenshot) — hidden while closed, revealed as the flap
+       opens, so the open envelope has caro on the flap AND inside. */
+    .envelope-inner-lining {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 60%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .envelope-scene.opening .envelope-inner-lining {
+      opacity: 1;
+    }
+
     /* 3D Animated Top Flap — height 56% of the box so the open triangle
        matches the reference (flap ~0.56x body height, not 0.68x). */
     .envelope-flap-wrap {
@@ -1817,6 +1836,18 @@
           <!-- Envelope V-fold seams (from top corners down to the seal) -->
           <svg class="envelope-pocket-svg" viewBox="0 0 320 208" preserveAspectRatio="none" aria-hidden="true">
             <path d="M2,2 L160,112 M318,2 L160,112" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
+          </svg>
+
+          <!-- Gingham lining inside the envelope (revealed when opening) -->
+          <svg class="envelope-inner-lining" viewBox="0 0 320 125" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="innerGingham" width="24" height="24" patternUnits="userSpaceOnUse">
+                <rect width="24" height="24" fill="#F8F1E1" />
+                <rect width="12" height="24" fill="rgba(136,152,99,0.55)" />
+                <rect width="24" height="12" fill="rgba(136,152,99,0.55)" />
+              </pattern>
+            </defs>
+            <rect width="320" height="125" fill="url(#innerGingham)" />
           </svg>
 
           <!-- Animated 3D Flap -->
