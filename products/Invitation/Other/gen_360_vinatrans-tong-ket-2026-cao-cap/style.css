@@ -44,6 +44,11 @@ body {
     background: var(--navy-0);
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
+    /* Số thẳng hàng (lining figures): Playfair Display mặc định dùng số cổ điển
+       — số 6/8 nhô cao hơn, 3/4/5/7/9 tụt thấp hơn — nên "2026" nhìn lệch
+       ("202" thấp hơn "6"). Ép toàn bộ số trên thiệp thẳng hàng; Be Vietnam Pro
+       vốn đã là số thẳng nên không đổi gì ở font này. */
+    font-variant-numeric: lining-nums;
 }
 body.locked { overflow: hidden; }
 img { max-width: 100%; display: block; }
@@ -412,7 +417,7 @@ body.opened .hero .hi { animation: hero-in 1.3s var(--ease) both; animation-dela
     border: 1px solid rgba(201, 162, 39, .7);
     box-shadow: inset 0 0 0 1px rgba(201, 162, 39, .15);
 }
-.cd-box b { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--gold-pale); font-variant-numeric: tabular-nums; }
+.cd-box b { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--gold-pale); font-variant-numeric: tabular-nums lining-nums; }
 .cd-box span { font-family: var(--font-body); font-weight: 700; font-size: .5rem; letter-spacing: .25em; color: var(--gold-light); text-transform: uppercase; }
 .cal-note { font-family: var(--font-body); font-size: .95rem; color: var(--gold-pale); margin-top: 1.2rem; line-height: 1.7; }
 #countdown-sec .btn { margin-top: 1.6rem; }
@@ -551,23 +556,6 @@ textarea.field { min-height: 96px; resize: vertical; }
 }
 .footer-brand b { font-weight: 700; }
 .footer-brand:hover { opacity: 1; }
-
-/* ==========================================================
-   CONFETTI VÀNG — hạt vàng nhẹ bay
-   ========================================================== */
-.confetti { position: fixed; inset: 0; z-index: 6000; pointer-events: none; overflow: hidden; }
-.confetti-bit {
-    position: absolute; top: -16px;
-    width: var(--s, 8px); height: var(--s, 8px);
-    background: linear-gradient(135deg, #f4e3ac, #c9a227);
-    border-radius: 2px;
-    opacity: .9;
-    animation: confetti-fall var(--t, 12s) linear forwards, confetti-spin var(--sw, 3s) ease-in-out infinite alternate;
-    will-change: transform;
-}
-.confetti-bit.dot { border-radius: 50%; background: radial-gradient(circle, #fdf6d8, #c9a227); box-shadow: 0 0 8px 2px rgba(201, 162, 39, .55); }
-@keyframes confetti-fall { to { transform: translate3d(var(--dx, 40px), 110vh, 0) rotate(var(--r, 540deg)); } }
-@keyframes confetti-spin { from { translate: -10px 0; } to { translate: 10px 0; } }
 
 @media (min-width: 521px) {
     .hero-title { font-size: 4.2rem; }

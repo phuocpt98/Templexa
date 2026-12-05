@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f3729">
+<title>Xanh ô liu · Slide ảnh cưới | Templexa</title>
+<base href="../../">
+<meta name="description" content="Slide ảnh cưới mẫu Xanh ô liu của Templexa: chiếu trên màn hình tiệc hoặc xuất thành video để chia sẻ.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/fonts.css">
+<link rel="stylesheet" href="assets/css/show.css">
+<link rel="stylesheet" href="assets/css/photo-show.css">
+<style>html, body.photo-show { background: #2f3729; }</style>
+</head>
+<body class="show photo-show">
+<canvas id="stage" class="photo-stage" role="img" aria-label="Slide ảnh cưới Xanh ô liu"></canvas>
+
+<p class="photo-loading" id="loading" role="status"><span class="photo-spinner" aria-hidden="true"></span>Đang tải slide…</p>
+
+<div class="controls" id="controls">
+  <button type="button" data-act="prev" title="Cảnh trước (←)" aria-label="Cảnh trước">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+  </button>
+  <button type="button" data-act="pause" title="Tạm dừng / tiếp tục (Space)" aria-label="Tạm dừng hoặc tiếp tục">
+    <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg>
+    <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+  </button>
+  <button type="button" data-act="next" title="Cảnh sau (→)" aria-label="Cảnh sau">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+  </button>
+  <button type="button" data-act="fullscreen" title="Toàn màn hình (F)" aria-label="Toàn màn hình">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/></svg>
+  </button>
+</div>
+
+<script>
+window.SLIDE_PHOTO = {
+  "key": "",
+  "template": "xanh-o-liu",
+  "data": {
+    "template": "xanh-o-liu",
+    "kind": "wedding",
+    "title": "Lễ Thành Hôn",
+    "ageLabel": "",
+    "groom": "Minh Tuấn",
+    "bride": "Thu Hà",
+    "groomFather": "Nguyễn Văn Hùng",
+    "groomMother": "Trần Thị Mai",
+    "brideFather": "Lê Văn Minh",
+    "brideMother": "Phạm Thị Lan",
+    "groomPhoto": "d976b73d050ffec6.webp",
+    "bridePhoto": "b77cab003477d39f.webp",
+    "brideFirst": false,
+    "date": "2027-01-16",
+    "lunar": true,
+    "storyOn": false,
+    "story": [],
+    "order": [
+      "opening",
+      "couple",
+      "story",
+      "segment",
+      "date",
+      "family",
+      "thanks"
+    ],
+    "hidden": [],
+    "segments": 6,
+    "photos": [
+      "14b8055fe092b49f.webp",
+      "36021311846d7870.webp",
+      "c2690a0fa665b696.webp",
+      "d976b73d050ffec6.webp",
+      "831a7bb9e38a7701.webp",
+      "d280a14f83219ff8.webp",
+      "b77cab003477d39f.webp",
+      "e79d96fcde2ce2ec.webp",
+      "0ff91da3dd127cb2.webp",
+      "14b8055fe092b49f.webp",
+      "36021311846d7870.webp",
+      "c2690a0fa665b696.webp",
+      "d976b73d050ffec6.webp",
+      "831a7bb9e38a7701.webp",
+      "d280a14f83219ff8.webp",
+      "b77cab003477d39f.webp",
+      "e79d96fcde2ce2ec.webp",
+      "0ff91da3dd127cb2.webp",
+      "14b8055fe092b49f.webp",
+      "36021311846d7870.webp",
+      "c2690a0fa665b696.webp",
+      "d976b73d050ffec6.webp",
+      "831a7bb9e38a7701.webp",
+      "d280a14f83219ff8.webp",
+      "b77cab003477d39f.webp",
+      "e79d96fcde2ce2ec.webp",
+      "0ff91da3dd127cb2.webp",
+      "14b8055fe092b49f.webp",
+      "36021311846d7870.webp",
+      "c2690a0fa665b696.webp",
+      "d976b73d050ffec6.webp",
+      "831a7bb9e38a7701.webp",
+      "d280a14f83219ff8.webp",
+      "b77cab003477d39f.webp",
+      "e79d96fcde2ce2ec.webp",
+      "0ff91da3dd127cb2.webp",
+      "14b8055fe092b49f.webp",
+      "36021311846d7870.webp",
+      "c2690a0fa665b696.webp",
+      "d976b73d050ffec6.webp",
+      "831a7bb9e38a7701.webp",
+      "d280a14f83219ff8.webp",
+      "b77cab003477d39f.webp",
+      "e79d96fcde2ce2ec.webp",
+      "0ff91da3dd127cb2.webp",
+      "14b8055fe092b49f.webp",
+      "36021311846d7870.webp",
+      "c2690a0fa665b696.webp",
+      "d976b73d050ffec6.webp",
+      "831a7bb9e38a7701.webp",
+      "d280a14f83219ff8.webp",
+      "b77cab003477d39f.webp",
+      "e79d96fcde2ce2ec.webp",
+      "0ff91da3dd127cb2.webp",
+      "14b8055fe092b49f.webp",
+      "36021311846d7870.webp",
+      "c2690a0fa665b696.webp",
+      "d976b73d050ffec6.webp",
+      "831a7bb9e38a7701.webp",
+      "d280a14f83219ff8.webp"
+    ],
+    "crops": {
+      "0": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "1": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "2": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "3": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "5": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "6": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "7": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "8": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "9": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "10": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "11": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "12": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "14": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "15": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "16": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "17": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "18": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "19": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "20": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "21": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "23": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "24": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "25": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "26": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "27": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "28": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "29": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "30": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "32": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "33": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "34": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "35": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "36": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "37": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "38": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "39": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "41": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "42": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "43": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "44": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "45": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "46": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "47": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "48": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "50": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "51": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "52": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "53": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "54": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "55": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "56": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "57": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "59": [
+        0,
+        0,
+        1,
+        0.78
+      ],
+      "groomPhoto": [
+        0,
+        0.03,
+        1,
+        0.66650390625
+      ],
+      "bridePhoto": [
+        0,
+        0.03,
+        1,
+        0.6669921875
+      ]
+    },
+    "photoSize": 1,
+    "segSize": [],
+    "photoEl": [],
+    "textScale": [],
+    "textEl": [],
+    "openGap": 1,
+    "sceneAudio": [],
+    "sceneDur": [],
+    "nameRow": false,
+    "ampGiua": false,
+    "noTrans": false,
+    "fx": [],
+    "mono": "",
+    "monoFont": "",
+    "monoFont2": "",
+    "monoSize": 100,
+    "monoGapX": 26,
+    "monoGapY": 7,
+    "monoTop": "1",
+    "monoCustom": false,
+    "monoA": "",
+    "monoB": "",
+    "monoAmp": false,
+    "monoAmpSize": 70,
+    "monoAmpFont": "",
+    "monoImage": false,
+    "greetTitle": "Lời chào",
+    "greetText": "Cảm ơn tất cả mọi người đã có mặt trong ngày đặc biệt này. Đây chính là dịp để chúng mình cùng nhìn lại kỷ niệm đẹp đã qua và chính thức bắt đầu một hành trình mới.",
+    "thanksTitle": "Thank You",
+    "thanksText": "Cảm ơn quý vị đã dành thời gian đến chung vui cùng gia đình chúng tôi trong ngày trọng đại này.",
+    "fontName": "",
+    "fontBody": "",
+    "textColor": [],
+    "dateStyle": "",
+    "familyStyle": "",
+    "gap": [],
+    "fontTitle": "",
+    "fontDate": "",
+    "fontParents": "",
+    "musicList": [],
+    "music": "",
+    "musicStart": 0,
+    "musicEnd": 0
+  },
+  "photos": {
+    "14b8055fe092b49f.webp": {
+      "url": "../shared/images/wedding/viet-green/cap_doi_2.webp",
+      "w": 1366,
+      "h": 2048
+    },
+    "36021311846d7870.webp": {
+      "url": "../shared/images/wedding/viet-green/bia_1.webp",
+      "w": 1365,
+      "h": 2048
+    },
+    "c2690a0fa665b696.webp": {
+      "url": "../shared/images/wedding/viet-green/3.webp",
+      "w": 1366,
+      "h": 2048
+    },
+    "d976b73d050ffec6.webp": {
+      "url": "../shared/images/wedding/viet-green/chu re.webp",
+      "w": 1365,
+      "h": 2048
+    },
+    "831a7bb9e38a7701.webp": {
+      "url": "../shared/images/wedding/viet-green/5.webp",
+      "w": 2048,
+      "h": 1366
+    },
+    "d280a14f83219ff8.webp": {
+      "url": "../shared/images/wedding/viet-green/anh cap doi.webp",
+      "w": 1365,
+      "h": 2048
+    },
+    "b77cab003477d39f.webp": {
+      "url": "../shared/images/wedding/viet-green/co-dau.webp",
+      "w": 1366,
+      "h": 2048
+    },
+    "e79d96fcde2ce2ec.webp": {
+      "url": "../shared/images/wedding/viet-green/4.webp",
+      "w": 1366,
+      "h": 2048
+    },
+    "0ff91da3dd127cb2.webp": {
+      "url": "../shared/images/wedding/viet-green/hoa cuoi 2.webp",
+      "w": 1365,
+      "h": 2048
+    }
+  },
+  "manifests": {
+    "xanh-o-liu": {
+      "kind": "wedding",
+      "pattern": [
+        "single",
+        "pair",
+        "full",
+        "trio",
+        "single",
+        "collage4",
+        "pair",
+        "film",
+        "single",
+        "trio",
+        "full",
+        "collage5"
+      ],
+      "layouts": {
+        "single": {
+          "label": "Một ảnh",
+          "count": 1,
+          "seconds": 5.5
+        },
+        "full": {
+          "label": "Ảnh tràn màn hình",
+          "count": 1,
+          "seconds": 6
+        },
+        "pair": {
+          "label": "Ảnh cặp",
+          "count": 2,
+          "seconds": 6.5
+        },
+        "trio": {
+          "label": "Ảnh nhóm",
+          "count": 3,
+          "seconds": 7
+        },
+        "collage4": {
+          "label": "Bộ 4 ảnh",
+          "count": 4,
+          "seconds": 8
+        },
+        "collage5": {
+          "label": "Bộ 5 ảnh",
+          "count": 5,
+          "seconds": 8.5
+        },
+        "film": {
+          "label": "Dải ảnh trôi",
+          "count": 6,
+          "seconds": 10
+        }
+      },
+      "scenes": {
+        "opening": 7,
+        "couple": 8.5,
+        "storyTitle": 4.5,
+        "story": 8.5,
+        "date": 7.5,
+        "family": 8,
+        "thanks": 9
+      }
+    }
+  },
+  "fonts": {
+    "xanh-o-liu": {
+      "name": "\"Pinyon Script\", cursive",
+      "body": "\"Cormorant Garamond\", serif",
+      "ui": "\"Be Vietnam Pro\", system-ui, sans-serif"
+    }
+  },
+  "fontBase": "",
+  "preview": false,
+  "logo": "assets/img/logo-light.webp",
+  "brand": "templexa.vn",
+  "brandShow": true,
+  "brandSize": 100,
+  "exportAssets": [],
+  "musicApi": "",
+  "musicTicket": "",
+  "audioBase": ""
+};
+window.SLIDE_MONO_FONTS = {};
+window.SLIDE_MONO_LIMITS = {"sizeMin": 60, "sizeMax": 200, "gapXMin": -20, "gapXMax": 100, "gapXDef": 26, "gapYMin": -35, "gapYMax": 35, "gapYDef": 7, "ampMin": 20, "ampMax": 200, "ampDef": 70, "charMax": 4, "top": [1, 2], "pos": ["tt", "amp", "dt", "gc"]};
+window.SLIDE_MONO_IMG = "";
+</script>
+<script src="assets/js/lunar.js"></script>
+<script src="assets/js/monogram.js"></script>
+<script src="assets/js/wedding.js"></script>
+<script src="assets/js/album-data.js"></script>
+<script src="assets/js/photo-kit.js"></script>
+<script src="photo-templates/xanh-o-liu/renderer.js"></script>
+<script src="assets/js/photo-player.js"></script>
+</body>
+</html>

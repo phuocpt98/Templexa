@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio Ghép Nhạc — Admin | Templexa</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#6366F1">
+    <link rel="icon" href="./favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/style.css?v=6631f807">
+    <link rel="stylesheet" href="./assets/css/music-mixer.css">
+</head>
+<body class="mm-page tvn-page">
+    <div class="tvn-bar">
+        <a href="index.html" class="logo"><img src="./assets/images/logo_v2.svg" alt="Templexa" class="logo-icon"></a>
+        <span class="tvn-badge">ADMIN</span>
+        <h1>Studio ghép nhạc</h1>
+        <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+        </button>
+    </div>
+
+    <main class="tvn-main">
+        <div class="mm" id="musicMixer" data-mixer-mode="admin" data-manifest="products/shared/music/manifest.json">
+            <noscript><p class="mm-noscript">Trình ghép nhạc cần bật JavaScript.</p></noscript>
+        </div>
+
+        <section class="tvn-notes">
+            <h2>Ghi chú vận hành</h2>
+            <ul>
+                <li><b>Khách gửi file thiết kế (.json)</b> từ trang <a href="nhac-cuoi.html">nhac-cuoi.html</a>: bấm <b>Mở file thiết kế</b> (hoặc kéo thả file .json vào studio) → nghe lại, chỉnh nếu cần → <b>Xuất MP3</b>.</li>
+                <li><b>Nhạc YouTube:</b> trình duyệt không tải trực tiếp từ YouTube — tải MP3 bằng luồng yt-mp3, đưa vào <code>products/shared/music/&lt;thể-loại&gt;/</code> rồi chạy <code>node scripts/gen-music-manifest.js</code> để bài mới hiện trong thư viện.</li>
+                <li><b>Xuất MP3:</b> xử lý ngay trên trình duyệt (OfflineAudioContext + lamejs), 128kbps stereo 44.1kHz, mỗi đoạn mờ dần 0,4 giây đầu/cuối. Nếu file chưa tự tải xuống (thường gặp trên điện thoại), bấm nút <b>Tải file MP3</b>.</li>
+                <li><b>Nhạc tải lên từ máy</b> chỉ giữ trong tab này; file thiết kế có đoạn nhạc tải lên thì khi mở lại cần tải lại file đó.</li>
+                <li>Bản ghép tự lưu trong trình duyệt (riêng với bản public). Phím tắt: <b>Space</b> phát/dừng, <b>Delete</b> xoá đoạn đang chọn, <b>Ctrl/Cmd + Z</b> hoàn tác, <b>Ctrl/Cmd + S</b> lưu file thiết kế.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="./assets/js/main.js"></script>
+    <script src="./assets/js/lame.min.js"></script>
+    <script src="./assets/js/music-mixer.js"></script>
+</body>
+</html>

@@ -2,7 +2,10 @@
    Vinatrans — Hội nghị Tổng kết 2026 (gen_360)
    - Tên khách ?ten= / ?to= / ?name=, giải mã lặp (tối đa 5 lần)
    - Phong bì bấm để mở, reveal khi cuộn, hạt vàng bay nhẹ
-   - Đếm ngược tới 2026-12-22T09:00:00+07:00
+   - Đếm ngược tới 2026-12-22T09:00:00+07:00 (mặc định, khách online)
+   - Hai tệp khách: khách online xem 9h00 / Hội trường Lầu 6;
+     khách offline (thiệp giấy) mở link có ?gio=11h30 thì toàn bộ
+     giờ + địa điểm hiển thị đổi sang 11h30 / Sảnh Diamond B.
    - Mã QR check-in: tạo từ api.qrserver.com với URL thiệp hiện tại
      (kèm ?ten=...); chỉ hiện ở thẻ xác nhận sau khi khách đã xác nhận
      (để đối chiếu tại sự kiện), không dùng để mở mục xác nhận.
@@ -46,6 +49,89 @@
         if (input && guestName !== 'Quý khách') input.value = guestName;
     })();
 
+    /* ---------- Tên khách dài: tự thu nhỏ để vừa 1 dòng ----------
+       Chỉ thu khi tên tràn khỏi khung (tên ngắn giữ nguyên cỡ chữ).
+       Chạy sau khi gán tên, khi font đã tải xong và khi đổi cỡ màn hình. ---------- */
+    function fitGuestNames() {
+        $$('.guest-name').forEach(function (el) {
+            el.style.fontSize = '';
+            el.style.whiteSpace = '';
+            var cs = getComputedStyle(el);
+            var avail = (cs.display === 'inline' && el.parentElement) ? el.parentElement.clientWidth : el.clientWidth;
+            if (!avail) return;
+            el.style.whiteSpace = 'nowrap';
+            /* Đo bằng rect: scrollWidth trả về 0 với phần tử inline (span),
+               nên không dùng được để đo độ rộng tên. */
+            var w = el.getBoundingClientRect().width;
+            if (w > avail) {
+                var size = parseFloat(cs.fontSize);
+                var next = Math.max(size * avail / w * 0.98, size * 0.55);
+                el.style.fontSize = next + 'px';
+            }
+        });
+    }
+    /* ---------- Khách Đảng uỷ: nhãn "Thư mời" thành tên Đảng uỷ ----------
+       Chỉ áp dụng khi tên khách là Đảng uỷ Phường Cầu Ông Lãnh: trang Thư mời
+       mang tiêu đề Đảng uỷ (như ảnh user gửi) thay cho nhãn "Thư mời" chung.
+       Chữ serif đậm, màu đen như trong ảnh, căn giữa, 2 dòng. ---------- */
+    var ORG_LABEL_1 = 'ĐẢNG ỦY CÔNG TY CỔ PHẦN GIAO NHẬN KHO VẬN';
+    var ORG_LABEL_2 = 'NGOẠI THƯƠNG VIỆT NAM';
+    function fitOrgLabel() {
+        var label = document.querySelector('#invite .label');
+        if (!label) return;
+        if (guestName !== 'Đảng uỷ Phường Cầu Ông Lãnh, TP HCM') return;
+        label.innerHTML = ORG_LABEL_1 + '<br>' + ORG_LABEL_2;
+        label.style.color = '#1c2a52';
+        label.style.fontFamily = '"Times New Roman", Times, serif';
+        label.style.fontWeight = '700';
+        label.style.letterSpacing = '0.02em';
+        label.style.textTransform = 'none';
+        label.style.textAlign = 'center';
+        label.style.lineHeight = '1.4';
+        label.style.fontSize = '1.2rem';
+        var avail = label.clientWidth;
+        if (!avail) return;
+        /* Đo dòng 1 (dòng dài nhất) bằng Range để thu cỡ chữ cho vừa khung. */
+        label.style.whiteSpace = 'nowrap';
+        var range = document.createRange();
+        range.setStart(label.firstChild, 0);
+        range.setEnd(label.firstChild, label.firstChild.length);
+        var w = range.getBoundingClientRect().width;
+        label.style.whiteSpace = '';
+        if (w > avail) {
+            var size = parseFloat(getComputedStyle(label).fontSize);
+            label.style.fontSize = Math.max(size * avail / w * 0.98, size * 0.5) + 'px';
+        }
+    }
+    function fitAll() { fitGuestNames(); fitOrgLabel(); fitSignRole(); }
+    /* ---------- Khách Đảng uỷ: chữ ký "Tổng Giám đốc" thành "T/M ĐẢNG ỦY / BÍ THƯ" ----------
+       Chỉ áp dụng khi tên khách là Đảng uỷ Phường Cầu Ông Lãnh. Trình bày như
+       ảnh user gửi: serif thẳng (không nghiêng), căn giữa, 2 dòng; màu chữ giữ nguyên bản gốc. */
+    function fitSignRole() {
+        if (guestName !== 'Đảng uỷ Phường Cầu Ông Lãnh, TP HCM') return;
+        var role = document.querySelector('.sign-role');
+        if (!role) return;
+        role.innerHTML = 'T/M ĐẢNG ỦY<br>BÍ THƯ';
+        role.style.fontFamily = 'var(--font-display)';
+        role.style.fontStyle = 'normal';
+        role.style.fontWeight = '600';
+        role.style.fontSize = '1.05rem';
+        role.style.letterSpacing = '0.02em';
+        role.style.textTransform = 'none';
+    }
+    fitAll();
+    /* Chạy lại sau khi font chữ thật đã tải xong: lúc script chạy lần đầu
+       trình duyệt có thể vẫn dùng font dự phòng (hẹp hơn), đo sai nên
+       không thu — phải đo lại khi Playfair Display đã về. */
+    if (document.fonts) {
+        if (document.fonts.ready) document.fonts.ready.then(fitAll);
+        if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitAll);
+        if (document.fonts.load) document.fonts.load('800 20px "Playfair Display"').then(fitAll).catch(function () {});
+    }
+    window.addEventListener('load', fitAll);
+    var _fitT;
+    window.addEventListener('resize', function () { clearTimeout(_fitT); _fitT = setTimeout(fitAll, 150); });
+
     /* ---------- Mã khách: VIN-XXXX theo tên (djb2, giống mẫu 359) ----------
        Mã hiển thị dưới mã QR ở mục check-in và ở thẻ xác nhận sau khi
        khách đã xác nhận tham gia. ---------- */
@@ -83,6 +169,23 @@
         }
     })();
 
+    /* ---------- Phiên 11h30 cho khách dự tiệc (?gio=11h30) ----------
+       Mặc định thiệp hiện 9h00 / Hội trường Lầu 6 (khách online).
+       Khách offline (thiệp giấy 11h30) mở link có ?gio=11h30 thì đổi
+       toàn bộ giờ + địa điểm hiển thị sang 11h30 / Sảnh Diamond B. ---------- */
+    (function () {
+        var q = new URLSearchParams(location.search);
+        var gio = (q.get('gio') || '').replace(/[^0-9]/g, '');
+        if (gio !== '1130') return;
+        CFG.countdown = '2026-12-22T11:30:00+07:00';
+        var VENUE_1130 = 'Sảnh Diamond B — Lầu 3, Khách sạn Central Palace,<br>39-39A Nguyễn Trung Trực, P. Bến Thành, TP.HCM';
+        var el;
+        el = $('.l-date'); if (el) el.textContent = '22.12.2026 · 11:30';
+        var spans = $$('.hero-date span'); if (spans.length) spans[spans.length - 1].textContent = '11 giờ 30';
+        el = $('.hero-place'); if (el) el.innerHTML = VENUE_1130;
+        el = $('.confirm-detail'); if (el) el.innerHTML = '11 giờ 30 · Thứ Ba, 22.12.2026<br>' + VENUE_1130;
+    })();
+
     /* ---------- Mã QR check-in ----------
        Mã QR mã hoá link thiệp hiện tại (kèm ?ten=...) — chỉ hiện ở thẻ
        xác nhận sau khi khách đã xác nhận, để đối chiếu tại sự kiện. ---------- */
@@ -117,7 +220,6 @@
             env.classList.add('done');
             document.body.classList.remove('locked');
         }, 2400);
-        setTimeout(startConfetti, 2800);
     }
     if (env) {
         env.addEventListener('click', openEnvelope);
@@ -142,31 +244,6 @@
         revealEls.forEach(function (el) { io.observe(el); });
     } else {
         revealEls.forEach(function (el) { el.classList.add('in'); });
-    }
-
-    /* ---------- Hạt vàng bay nhẹ ---------- */
-    var confettiTimer = null;
-    function startConfetti() {
-        if (reduce || confettiTimer || navigator.webdriver) return;
-        var box = $('#confetti');
-        if (!box) return;
-        var spawn = function () {
-            if (document.hidden) return;
-            var b = document.createElement('span');
-            b.className = 'confetti-bit' + (Math.random() < 0.45 ? ' dot' : '');
-            var t = 10 + Math.random() * 8;
-            b.style.left = (Math.random() * 100) + '%';
-            b.style.setProperty('--s', (5 + Math.random() * 7).toFixed(1) + 'px');
-            b.style.setProperty('--t', t.toFixed(1) + 's');
-            b.style.setProperty('--sw', (2.5 + Math.random() * 2.5).toFixed(1) + 's');
-            b.style.setProperty('--dx', (Math.random() * 120 - 60).toFixed(0) + 'px');
-            b.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
-            b.style.opacity = (0.5 + Math.random() * 0.45).toFixed(2);
-            box.appendChild(b);
-            setTimeout(function () { b.remove(); }, t * 1000 + 200);
-        };
-        for (var i = 0; i < 5; i++) setTimeout(spawn, i * 400);
-        confettiTimer = setInterval(spawn, 1100);
     }
 
     /* ---------- Đếm ngược ---------- */

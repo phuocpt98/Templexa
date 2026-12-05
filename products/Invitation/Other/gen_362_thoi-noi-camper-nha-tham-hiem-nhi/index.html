@@ -248,6 +248,21 @@
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    /* Terracotta outline around the envelope body (left/right/bottom only —
+       the top edge meets the flap, no line across) so the open envelope
+       matches the reference: one continuous terracotta outline. */
+    .envelope-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      box-sizing: border-box;
+      border: 4px solid #C7622C;
+      border-top: none;
+      border-radius: 7px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
     .envelope-scene:hover .envelope-box {
       transform: translateY(-3px);
     }
@@ -262,13 +277,36 @@
       pointer-events: none;
     }
 
-    /* 3D Animated Top Flap */
+    /* Gingham interior triangle inside the envelope — the mirror of the
+       flap across the body's top edge: base = full body width at the top,
+       tip = the seal's centre (~50% of body height). Together with the open
+       flap it forms one gingham diamond. Hidden while closed, revealed as
+       the flap opens. NOT a rectangle: the dark-green body shows on both
+       sides of the triangle. */
+    .envelope-inner-lining {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .envelope-scene.opening .envelope-inner-lining {
+      opacity: 1;
+    }
+
+    /* 3D Animated Top Flap — height 49% of the box so the open triangle
+       matches the reference (flap ~0.49x body height). */
     .envelope-flap-wrap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 68%;
+      height: 49%;
       transform-origin: top center;
       transform-style: preserve-3d;
       transition: transform 0.82s cubic-bezier(0.4, 0, 0.2, 1);
@@ -290,14 +328,15 @@
     }
 
     .envelope-flap-back {
-      transform: rotateX(180deg);
+      transform: rotateY(180deg);
     }
 
-    /* Terracotta Campfire Wax Seal */
+    /* Terracotta Campfire Wax Seal — centre at 50% of the body height,
+       the tip of the interior gingham triangle. */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 56%;
+      top: 50%;
       transform: translate(-50%, -50%);
       width: 54px;
       height: 54px;
@@ -321,9 +360,11 @@
       border: 1.5px solid rgba(255, 224, 194, 0.32);
     }
 
+    /* Wax seal stays visible while the envelope opens — the opened
+       envelope on the invitation keeps its seal in the centre. */
     .envelope-scene.opening .wax-seal {
-      transform: translate(-50%, -50%) scale(0.7);
-      opacity: 0;
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
     }
 
     /* Cover side illustrations */
@@ -372,6 +413,20 @@
       text-shadow: 0 2px 0 rgba(253, 243, 223, 0.92);
       animation: softPulse 2.1s ease-in-out infinite;
       padding: 6px 18px;
+    }
+
+    /* Khi mở phong bì: tiêu đề + nút "Chạm để mở thiệp" mờ đi NGAY khi bấm,
+       trước khi nắp phong bì lật lên — nắp lật qua vùng trống, không đè lên chữ.
+       (Nắp lật rotateX(-176deg) trong 0.82s, đầu nắp chạm tới vùng tiêu đề chỉ
+       sau ~150ms nên phải mờ trong 0.18s; animation: none để thắng hiệu ứng
+       fadeSlideUp/softPulse đang chạy trên 2 phần tử này.) */
+    #screen-envelope.cover-opening .cover-title,
+    #screen-envelope.cover-opening .tap-open-btn {
+      animation: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      pointer-events: none;
     }
 
     /* ============================================================
@@ -688,10 +743,13 @@
 
     .location-sign-label {
       position: absolute;
-      left: 25.5%;
-      top: 43%;
-      width: 31%;
-      height: 24%;
+      /* Khung chu can theo mat bien go do that (bien 1200x828: x 21.1-61.8%,
+         y 45.9-81.6% => tam 41.4%, 63.8%) — chu nam giua bien, khong lech len
+         nhu truoc (tam cu 41%, 55%). */
+      left: 21%;
+      top: 46%;
+      width: 41%;
+      height: 36%;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -701,7 +759,8 @@
       font-weight: 700;
       font-size: 9.5px;
       line-height: 1.18;
-      color: var(--terracotta-deep);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
       letter-spacing: 0.02em;
       pointer-events: none;
     }
@@ -1148,8 +1207,11 @@
 
     .rsvp-sign-text {
       position: absolute;
-      left: 19%;
-      top: 13%;
+      /* Tam khung trang do that (bien 432x680: x 13.4-84.3%, y 12.9-59.9%
+         => tam 48.8%, 36.4%). User 4/12: dich chu sang ben trai khoi tam
+         khung (tam cu 48.8% -> 43%): left 18.8% -> 13%. */
+      left: 13%;
+      top: 14.5%;
       width: 60%;
       height: 44%;
       display: flex;
@@ -1171,8 +1233,8 @@
     .rsvp-sign-text .rsvp-big {
       font-family: var(--font-serif);
       font-weight: 700;
-      font-size: 21px;
-      letter-spacing: 0.04em;
+      font-size: 17px;
+      letter-spacing: 0.02em;
       line-height: 1.15;
     }
 
@@ -1199,8 +1261,8 @@
 
     .chapter-book-label {
       position: absolute;
-      left: 28.5%;
-      top: 19.5%;
+      left: 28%;
+      top: 19%;
       width: 34%;
       height: 21%;
       transform: rotate(-10.5deg);
@@ -1781,39 +1843,49 @@
 
         <!-- Dark Forest Green Envelope -->
         <div class="envelope-box">
-          <!-- Envelope lower fold seams -->
+          <!-- Envelope V-fold seams (from top corners down to the seal) -->
           <svg class="envelope-pocket-svg" viewBox="0 0 320 208" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M0,208 L138,108 L182,108 L320,208 Z" fill="rgba(18, 32, 19, 0.28)" />
-            <path d="M0,0 L140,108 L0,208 Z" fill="rgba(255, 255, 255, 0.03)" />
-            <path d="M320,0 L180,108 L320,208 Z" fill="rgba(0, 0, 0, 0.08)" />
-            <path d="M4,205 L140,109 M316,205 L180,109" stroke="rgba(255,255,255,0.08)" stroke-width="1.2" />
+            <path d="M2,2 L160,112 M318,2 L160,112" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
+          </svg>
+
+          <!-- Gingham interior triangle (revealed when opening): base = body
+               top edge, tip = seal centre. Mirror of the flap triangle. -->
+          <svg class="envelope-inner-lining" viewBox="0 0 320 104" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <pattern id="innerGingham" width="24" height="24" patternUnits="userSpaceOnUse">
+                <rect width="24" height="24" fill="#F8F1E1" />
+                <rect width="12" height="24" fill="rgba(136,152,99,0.55)" />
+                <rect width="24" height="12" fill="rgba(136,152,99,0.55)" />
+              </pattern>
+            </defs>
+            <polygon points="0,0 320,0 160,104" fill="url(#innerGingham)" />
           </svg>
 
           <!-- Animated 3D Flap -->
           <div class="envelope-flap-wrap">
-            <!-- Front of Flap (Dark green with terracotta curved piping) -->
-            <svg class="envelope-flap-front" viewBox="0 0 320 142" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Front of Flap (Dark green, straight triangle like the reference) -->
+            <svg class="envelope-flap-front" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
                   <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D190E" flood-opacity="0.4" />
                 </filter>
               </defs>
-              <path d="M0,4 C0,1 2,0 6,0 L314,0 C318,0 320,1 320,4 C318,32 238,88 160,126 C82,88 2,32 0,4 Z"
+              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
                     fill="#2A442C" filter="url(#flapShadow)" />
               <!-- Terracotta trim piping -->
-              <path d="M2,5 C4,31 82,86 160,124 C238,86 316,31 318,5"
-                    fill="none" stroke="#C7622C" stroke-width="5.2" stroke-linecap="round" />
+              <path d="M5,7 L160,108 L315,7"
+                    fill="none" stroke="#C7622C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <!-- Back of Flap (Gingham lining revealed as it opens) -->
-            <svg class="envelope-flap-back" viewBox="0 0 320 142" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="envelope-flap-back" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
               <defs>
-                <pattern id="coverGingham" width="22" height="22" patternUnits="userSpaceOnUse">
-                  <rect width="22" height="22" fill="#F8F1E1" />
-                  <rect width="11" height="22" fill="rgba(136,152,99,0.45)" />
-                  <rect width="22" height="11" fill="rgba(136,152,99,0.45)" />
+                <pattern id="coverGingham" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect width="24" height="24" fill="#F8F1E1" />
+                  <rect width="12" height="24" fill="rgba(136,152,99,0.55)" />
+                  <rect width="24" height="12" fill="rgba(136,152,99,0.55)" />
                 </pattern>
               </defs>
-              <path d="M0,4 C0,1 2,0 6,0 L314,0 C318,0 320,1 320,4 C318,32 238,88 160,126 C82,88 2,32 0,4 Z"
+              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
                     fill="url(#coverGingham)" stroke="#C7622C" stroke-width="5" />
             </svg>
           </div>
@@ -2042,7 +2114,7 @@
             </svg>
 
             <!-- Cute 3 Woodland Animals around Campfire -->
-            <img src="images/campfire-friends.png" alt="Các bạn thú nhỏ bên lửa trại" class="campfire-friends-img" />
+            <img src="images/campfire-friends.png?v=2" alt="Các bạn thú nhỏ bên lửa trại" class="campfire-friends-img" />
 
             <!-- Party Information (Typewriter reveal) -->
             <p class="invite-lead" id="tw-lead"></p>
@@ -2075,10 +2147,10 @@
         </div>
 
         <!-- Bottom-Left Camper Bear + Clickable Location Sign -->
-        <div id="location-trigger" class="location-hotspot" role="button" tabindex="0" aria-label="Xem bản đồ địa điểm">
-          <img src="images/bear-map-sign.png" alt="Chú gấu cầm bản đồ và biển chỉ đường" />
+        <div id="location-trigger" class="location-hotspot" role="button" tabindex="0" aria-label="Xem chỉ đường đến địa điểm">
+          <img src="images/bear-map-sign.png?v=3" alt="Chú gấu cầm bản đồ và biển chỉ đường" />
           <span class="location-sign-label">
-            <span data-i18n-html="viewLocation">XEM<br />BẢN ĐỒ</span>
+            <span data-i18n-html="viewLocation">XEM<br />CHỈ ĐƯỜNG</span>
           </span>
         </div>
 
@@ -2153,7 +2225,7 @@
 
           <div class="explorer-props">
             <img src="images/binoculars.png" alt="Ống nhòm thám hiểm" class="binoculars-img" />
-            <img src="images/camper-van.png" alt="Xe camper van cổ điển" class="camper-van-img" />
+            <img src="images/camper-van.png?v=2" alt="Xe camper van cổ điển" class="camper-van-img" />
           </div>
         </div>
       </section>
@@ -2259,13 +2331,13 @@
 
         <!-- Right: Floating Hot Air Balloon Bear + Clickable RSVP Sign -->
         <div class="rsvp-col">
-          <img src="images/hot-air-balloon.png" alt="Gấu đi khinh khí cầu" class="hot-air-balloon-img" />
+          <img src="images/hot-air-balloon.png?v=2" alt="Gấu đi khinh khí cầu" class="hot-air-balloon-img" />
 
           <button type="button" id="open-rsvp-btn" class="rsvp-sign-btn" aria-label="Mở trang xác nhận tham dự RSVP">
             <img src="images/rsvp-sign.png" alt="Biển gỗ xác nhận tham dự" />
             <span class="rsvp-sign-text">
               <span class="rsvp-small" data-i18n="rsvpSignTop">Xác nhận</span>
-              <span class="rsvp-big" data-i18n="rsvpSignBottom">RSVP</span>
+              <span class="rsvp-big" data-i18n="rsvpSignBottom">tham dự</span>
             </span>
           </button>
         </div>
@@ -2304,7 +2376,7 @@
           </svg>
 
           <!-- Sitting Bear with Envelope & Pine Tree -->
-          <img src="images/bear-envelope.png" alt="Chú gấu ôm thư" class="countdown-bear-top" />
+          <img src="images/bear-envelope.png?v=2" alt="Chú gấu ôm thư" class="countdown-bear-top" />
           <img src="images/pine-tree.png" alt="Cây thông" class="countdown-pine-top" />
 
           <div class="countdown-content">
@@ -2333,7 +2405,7 @@
           </div>
 
           <!-- Giant Plaid "1" with Bear & Treehouse -->
-          <img src="images/number-one-bear.png" alt="Số 1 gấu leo thang" class="countdown-one-bottom" />
+          <img src="images/number-one-bear.png?v=2" alt="Số 1 gấu leo thang" class="countdown-one-bottom" />
           <img src="images/treehouse.png" alt="Nhà gỗ trên cây" class="countdown-treehouse-bottom" />
         </div>
 
@@ -2478,7 +2550,7 @@
           time: "15:00",
           venue1: "NHÀ HÀNG THE GARDEN 123",
           venue2: "ĐƯỜNG HOA MAI, QUẬN 1, TP. HCM",
-          viewLocation: "XEM<br />BẢN ĐỒ",
+          viewLocation: "XEM<br />CHỈ ĐƯỜNG",
           expectTitle: "CÓ GÌ<small>CHỜ ĐÓN BÉ?</small>",
           expectCopy:
             "<p>Bánh ngọt thơm lừng, tiếng cười giòn tan, bong bóng xà phòng, âm nhạc rộn ràng và thật nhiều niềm vui thôi nôi!</p>" +
@@ -2493,7 +2565,7 @@
             "<p>Bé hiện mặc quần áo size 12–18 tháng (khoảng 10–12kg) và mang giày size 20–21 (12.5cm).</p>" +
             "<p>Cô chú cũng có thể xem thêm gợi ý quà tặng bằng cách nhấn vào hộp quà ở trên nhé!</p>",
           rsvpSignTop: "Xác nhận",
-          rsvpSignBottom: "RSVP",
+          rsvpSignBottom: "tham dự",
           chapterBook: "CHƯƠNG<br />MỘT",
           countdownTitle: "ĐẾM NGƯỢC ĐẾN NGÀY VUI",
           cdDays: "NGÀY",
@@ -2709,6 +2781,10 @@
               runTypewriterSequence();
               observeReveals();
             }
+
+            if (nextName === "envelope") {
+              toEl.classList.remove("cover-opening");
+            }
           });
         });
       }, 360);
@@ -2721,11 +2797,15 @@
     function handleOpenEnvelope() {
       if (isTransitioning || envelopeTrigger.classList.contains("opening")) return;
       envelopeTrigger.classList.add("opening");
+      document.getElementById("screen-envelope").classList.add("cover-opening");
       playOpenChime();
+      // Doi nap lat xong (0.82s) + giu phong bi da mo hien ro mot nhip truoc khi
+      // chuyen man — neu chuyen som (720ms) nap chua lat het, user chi thay tam
+      // giac be lai roi man mo dan, khong thay duoc phong bi mo han nhu anh mau.
       setTimeout(() => {
         switchScreen("invitation");
         setTimeout(() => envelopeTrigger.classList.remove("opening"), 600);
-      }, 720);
+      }, 1150);
     }
 
     envelopeTrigger.addEventListener("click", handleOpenEnvelope);
