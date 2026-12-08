@@ -2105,10 +2105,10 @@
             <p class="section-desc">Sự hiện diện của bạn là niềm hạnh phúc lớn nhất của chúng mình</p>
         </div>
         <form class="rsvp-form" id="rsvpForm" onsubmit="return handleRSVP(event)">
-            <input type="text" class="rsvp-input" placeholder="Họ và tên *" required>
+            <input type="text" class="rsvp-input" id="rsvpName" placeholder="Họ và tên *" required>
             <div class="rsvp-row">
-                <input type="tel" class="rsvp-input" placeholder="Số điện thoại">
-                <select class="rsvp-select">
+                <input type="tel" class="rsvp-input" id="rsvpPhone" placeholder="Số điện thoại">
+                <select class="rsvp-select" id="rsvpGuests">
                     <option value="1">1 khách</option>
                     <option value="2">2 khách</option>
                     <option value="3">3 khách</option>
@@ -2116,7 +2116,11 @@
                     <option value="5">5 khách</option>
                 </select>
             </div>
-            <textarea class="rsvp-textarea" placeholder="Lời nhắn gửi đến cô dâu chú rể..."></textarea>
+            <select class="rsvp-select" id="rsvpAttendance">
+                <option value="yes">Tôi sẽ tham dự</option>
+                <option value="no">Tôi không thể tham dự</option>
+            </select>
+            <textarea class="rsvp-textarea" id="rsvpMessage" placeholder="Lời nhắn gửi đến cô dâu chú rể..."></textarea>
             <button type="submit" class="rsvp-submit">Xác Nhận</button>
         </form>
         <div class="rsvp-success" id="rsvpSuccess">
@@ -2180,6 +2184,7 @@
     </audio>
 
     <!-- ==================== SCRIPTS ==================== -->
+    <script src="../../../shared/wedding/wishes-api.js"></script>
     <script>
         lucide.createIcons();
     </script>
@@ -2382,11 +2387,46 @@
         });
         lightbox.addEventListener('click', function (e) { if (e.target === lightbox) lightbox.classList.remove('active'); });
 
-        // === RSVP FORM (UI-only) ===
+        // === RSVP FORM → Google Sheets (tab khach_56) ===
+        var SHEET_ID = 'khach_56';
         window.handleRSVP = function (e) {
             e.preventDefault();
-            document.getElementById('rsvpForm').style.display = 'none';
-            document.getElementById('rsvpSuccess').classList.add('show');
+            var form = document.getElementById('rsvpForm');
+            var name = document.getElementById('rsvpName').value.trim();
+            var phone = document.getElementById('rsvpPhone').value.trim();
+            var guests = document.getElementById('rsvpGuests').value;
+            var attendance = document.getElementById('rsvpAttendance').value;
+            var message = document.getElementById('rsvpMessage').value.trim();
+            if (!name) return false;
+
+            var btn = form.querySelector('.rsvp-submit');
+            var btnLabel = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Đang gửi...';
+
+            var now = new Date();
+            var time = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN');
+            var wishText = message;
+            if (guests) wishText = (wishText ? wishText + ' ' : '') + '(' + guests + ' khách)';
+
+            function done() {
+                form.style.display = 'none';
+                document.getElementById('rsvpSuccess').classList.add('show');
+            }
+            function failed() {
+                btn.disabled = false;
+                btn.textContent = btnLabel;
+                alert('Gửi thất bại, vui lòng thử lại!');
+            }
+            if (window.sheetsAPI) {
+                sheetsAPI.post(SHEET_ID, {
+                    A: name,
+                    B: phone,
+                    C: attendance === 'yes' ? 'Tham dự' : 'Không tham dự',
+                    D: wishText,
+                    E: time
+                }).then(done).catch(failed);
+            } else { failed(); }
             return false;
         };
 
@@ -2424,6 +2464,7 @@
         }
         renderWishes();
 
+        // === LỜI CHÚC → Google Sheets (tab khach_56) + hiển thị local như cũ ===
         window.handleWish = function (e) {
             e.preventDefault();
             var nameEl = document.getElementById('wishName');
@@ -2432,19 +2473,40 @@
             var message = msgEl.value.trim();
             if (!name || !message) return false;
 
-            var wish = { name: name, message: message };
-            allWishes.push(wish);
-            storedWishes.push(wish);
-            saveWishes(storedWishes);
-            renderWishes();
+            var btn = document.getElementById('wishForm').querySelector('.rsvp-submit');
+            var btnLabel = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Đang gửi...';
 
-            // Add to floating wishes
-            if (typeof floatingWishesLocal !== 'undefined' && floatingWishesLocal) {
-                floatingWishesLocal.addWish(name, message);
+            var now = new Date();
+            var time = now.toLocaleDateString('vi-VN') + ' ' + now.toLocaleTimeString('vi-VN');
+
+            function done() {
+                var wish = { name: name, message: message };
+                allWishes.push(wish);
+                storedWishes.push(wish);
+                saveWishes(storedWishes);
+                renderWishes();
+
+                // Add to floating wishes
+                if (typeof floatingWishesLocal !== 'undefined' && floatingWishesLocal) {
+                    floatingWishesLocal.addWish(name, message);
+                }
+
+                nameEl.value = '';
+                msgEl.value = '';
+                btn.disabled = false;
+                btn.textContent = btnLabel;
             }
-
-            nameEl.value = '';
-            msgEl.value = '';
+            function failed() {
+                btn.disabled = false;
+                btn.textContent = btnLabel;
+                alert('Gửi lời chúc thất bại, vui lòng thử lại!');
+            }
+            if (window.sheetsAPI) {
+                sheetsAPI.post(SHEET_ID, { A: name, B: '', C: '', D: message, E: time })
+                    .then(done).catch(failed);
+            } else { failed(); }
             return false;
         };
 
