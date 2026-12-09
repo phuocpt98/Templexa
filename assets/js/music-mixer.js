@@ -3,6 +3,8 @@
    - thu-vien-nhac.html  : data-mixer-mode="admin"  (xuất MP3 + JSON)
    - nhac-cuoi.html      : data-mixer-mode="public" (chỉ JSON thiết kế)
    Thư viện: products/shared/music/manifest.json
+   Playlist cưới: products/shared/music/playlists.json (8 playlist P1–P8;
+   bài chưa có MP3 chỉ nghe trên YouTube, không thêm được vào bản ghép)
    Xuất MP3 (chỉ admin): OfflineAudioContext → lamejs 128kbps (assets/js/lame.min.js)
    ============================================================ */
 (function () {
@@ -14,6 +16,7 @@
     const ADMIN = root.dataset.mixerMode === 'admin';
     const MODE = ADMIN ? 'admin' : 'public';
     const MANIFEST_URL = root.dataset.manifest || 'products/shared/music/manifest.json';
+    const PLAYLIST_URL = MANIFEST_URL.replace(/manifest\.json$/, 'playlists.json');
     const ZALO = root.dataset.zalo || 'https://zalo.me/0334884895';
     const MESSENGER = root.dataset.messenger || 'https://m.me/templexa';
     const LS_KEY = 'tmx-music-mix-v1:' + MODE;
@@ -91,7 +94,7 @@
 
     /* ---------------- Trạng thái ---------------- */
     const st = {
-        lib: [], genres: [], segs: [], sel: null, genre: 'all', q: '',
+        lib: [], genres: [], playlists: [], segs: [], sel: null, genre: 'all', playlist: 'all', q: '',
         name: DEFAULT_NAME, uid: 1, undo: [], loaded: false
     };
     let actx = null;          // AudioContext để phát
@@ -155,6 +158,7 @@
                     '<div class="mm-sec-head"><span class="mm-step">1</span><h2 class="mm-h2">Thư viện nhạc</h2><span class="mm-count" data-ref="libCount"></span></div>' +
                     '<label class="mm-search">' + I.search + '<input type="search" data-ref="search" placeholder="Tìm bài hát, ví dụ: perfect, mot doi…" aria-label="Tìm bài hát"></label>' +
                     '<div class="mm-chips" data-ref="chips" role="toolbar" aria-label="Lọc thể loại"></div>' +
+                    '<div class="mm-chips mm-pl-chips" data-ref="plChips" role="toolbar" aria-label="Lọc theo playlist cưới" hidden></div>' +
                     '<div class="mm-tracks" data-ref="tracks" role="list">' + skeleton() + '</div>' +
                     (ADMIN ?
                         '<button type="button" class="mm-upload" data-act="upload">' + I.upload +
@@ -271,10 +275,37 @@
             st.loaded = true;
             ref('libCount').textContent = st.lib.length + ' bài';
             renderChips(); renderLib();
+            loadPlaylists();
         } catch (e) {
             ref('tracks').innerHTML = '<div class="mm-lib-empty">' + I.warn + '<p>Không tải được thư viện nhạc. Hãy tải lại trang hoặc thử lại sau ít phút.</p></div>';
             console.warn('[music-mixer] manifest:', e);
         }
+    }
+    // Playlist cưới (playlists.json) — tải kèm, thiếu file thì ẩn lặng lẽ.
+    async function loadPlaylists() {
+        try {
+            const r = await fetch(PLAYLIST_URL, { cache: 'no-cache' });
+            if (!r.ok) return;
+            const d = await r.json();
+            st.playlists = (d.playlists || []).map(p => Object.assign({}, p, { tracks: p.tracks || [] }));
+            renderPlChips();
+            if (st.playlist !== 'all') renderLib();
+        } catch (e) { console.warn('[music-mixer] playlists:', e); }
+    }
+    const findTrackByMp3 = mp3 => st.lib.find(t => {
+        try { return decodeURIComponent(t.path) === mp3; } catch (e) { return t.path === mp3; }
+    });
+    function renderPlChips() {
+        const box = ref('plChips');
+        if (!box) return;
+        if (!st.playlists.length) { box.hidden = true; return; }
+        box.hidden = false;
+        let h = '<span class="mm-pl-label">Playlist cưới:</span>';
+        st.playlists.forEach(p => {
+            const short = String(p.name || '').split('–')[0].trim();
+            h += '<button type="button" class="mm-chip mm-pl-chip' + (st.playlist === p.id ? ' is-on' : '') + '" data-playlist="' + esc(p.id) + '" aria-pressed="' + (st.playlist === p.id) + '">' + esc(p.id + ' · ' + short) + '<small>' + p.count + '</small></button>';
+        });
+        box.innerHTML = h;
     }
     function genreIdx(g) { const x = st.genres.find(x => x.id === g); return x ? x.idx % 7 : 7; }
     function renderChips() {
@@ -292,14 +323,15 @@
         return st.lib.filter(t => {
             if (st.genre === 'upload') { if (!t.uploaded) return false; }
             else if (st.genre !== 'all' && t.genre !== st.genre) return false;
-            if (q && !noMark(t.name + ' ' + (t.genreLabel || '') + ' ' + (t.file || '')).includes(q)) return false;
+            if (q && !noMark(t.name + ' ' + (t.artist || '') + ' ' + (t.genreLabel || '') + ' ' + (t.file || '')).includes(q)) return false;
             return true;
         });
     }
     function renderLib() {
+        if (!st.loaded) return;
+        if (st.playlist !== 'all') { renderPlaylistLib(); return; }
         const list = libFiltered();
         const box = ref('tracks');
-        if (!st.loaded) return;
         if (!list.length) {
             box.innerHTML = '<div class="mm-lib-empty">' + I.search + '<p>Không tìm thấy bài nào phù hợp.<br>Thử từ khoá khác hoặc chọn “Tất cả”.</p></div>';
             return;
@@ -314,12 +346,63 @@
                 '<div class="mm-tinfo">' +
                     '<div class="mm-tname" title="' + esc(t.name) + '">' + esc(t.name) + '</div>' +
                     '<div class="mm-tmeta"><span class="mm-tag g-' + (t.uploaded ? 'up' : genreIdx(t.genre)) + '">' + esc(t.uploaded ? 'Tải lên' : t.genreLabel) + '</span>' +
+                        (t.artist ? '<span>' + esc(t.artist) + '</span>' : '') +
                         '<span>' + fmt(t.duration) + '</span>' + (n ? '<span class="mm-added" title="Đã có trong bản ghép">' + I.check + (n > 1 ? '×' + n : 'Đã thêm') + '</span>' : '') + '</div>' +
                     '<div class="mm-tprog"><i></i></div>' +
                 '</div>' +
                 '<button type="button" class="mm-tadd" data-act="add" aria-label="Thêm ' + esc(t.name) + ' vào bản ghép" data-tip="Thêm vào bản ghép">' + I.plus + '<span>Thêm</span></button>' +
             '</div>';
         }).join('');
+    }
+    // Chế độ xem theo playlist cưới: bài có MP3 ghép được như thường,
+    // bài chỉ có link YouTube thì hiện nút nghe trên YouTube (không thêm được).
+    function renderPlaylistLib() {
+        const p = st.playlists.find(x => x.id === st.playlist);
+        const box = ref('tracks');
+        if (!p) { st.playlist = 'all'; renderPlChips(); renderLib(); return; }
+        const q = noMark(st.q.trim());
+        const entries = p.tracks.filter(e => {
+            if (!q) return true;
+            return noMark(e.title + ' ' + (e.artist || '') + ' ' + (e.moment || '')).includes(q);
+        });
+        const counts = {};
+        st.segs.forEach(s => { counts[s.trackId] = (counts[s.trackId] || 0) + 1; });
+        const nMp3 = p.tracks.filter(e => e.status === 'co-mp3').length;
+        let h = '<div class="mm-pl-info"><b>' + esc(p.id + ' · ' + p.name) + '</b>' +
+            '<span>' + esc(p.moment) + ' — ' + esc(p.style) + '</span>' +
+            '<span>' + nMp3 + '/' + p.count + ' bài có MP3 để ghép · ' + (p.count - nMp3) + ' bài chỉ nghe trên YouTube</span></div>';
+        if (!entries.length) {
+            box.innerHTML = h + '<div class="mm-lib-empty">' + I.search + '<p>Không tìm thấy bài nào phù hợp.<br>Thử từ khoá khác.</p></div>';
+            return;
+        }
+        h += entries.map(e => {
+            const t = e.mp3 ? findTrackByMp3(e.mp3) : null;
+            const note = e.note ? '<div class="mm-tnote">' + esc(e.note) + '</div>' : '';
+            if (!t) {
+                return '<div class="mm-track is-yt" role="listitem">' +
+                    '<span class="mm-tplay is-yt-ico" aria-hidden="true">' + I.music + '</span>' +
+                    '<div class="mm-tinfo">' +
+                        '<div class="mm-tname" title="' + esc(e.title) + '">' + esc(e.title) + '</div>' +
+                        '<div class="mm-tmeta"><span>' + esc(e.artist || '') + '</span><span>Chưa có MP3</span></div>' + note +
+                    '</div>' +
+                    '<a class="mm-tadd mm-yt" href="' + esc(e.youtube || '') + '" target="_blank" rel="noopener">' + I.share + '<span>Nghe trên YouTube</span></a>' +
+                '</div>';
+            }
+            const on = libPlayingId === t.id;
+            const n = counts[t.id] || 0;
+            return '<div class="mm-track' + (on ? ' is-playing' : '') + (n ? ' is-added' : '') + '" data-id="' + esc(t.id) + '" role="listitem">' +
+                '<button type="button" class="mm-tplay" data-act="preview" aria-label="' + (on ? 'Dừng nghe ' : 'Nghe thử ') + esc(t.name) + '" data-tip="' + (on ? 'Dừng' : 'Nghe thử') + '">' + (on ? I.pause : I.play) + '</button>' +
+                '<div class="mm-tinfo">' +
+                    '<div class="mm-tname" title="' + esc(t.name) + '">' + esc(t.name) + '</div>' +
+                    '<div class="mm-tmeta"><span class="mm-tag g-' + genreIdx(t.genre) + '">' + esc(t.genreLabel) + '</span>' +
+                        '<span>' + esc(e.artist || '') + '</span>' +
+                        '<span>' + fmt(t.duration) + '</span>' + (n ? '<span class="mm-added" title="Đã có trong bản ghép">' + I.check + (n > 1 ? '×' + n : 'Đã thêm') + '</span>' : '') + '</div>' + note +
+                    '<div class="mm-tprog"><i></i></div>' +
+                '</div>' +
+                '<button type="button" class="mm-tadd" data-act="add" aria-label="Thêm ' + esc(t.name) + ' vào bản ghép" data-tip="Thêm vào bản ghép">' + I.plus + '<span>Thêm</span></button>' +
+            '</div>';
+        }).join('');
+        box.innerHTML = h;
     }
     function previewTrack(t) {
         const was = libPlayingId === t.id;
@@ -359,7 +442,7 @@
             try { const b = await decode(t); t.duration = b.duration; added++; }
             catch (e) { st.lib = st.lib.filter(x => x.id !== id); alertBox('err', 'Không đọc được file <b>' + esc(f.name) + '</b>.'); }
         }
-        if (added) { st.genre = 'upload'; renderChips(); renderLib(); toast('Đã thêm ' + added + ' bài tải lên vào thư viện.'); }
+        if (added) { st.genre = 'upload'; st.playlist = 'all'; renderPlChips(); renderChips(); renderLib(); toast('Đã thêm ' + added + ' bài tải lên vào thư viện.'); }
     }
 
     /* ---------------- Giải mã + sóng nhạc ---------------- */
@@ -1245,7 +1328,12 @@
         ref('search').addEventListener('input', e => { st.q = e.target.value; renderLib(); });
         ref('chips').addEventListener('click', e => {
             const c = e.target.closest('.mm-chip'); if (!c) return;
-            st.genre = c.dataset.genre; renderChips(); renderLib();
+            st.genre = c.dataset.genre; st.playlist = 'all'; renderPlChips(); renderChips(); renderLib();
+        });
+        ref('plChips').addEventListener('click', e => {
+            const c = e.target.closest('[data-playlist]'); if (!c) return;
+            st.playlist = (st.playlist === c.dataset.playlist) ? 'all' : c.dataset.playlist;
+            st.genre = 'all'; renderPlChips(); renderChips(); renderLib();
         });
         ref('tracks').addEventListener('click', e => {
             const b = e.target.closest('[data-act]'); if (!b) return;
