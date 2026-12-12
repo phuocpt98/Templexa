@@ -2,10 +2,12 @@
    Vinatrans — Hội nghị Tổng kết 2026 (gen_360)
    - Tên khách ?ten= / ?to= / ?name=, giải mã lặp (tối đa 5 lần)
    - Phong bì bấm để mở, reveal khi cuộn, hạt vàng bay nhẹ
-   - Đếm ngược tới 2026-12-22T09:00:00+07:00 (mặc định, khách online)
-   - Hai tệp khách: khách online xem 9h00 / Hội trường Lầu 6;
-     khách offline (thiệp giấy) mở link có ?gio=11h30 thì toàn bộ
-     giờ + địa điểm hiển thị đổi sang 11h30 / Sảnh Diamond B.
+   - Đếm ngược tới 2026-12-19T14:00:00+07:00 (mặc định, khách online)
+   - Hai tệp khách (giờ mới chốt 12/12/2026): khách online xem
+     14h00 Thứ Bảy 19.12.2026 / Hội trường Lầu 6; khách thiệp giấy
+     (15 khách) mở link có ?gio=17h thì toàn bộ giờ + địa điểm hiển
+     thị đổi sang 17h00 / Sảnh Diamond B. Link cũ ?gio=11h30 (mã QR
+     thiệp giấy bản trước) vẫn được nhận và hiện giờ mới.
    - Mã QR check-in: tạo từ api.qrserver.com với URL thiệp hiện tại
      (kèm ?ten=...); chỉ hiện ở thẻ xác nhận sau khi khách đã xác nhận
      (để đối chiếu tại sự kiện), không dùng để mở mục xác nhận.
@@ -169,21 +171,22 @@
         }
     })();
 
-    /* ---------- Phiên 11h30 cho khách dự tiệc (?gio=11h30) ----------
-       Mặc định thiệp hiện 9h00 / Hội trường Lầu 6 (khách online).
-       Khách offline (thiệp giấy 11h30) mở link có ?gio=11h30 thì đổi
-       toàn bộ giờ + địa điểm hiển thị sang 11h30 / Sảnh Diamond B. ---------- */
+    /* ---------- Phiên 17h00 cho 15 khách thiệp giấy (?gio=17h) ----------
+       Mặc định thiệp hiện 14h00 / Hội trường Lầu 6 (khách online).
+       Khách thiệp giấy mở link có ?gio=17h thì đổi toàn bộ giờ + địa
+       điểm hiển thị sang 17h00 / Sảnh Diamond B (cùng ngày Thứ Bảy
+       19.12.2026). Link cũ ?gio=11h30 cũng được nhận. ---------- */
     (function () {
         var q = new URLSearchParams(location.search);
         var gio = (q.get('gio') || '').replace(/[^0-9]/g, '');
-        if (gio !== '1130') return;
-        CFG.countdown = '2026-12-22T11:30:00+07:00';
-        var VENUE_1130 = 'Sảnh Diamond B — Lầu 3, Khách sạn Central Palace,<br>39-39A Nguyễn Trung Trực, P. Bến Thành, TP.HCM';
+        if (gio !== '17' && gio !== '1700' && gio !== '1130') return;
+        CFG.countdown = '2026-12-19T17:00:00+07:00';
+        var VENUE_17H = 'Sảnh Diamond B — Lầu 3, Khách sạn Central Palace,<br>39-39A Nguyễn Trung Trực, P. Bến Thành, TP.HCM';
         var el;
-        el = $('.l-date'); if (el) el.textContent = '22.12.2026 · 11:30';
-        var spans = $$('.hero-date span'); if (spans.length) spans[spans.length - 1].textContent = '11 giờ 30';
-        el = $('.hero-place'); if (el) el.innerHTML = VENUE_1130;
-        el = $('.confirm-detail'); if (el) el.innerHTML = '11 giờ 30 · Thứ Ba, 22.12.2026<br>' + VENUE_1130;
+        el = $('.l-date'); if (el) el.textContent = '19.12.2026 · 17:00';
+        var spans = $$('.hero-date span'); if (spans.length) spans[spans.length - 1].textContent = '17 giờ 00';
+        el = $('.hero-place'); if (el) el.innerHTML = VENUE_17H;
+        el = $('.confirm-detail'); if (el) el.innerHTML = '17 giờ 00 · Thứ Bảy, 19.12.2026<br>' + VENUE_17H;
     })();
 
     /* ---------- Mã QR check-in ----------
