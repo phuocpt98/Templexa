@@ -338,6 +338,13 @@ var WEDDING = {
         description: 'Trân trọng kính mời dự tiệc cưới — 18:00 thứ Bảy 19/12/2026 tại Sảnh Sapphire, Tầng 2, Lotte Legend Hotel Saigon, 2A-4A Tôn Đức Thắng, Phường Sài Gòn, TP. Hồ Chí Minh',
         image: '../../products/Invitation/Wedding/khach_vu-truong-quynh-mai/og-cover.jpg?v=4',
     },
+    // Thanh Trúc - Ngọc Quang — job-thanh-truc-ngoc-quang (mẫu 190)
+    'thanh-truc-ngoc-quang': {
+        src: '../../products/Invitation/Wedding/khach_thanh-truc-ngoc-quang/code.html',
+        title: 'Thanh Trúc & Ngọc Quang — Thiệp Cưới',
+        description: 'Trân trọng kính mời dự tiệc chung vui — 16:30 Thứ Bảy 16/01/2027 tại Sân Vườn Trúc Giang, Xã Hồng Sơn, Tỉnh Lâm Đồng',
+        image: '../../products/Invitation/Wedding/khach_thanh-truc-ngoc-quang/og-cover.jpg',
+    },
     // Đoàn Minh - Bảo Anh — job-doan-minh-bao-anh (mẫu 198, Sage Green Vintage)
     'doan-minh-bao-anh': {
         src: '../../products/Invitation/Wedding/khach_doan-minh-bao-anh/index.html',
