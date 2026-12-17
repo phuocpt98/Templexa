@@ -202,6 +202,22 @@
       min-height: 100dvh;
       padding: 28px 18px 36px;
       position: relative;
+      /* Reference cover stripes: sage/peach bands on warm cream, scaled
+         with the phone stage (73px cycle in the 304px reference). */
+      background-color: #FFF0DA;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0%,
+        transparent 1.2%,
+        rgba(153, 155, 110, 0.92) 1.7%,
+        rgba(153, 155, 110, 0.92) 4.3%,
+        transparent 4.9%,
+        transparent 12.8%,
+        rgba(231, 184, 127, 0.95) 13.4%,
+        rgba(231, 184, 127, 0.95) 15.9%,
+        transparent 16.5%,
+        transparent 24%
+      );
     }
 
     #screen-envelope.active {
@@ -213,22 +229,21 @@
 
     .cover-title {
       font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 30px;
-      line-height: 1.2;
-      color: var(--terracotta-deep);
+      font-weight: 600;
+      font-size: clamp(29px, 10.4vw, 45px);
+      line-height: 1.08;
+      color: #7B472C;
       text-align: center;
-      letter-spacing: 0.01em;
-      margin-bottom: 18px;
-      text-shadow: 0 2px 0 rgba(253, 243, 223, 0.85);
+      letter-spacing: 0;
+      white-space: nowrap;
+      margin-bottom: clamp(6px, 2.3vw, 10px);
       animation: fadeSlideUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .envelope-scene {
       position: relative;
-      width: 84%;
-      max-width: 332px;
-      margin: 4px auto 20px;
+      width: min(81vw, 348px);
+      margin: 0 auto;
       cursor: pointer;
       perspective: 1100px;
       animation: fadeSlideUp 1s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -236,31 +251,27 @@
 
     .envelope-box {
       position: relative;
+      z-index: 2;
       width: 100%;
-      aspect-ratio: 1.54 / 1;
-      background: linear-gradient(155deg, #2D472F 0%, #243A26 60%, #1F3321 100%);
+      aspect-ratio: 1.618 / 1;
+      background: linear-gradient(155deg, #2B442D 0%, #263B28 58%, #223625 100%);
       border-radius: 7px;
-      box-shadow:
-        0 14px 30px rgba(34, 46, 30, 0.32),
-        0 4px 10px rgba(34, 46, 30, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      box-shadow: 0 5px 12px rgba(34, 46, 30, 0.16);
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Terracotta outline around the envelope body (left/right/bottom only —
-       the top edge meets the flap, no line across) so the open envelope
-       matches the reference: one continuous terracotta outline. */
+    /* Continuous terracotta outline around all four sides, as in the
+       reference image. It sits above the closed flap but below the seal. */
     .envelope-box::after {
       content: '';
       position: absolute;
       inset: 0;
       box-sizing: border-box;
-      border: 4px solid #C7622C;
-      border-top: none;
+      border: clamp(3px, 0.95vw, 4px) solid #C96A35;
       border-radius: 7px;
       pointer-events: none;
-      z-index: 2;
+      z-index: 5;
     }
 
     .envelope-scene:hover .envelope-box {
@@ -288,7 +299,7 @@
       top: 0;
       left: 0;
       width: 100%;
-      height: 50%;
+      height: 63.5%;
       z-index: 1;
       pointer-events: none;
       opacity: 0;
@@ -299,14 +310,14 @@
       opacity: 1;
     }
 
-    /* 3D Animated Top Flap — height 49% of the box so the open triangle
-       matches the reference (flap ~0.49x body height). */
+    /* 3D Animated Top Flap — its tip and the seal centre sit at 63.5% of
+       the envelope height in the reference image. */
     .envelope-flap-wrap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 49%;
+      height: 63.5%;
       transform-origin: top center;
       transform-style: preserve-3d;
       transition: transform 0.82s cubic-bezier(0.4, 0, 0.2, 1);
@@ -331,19 +342,19 @@
       transform: rotateY(180deg);
     }
 
-    /* Terracotta Campfire Wax Seal — centre at 50% of the body height,
-       the tip of the interior gingham triangle. */
+    /* Terracotta Campfire Wax Seal — 19.5% of envelope width, centred on
+       the flap tip at 63.5% of the body height. */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 63.5%;
       transform: translate(-50%, -50%);
-      width: 54px;
-      height: 54px;
+      width: 19.5%;
+      aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #DA7840 0%, #BD5623 58%, #963E15 100%);
-      border: 3px solid #D97A42;
-      box-shadow: 0 4px 12px rgba(32, 16, 6, 0.45);
+      background: radial-gradient(circle at 38% 32%, #CE6B34 0%, #C05A27 62%, #A94B1F 100%);
+      border: clamp(2.5px, 0.85vw, 3.5px) solid #D97742;
+      box-shadow: 0 3px 7px rgba(32, 16, 6, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -355,9 +366,15 @@
     .wax-seal::before {
       content: '';
       position: absolute;
-      inset: 4px;
+      inset: 5%;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 224, 194, 0.32);
+      border: 1.5px solid rgba(255, 224, 194, 0.42);
+    }
+
+    .wax-seal svg {
+      width: 78%;
+      height: 62%;
+      flex: none;
     }
 
     /* Wax seal stays visible while the envelope opens — the opened
@@ -367,52 +384,56 @@
       opacity: 1;
     }
 
-    /* Cover side illustrations */
+    /* Cover side illustrations, measured from the reference: the balloon
+       cluster overlaps the envelope's left edge; pine/campfire at lower right. */
     .cover-balloons {
       position: absolute;
-      left: -34px;
-      top: 12%;
-      width: 78px;
+      left: -8.5%;
+      top: 13.2%;
+      width: 22%;
+      height: 75.7%;
+      object-fit: fill;
       z-index: 7;
       pointer-events: none;
-      filter: drop-shadow(0 5px 8px rgba(45, 32, 18, 0.16));
       animation: floatBob 4.2s ease-in-out infinite;
     }
 
     .cover-pine {
       position: absolute;
-      right: -24px;
-      bottom: -8px;
-      width: 68px;
-      z-index: 5;
+      right: -11%;
+      top: 31.5%;
+      width: 19%;
+      height: 68%;
+      object-fit: fill;
+      z-index: 3;
       pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(35, 28, 16, 0.16));
     }
 
     .cover-campfire {
       position: absolute;
-      right: -6px;
-      bottom: -24px;
-      width: 96px;
-      z-index: 7;
+      right: -11%;
+      bottom: -17.8%;
+      width: 34.5%;
+      height: 44.7%;
+      object-fit: fill;
+      z-index: 4;
       pointer-events: none;
       animation: flameFlicker 2.8s ease-in-out infinite;
     }
 
     .tap-open-btn {
-      margin-top: 12px;
+      margin-top: clamp(7px, 2.6vw, 11px);
       background: none;
       border: none;
       cursor: pointer;
       font-family: var(--font-serif);
-      font-weight: 700;
-      font-size: 25px;
-      line-height: 1.25;
-      color: var(--terracotta-deep);
+      font-weight: 600;
+      font-size: clamp(24px, 8.2vw, 35px);
+      line-height: 1.08;
+      color: #7B472C;
       text-align: center;
-      text-shadow: 0 2px 0 rgba(253, 243, 223, 0.92);
       animation: softPulse 2.1s ease-in-out infinite;
-      padding: 6px 18px;
+      padding: 0 18px;
     }
 
     /* Khi mở phong bì: tiêu đề + nút "Chạm để mở thiệp" mờ đi NGAY khi bấm,
@@ -1877,17 +1898,17 @@
          SCREEN 1: ENVELOPE COVER
     ========================================================== -->
     <section id="screen-envelope" class="screen bg-stripes active" aria-label="Phong bì thiệp mời">
-      <h1 class="cover-title" data-i18n="coverTitle">Trân trọng kính mời</h1>
+      <h1 class="cover-title" data-i18n="coverTitle">you’ve been invited</h1>
 
-      <div id="envelope-trigger" class="envelope-scene" role="button" tabindex="0" aria-label="Chạm để mở thiệp">
+      <div id="envelope-trigger" class="envelope-scene" role="button" tabindex="0" aria-label="Tap to open">
         <!-- Left Balloons -->
         <img src="images/balloons.png" alt="Bóng bay cắm trại" class="cover-balloons" />
 
         <!-- Dark Forest Green Envelope -->
         <div class="envelope-box">
-          <!-- Envelope V-fold seams (from top corners down to the seal) -->
-          <svg class="envelope-pocket-svg" viewBox="0 0 320 208" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M2,2 L160,112 M318,2 L160,112" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
+          <!-- Lower pocket seams, from both bottom corners to the seal -->
+          <svg class="envelope-pocket-svg" viewBox="0 0 320 198" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4,194 L160,126 M316,194 L160,126" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1.5" />
           </svg>
 
           <!-- Gingham interior triangle (revealed when opening): base = body
@@ -1906,20 +1927,20 @@
           <!-- Animated 3D Flap -->
           <div class="envelope-flap-wrap">
             <!-- Front of Flap (Dark green, straight triangle like the reference) -->
-            <svg class="envelope-flap-front" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="envelope-flap-front" viewBox="0 0 320 126" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D190E" flood-opacity="0.4" />
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0D190E" flood-opacity="0.28" />
                 </filter>
               </defs>
-              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
+              <path d="M2,5 C2,2 4,0 8,0 L312,0 C316,0 318,2 318,5 L160,124 Z"
                     fill="#2A442C" filter="url(#flapShadow)" />
-              <!-- Terracotta trim piping -->
-              <path d="M5,7 L160,108 L315,7"
-                    fill="none" stroke="#C7622C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Terracotta trim piping, starting just below the top corners -->
+              <path d="M3,14 L160,122 L317,14"
+                    fill="none" stroke="#C96A35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <!-- Back of Flap (Gingham lining revealed as it opens) -->
-            <svg class="envelope-flap-back" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="envelope-flap-back" viewBox="0 0 320 126" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <pattern id="coverGingham" width="24" height="24" patternUnits="userSpaceOnUse">
                   <rect width="24" height="24" fill="#F8F1E1" />
@@ -1927,14 +1948,14 @@
                   <rect width="24" height="12" fill="rgba(136,152,99,0.55)" />
                 </pattern>
               </defs>
-              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
-                    fill="url(#coverGingham)" stroke="#C7622C" stroke-width="5" />
+              <path d="M2,5 C2,2 4,0 8,0 L312,0 C316,0 318,2 318,5 L160,124 Z"
+                    fill="url(#coverGingham)" stroke="#C96A35" stroke-width="5" />
             </svg>
           </div>
 
           <!-- Terracotta Campfire Wax Seal -->
           <div class="wax-seal" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <svg width="26" height="26" viewBox="5 2 22 26" preserveAspectRatio="none" fill="none">
               <path d="M16 4.5C16.8 8.2 19.8 10.2 20.5 13.5C21.1 16.3 19.6 19 17.5 20.2C18.4 18.2 17.8 16.2 16.2 14.8C16.2 16.8 15 18 14.2 19.6C12.2 18.3 11.4 15.8 12.1 13.2C12.8 10.3 15.1 8.5 16 4.5Z" fill="#FFF2E2"/>
               <path d="M11 11.5C9.5 13.5 9.2 16.2 10.7 18.6C11.4 17.2 11.1 15.5 11 11.5Z" fill="#FFE6CA"/>
               <path d="M21.2 11.5C22.7 13.5 23 16.2 21.5 18.6C20.8 17.2 21.1 15.5 21.2 11.5Z" fill="#FFE6CA"/>
@@ -1950,7 +1971,7 @@
       </div>
 
       <button type="button" id="tap-open-btn" class="tap-open-btn" data-i18n-html="tapToOpen">
-        Chạm để<br />mở thiệp
+        Tap
       </button>
     </section>
 
@@ -2590,8 +2611,8 @@
       copy: {
         vi: {
           pageTitle: "Thiệp Mời Thôi Nôi — Bé Gia Bảo (Nhật ký lưu niệm)",
-          coverTitle: "Trân trọng kính mời",
-          tapToOpen: "Chạm để<br />mở thiệp",
+          coverTitle: "you’ve been invited",
+          tapToOpen: "Tap",
           musicTap: "CHẠM",
           arched: "NHÀ THÁM HIỂM NHÍ",
           lead: "TRÂN TRỌNG KÍNH MỜI ĐẾN DỰ",
@@ -2661,8 +2682,8 @@
         },
         en: {
           pageTitle: "One Happy Camper — Jackson's First Birthday",
-          coverTitle: "you've been invited",
-          tapToOpen: "Tap to<br />open",
+          coverTitle: "you’ve been invited",
+          tapToOpen: "Tap",
           musicTap: "TAP",
           arched: "ONE HAPPY CAMPER",
           lead: "PLEASE JOIN US TO CELEBRATE",
