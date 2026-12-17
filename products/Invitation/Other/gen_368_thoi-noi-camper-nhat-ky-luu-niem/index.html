@@ -236,29 +236,29 @@
 
     .envelope-box {
       position: relative;
+      z-index: 2;
       width: 100%;
-      aspect-ratio: 1.54 / 1;
-      background: linear-gradient(155deg, #2D472F 0%, #243A26 60%, #1F3321 100%);
-      border-radius: 7px;
+      /* Measured from the cropped reference: 512x329, deep forest green
+         (#2E422E at the flap/body top to #273B29 at the bottom). */
+      aspect-ratio: 1.556 / 1;
+      background: linear-gradient(180deg, #2E422E 0%, #2A3F2B 55%, #273B29 100%);
+      border-radius: 12px;
       box-shadow:
-        0 14px 30px rgba(34, 46, 30, 0.32),
-        0 4px 10px rgba(34, 46, 30, 0.22),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 7px 16px rgba(34, 46, 30, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
       transform-style: preserve-3d;
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Terracotta outline around the envelope body (left/right/bottom only —
-       the top edge meets the flap, no line across) so the open envelope
-       matches the reference: one continuous terracotta outline. */
+    /* The reference has no orange outline around the lower body — only the
+       flap piping is terracotta. Keep just a hairline dark-green edge. */
     .envelope-box::after {
       content: '';
       position: absolute;
       inset: 0;
       box-sizing: border-box;
-      border: 4px solid #C7622C;
-      border-top: none;
-      border-radius: 7px;
+      border: 1px solid rgba(18, 32, 20, 0.3);
+      border-radius: 12px;
       pointer-events: none;
       z-index: 2;
     }
@@ -279,16 +279,15 @@
 
     /* Gingham interior triangle inside the envelope — the mirror of the
        flap across the body's top edge: base = full body width at the top,
-       tip = the seal's centre (~50% of body height). Together with the open
-       flap it forms one gingham diamond. Hidden while closed, revealed as
-       the flap opens. NOT a rectangle: the dark-green body shows on both
-       sides of the triangle. */
+       tip = the seal's centre (61.7% of body height in the reference).
+       Together with the open flap it forms one gingham diamond. Hidden
+       while closed, revealed as the flap opens. */
     .envelope-inner-lining {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 50%;
+      height: 61.7%;
       z-index: 1;
       pointer-events: none;
       opacity: 0;
@@ -299,14 +298,14 @@
       opacity: 1;
     }
 
-    /* 3D Animated Top Flap — height 49% of the box so the open triangle
-       matches the reference (flap ~0.49x body height). */
+    /* 3D Animated Top Flap — tip at 61.7% of the envelope height, exactly
+       where the reference piping meets the centre of the wax seal. */
     .envelope-flap-wrap {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
-      height: 49%;
+      height: 61.7%;
       transform-origin: top center;
       transform-style: preserve-3d;
       transition: transform 0.82s cubic-bezier(0.4, 0, 0.2, 1);
@@ -331,19 +330,19 @@
       transform: rotateY(180deg);
     }
 
-    /* Terracotta Campfire Wax Seal — centre at 50% of the body height,
-       the tip of the interior gingham triangle. */
+    /* Terracotta Campfire Wax Seal — 21.1% of envelope width, centre at
+       61.7% of body height, burnt-orange (#C65F2C) like the reference. */
     .wax-seal {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 61.7%;
       transform: translate(-50%, -50%);
-      width: 54px;
-      height: 54px;
+      width: 21.1%;
+      aspect-ratio: 1;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #DA7840 0%, #BD5623 58%, #963E15 100%);
-      border: 3px solid #D97A42;
-      box-shadow: 0 4px 12px rgba(32, 16, 6, 0.45);
+      background: radial-gradient(circle at 38% 32%, #CE6B34 0%, #C65F2C 58%, #AC4E20 100%);
+      border: clamp(2.5px, 0.8vw, 3.5px) solid #D97742;
+      box-shadow: 0 3px 8px rgba(32, 16, 6, 0.4);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -355,9 +354,15 @@
     .wax-seal::before {
       content: '';
       position: absolute;
-      inset: 4px;
+      inset: 5%;
       border-radius: 50%;
-      border: 1.5px solid rgba(255, 224, 194, 0.32);
+      border: 1.5px solid rgba(255, 224, 194, 0.42);
+    }
+
+    .wax-seal svg {
+      width: 78%;
+      height: 62%;
+      flex: none;
     }
 
     /* Wax seal stays visible while the envelope opens — the opened
@@ -367,33 +372,39 @@
       opacity: 1;
     }
 
-    /* Cover side illustrations */
+    /* Cover side illustrations, sized/placed from the cropped reference
+       (percentages of the envelope scene): balloons overlap the left edge,
+       narrow pine at lower right, campfire in front of its base. */
     .cover-balloons {
       position: absolute;
-      left: -34px;
-      top: 12%;
-      width: 78px;
+      left: -9%;
+      top: 13.4%;
+      width: 19.1%;
+      height: 75.4%;
+      object-fit: fill;
       z-index: 7;
       pointer-events: none;
-      filter: drop-shadow(0 5px 8px rgba(45, 32, 18, 0.16));
       animation: floatBob 4.2s ease-in-out infinite;
     }
 
     .cover-pine {
       position: absolute;
-      right: -24px;
-      bottom: -8px;
-      width: 68px;
+      right: -5.5%;
+      bottom: 0;
+      width: 17.6%;
+      height: 56.8%;
+      object-fit: fill;
       z-index: 5;
       pointer-events: none;
-      filter: drop-shadow(0 4px 6px rgba(35, 28, 16, 0.16));
     }
 
     .cover-campfire {
       position: absolute;
-      right: -6px;
-      bottom: -24px;
-      width: 96px;
+      right: -2.5%;
+      bottom: -3.6%;
+      width: 30.7%;
+      height: 33.7%;
+      object-fit: fill;
       z-index: 7;
       pointer-events: none;
       animation: flameFlicker 2.8s ease-in-out infinite;
@@ -1885,9 +1896,9 @@
 
         <!-- Dark Forest Green Envelope -->
         <div class="envelope-box">
-          <!-- Envelope V-fold seams (from top corners down to the seal) -->
-          <svg class="envelope-pocket-svg" viewBox="0 0 320 208" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M2,2 L160,112 M318,2 L160,112" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.8" />
+          <!-- Lower pocket seams, from both bottom corners up to the seal -->
+          <svg class="envelope-pocket-svg" viewBox="0 0 320 206" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M4,202 L160,128 M316,202 L160,128" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" />
           </svg>
 
           <!-- Gingham interior triangle (revealed when opening): base = body
@@ -1905,21 +1916,22 @@
 
           <!-- Animated 3D Flap -->
           <div class="envelope-flap-wrap">
-            <!-- Front of Flap (Dark green, straight triangle like the reference) -->
-            <svg class="envelope-flap-front" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
+            <!-- Front of Flap: sides curve in from the top corners, then run
+                 straight to the seal, exactly like the reference piping. -->
+            <svg class="envelope-flap-front" viewBox="0 0 320 127" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <filter id="flapShadow" x="-10%" y="-10%" width="120%" height="130%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0D190E" flood-opacity="0.4" />
+                  <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0D190E" flood-opacity="0.3" />
                 </filter>
               </defs>
-              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
-                    fill="#2A442C" filter="url(#flapShadow)" />
-              <!-- Terracotta trim piping -->
-              <path d="M5,7 L160,108 L315,7"
-                    fill="none" stroke="#C7622C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M2,12 C2,4 7,0 16,0 L304,0 C313,0 318,4 318,12 C318,36 312,51 292,61 L160,124 L28,61 C8,51 2,36 2,12 Z"
+                    fill="#2B442C" filter="url(#flapShadow)" />
+              <!-- Terracotta trim piping (#C96A35 in the reference) -->
+              <path d="M3,9 C3,31 8,49 28,59 L160,121 L292,59 C312,49 317,31 317,9"
+                    fill="none" stroke="#C96A35" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <!-- Back of Flap (Gingham lining revealed as it opens) -->
-            <svg class="envelope-flap-back" viewBox="0 0 320 116" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="envelope-flap-back" viewBox="0 0 320 127" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <pattern id="coverGingham" width="24" height="24" patternUnits="userSpaceOnUse">
                   <rect width="24" height="24" fill="#F8F1E1" />
@@ -1927,14 +1939,14 @@
                   <rect width="24" height="12" fill="rgba(136,152,99,0.55)" />
                 </pattern>
               </defs>
-              <path d="M2,4 C2,1 4,0 7,0 L313,0 C316,0 318,1 318,4 L160,112 Z"
-                    fill="url(#coverGingham)" stroke="#C7622C" stroke-width="5" />
+              <path d="M2,12 C2,4 7,0 16,0 L304,0 C313,0 318,4 318,12 C318,36 312,51 292,61 L160,124 L28,61 C8,51 2,36 2,12 Z"
+                    fill="url(#coverGingham)" stroke="#C96A35" stroke-width="5.6" />
             </svg>
           </div>
 
           <!-- Terracotta Campfire Wax Seal -->
           <div class="wax-seal" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <svg width="26" height="26" viewBox="5 2 22 26" preserveAspectRatio="none" fill="none">
               <path d="M16 4.5C16.8 8.2 19.8 10.2 20.5 13.5C21.1 16.3 19.6 19 17.5 20.2C18.4 18.2 17.8 16.2 16.2 14.8C16.2 16.8 15 18 14.2 19.6C12.2 18.3 11.4 15.8 12.1 13.2C12.8 10.3 15.1 8.5 16 4.5Z" fill="#FFF2E2"/>
               <path d="M11 11.5C9.5 13.5 9.2 16.2 10.7 18.6C11.4 17.2 11.1 15.5 11 11.5Z" fill="#FFE6CA"/>
               <path d="M21.2 11.5C22.7 13.5 23 16.2 21.5 18.6C20.8 17.2 21.1 15.5 21.2 11.5Z" fill="#FFE6CA"/>
