@@ -1848,12 +1848,16 @@ window.WISHES=[];
       $$('.on_speaker').forEach(function (e) { e.style.display = bgm.paused ? 'none' : 'block'; });
       $$('.off_speaker').forEach(function (e) { e.style.display = bgm.paused ? 'block' : 'none'; });
     };
-    var tryPlay = function () { var p = bgm.play(); if (p && p.catch) p.catch(function () {}); };
+    var userPaused = false;
+    var tryPlay = function () { if (userPaused || !bgm.paused) return; var p = bgm.play(); if (p && p.catch) p.catch(function () {}); };
     bgm.addEventListener('play', sync); bgm.addEventListener('pause', sync); sync();
-    var first = function () { tryPlay(); ['click', 'touchstart', 'scroll'].forEach(function (ev) { window.removeEventListener(ev, first); }); };
-    ['click', 'touchstart', 'scroll'].forEach(function (ev) { window.addEventListener(ev, first, { passive: true }); });
-    $$('.off_speaker').forEach(function (e) { e.addEventListener('click', function (ev) { ev.stopPropagation(); tryPlay(); }); });
-    $$('.on_speaker').forEach(function (e) { e.addEventListener('click', function (ev) { ev.stopPropagation(); bgm.pause(); }); });
+    // Tu bat nhac o hanh dong dau tien (cham/cuon/bam phim); cuon chua du quyen phat thi giu listener, thu lai o hanh dong tiep theo
+    var kickEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'wheel', 'scroll', 'keydown'];
+    var kick = function () { tryPlay(); };
+    kickEvents.forEach(function (ev) { document.addEventListener(ev, kick, { passive: true, capture: true }); });
+    bgm.addEventListener('play', function () { kickEvents.forEach(function (ev) { document.removeEventListener(ev, kick, { capture: true }); }); });
+    $$('.off_speaker').forEach(function (e) { e.addEventListener('click', function (ev) { ev.stopPropagation(); userPaused = false; tryPlay(); }); });
+    $$('.on_speaker').forEach(function (e) { e.addEventListener('click', function (ev) { ev.stopPropagation(); userPaused = true; bgm.pause(); }); });
     tryPlay();
   }
 
