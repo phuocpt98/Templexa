@@ -1662,6 +1662,42 @@ const PRODUCTS = [
         "updatedAt": "2026-12-18"
     },
     {
+        "id": 369,
+        "name": "Thiệp Cưới Song Hỷ Đỏ Burgundy — Phong Bì Nơ Lụa Rượu Vang",
+        "slug": "thiep-cuoi-song-hy-do-burgundy",
+        "description": "Thiệp cưới online tông đỏ burgundy sang trọng: phong bì nơ lụa đỏ rượu vang mở cánh cổng giấy, dải nhung đỏ, hoa calla và dấu sáp monogram. Đủ thông tin hai họ, câu chuyện tình yêu, lịch tháng khoanh ngày cưới, chi tiết tiệc, các nghi lễ ăn hỏi/vu quy/thành hôn, đếm ngược, lịch trình, album ảnh trượt, sổ lưu bút, xác nhận tham dự, hộp mừng cưới QR và dresscode đỏ rượu vang – ngà – kem.",
+        "category": "wedding",
+        "type": "invitation",
+        "style": "luxury",
+        "event": "wedding",
+        "tags": ["wedding", "song-hy", "do-burgundy", "ruou-vang", "phong-bi", "no-lua", "dau-sap", "hoa-calla", "rsvp", "countdown", "qr", "album", "dresscode"],
+        "price": "",
+        "images": [
+            "./products/Invitation/Wedding/gen_369_song-hy-do-burgundy/shots/open.webp",
+            "./products/Invitation/Wedding/gen_369_song-hy-do-burgundy/shots/cover.webp",
+            "./products/Invitation/Wedding/gen_369_song-hy-do-burgundy/shots/sec-1.webp"
+        ],
+        "thumbnail": "./products/Invitation/Wedding/gen_369_song-hy-do-burgundy/og-cover.jpg",
+        "mobileView": "./products/Invitation/Wedding/gen_369_song-hy-do-burgundy/shots/open.webp",
+        "path": "./products/Invitation/Wedding/gen_369_song-hy-do-burgundy/",
+        "demoUrl": "./products/Invitation/Wedding/gen_369_song-hy-do-burgundy/index.html?v=1",
+        "variants": [],
+        "features": [
+            "Phong bì nơ lụa đỏ rượu vang mở cánh cổng giấy, dải nhung đỏ, hoa calla, dấu sáp monogram, nhạc nền khi mở thiệp",
+            "Hai họ, câu chuyện tình yêu, lịch tháng khoanh ngày cưới, chi tiết tiệc và chỉ đường",
+            "Nghi lễ ăn hỏi / vu quy / thành hôn, đếm ngược, lưu lịch, lịch trình buổi lễ",
+            "Album ảnh cưới trượt, sổ lưu bút, xác nhận tham dự, hộp mừng cưới QR, dresscode đỏ rượu vang – ngà – kem"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": -4,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": true,
+        "updatedAt": "2026-12-18"
+    },
+    {
         id: 199,
         name: 'Thiệp Cưới Chibi - Bảo & Ánh',
         slug: 'thiep-cuoi-chibi-bao-anh-demo',
