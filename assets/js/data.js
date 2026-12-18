@@ -1698,14 +1698,14 @@ const PRODUCTS = [
     },
     {
         "id": 368,
-        "name": "Thôi Nôi Bé Gia Bảo — Nhật Ký Lưu Niệm (Demo 3 lựa chọn)",
-        "slug": "thoi-noi-be-gia-bao-nhat-ky-luu-niem-demo",
-        "description": "Bản demo 3 lựa chọn từ gen_362 'Nhà Thám Hiểm Nhí' (kiểu nhật ký/sổ lưu niệm): mỗi tháng 1 mục như trang nhật ký (ảnh polaroid + ghi chú viết tay), form xác nhận dạng 'thư xác nhận'. Demo bé Gia Bảo, tiệc 15:00 15/12/2026 tại Nhà hàng The Garden, Q.1. Nội dung 12 tháng + ảnh bé là demo.",
+        "name": "Thôi Nôi Bé Gia Bảo — Nhật Ký Lưu Niệm",
+        "slug": "thoi-noi-be-gia-bao-nhat-ky-luu-niem",
+        "description": "Thiệp mời thôi nôi online phong cách cắm trại kiểu nhật ký/sổ lưu niệm: phong bì xanh rừng dấu sáp lửa trại, mỗi tháng 1 mục như trang nhật ký (ảnh polaroid + ghi chú viết tay) đến tròn 1 tuổi, album ảnh bé, đếm ngược và form xác nhận dạng 'thư xác nhận' hiện luôn ngoài trang.",
         "category": "other",
         "type": "invitation",
         "style": "rustic",
         "event": "thoi-noi",
-        "tags": ["thoi-noi", "sinh-nhật", "1-tuoi", "cam-trai", "nha-tham-hiem", "nhat-ky", "timeline-12-thang", "rsvp", "demo"],
+        "tags": ["thoi-noi", "sinh-nhật", "1-tuoi", "cam-trai", "nha-tham-hiem", "nhat-ky", "timeline-12-thang", "rsvp"],
         "price": "",
         "images": [
             "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/shots/open.webp",
@@ -1728,8 +1728,8 @@ const PRODUCTS = [
         "downloads": 0,
         "rating": 4.9,
         "showInSlider": false,
-        "isPublic": false,
-        "updatedAt": "2026-12-04"
+        "isPublic": true,
+        "updatedAt": "2026-12-18"
     },
     {
         id: 199,
