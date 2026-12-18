@@ -373,4 +373,11 @@ var WEDDING = {
         description: 'Trân trọng kính mời dự Tiệc Cưới — 16:00 Thứ Bảy 02/01/2027 tại thôn Tiên Kha, Phúc Thịnh, Hà Nội',
         image: '../../products/Invitation/Wedding/khach_minh-tuan-tran-thuong/og-cover.jpg',
     },
+    // Tường Huy - Thuỳ Dung — job-tuong-huy-thuy-dung (mẫu 315, Greatest Day xám tro)
+    'tuong-huy-thuy-dung': {
+        src: '../../products/Invitation/Wedding/khach_tuong-huy-thuy-dung/index.html',
+        title: 'Tường Huy & Thuỳ Dung — Thiệp Cưới',
+        description: 'Trân trọng kính mời dự tiệc chung vui — 11:30 Thứ Bảy 02/01/2027 tại Nhà Hàng Cường Vy, Sảnh Celina, 234 Hoàng Văn Thụ, P1 Bảo Lộc, Tỉnh Lâm Đồng',
+        image: '../../products/Invitation/Wedding/khach_tuong-huy-thuy-dung/og-cover.jpg',
+    },
 };
