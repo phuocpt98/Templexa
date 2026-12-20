@@ -1864,11 +1864,36 @@ window.WISHES=[];
       var p = bgm.play(); if (p && p.catch) p.catch(function () {});
     };
     bgm.addEventListener('play', sync); bgm.addEventListener('pause', sync); sync();
-    // Tu bat nhac o hanh dong dau tien (cham/cuon/bam phim); cuon chua du quyen phat thi giu listener, thu lai o hanh dong tiep theo
+    // Tu bat nhac o hanh dong dau tien. Chrome/Safari cam play() khi cuon bang banh xe
+    // hoac vuot cam ung (scroll khong phai user activation, play() bi NotAllowedError),
+    // chi cham/click/bam phim moi duoc phat. Cach xu ly: lop cham dau tien trong suot
+    // (chi cam ung) giu cu vuot dau tien, tu cuon trang theo tay khach, khi nha tay
+    // (touchend) thi bat nhac roi go lop di, cac cu vuot sau cuon binh thuong.
+    // May tinh: click/bam phim bat nhac ngay; cuon banh xe thu lai (khach quen trang
+    // co the duoc trinh duyet cho phat), chua duoc thi cham/click 1 cai la nhac len.
     var kickEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'wheel', 'scroll', 'keydown'];
     var kick = function () { tryPlay(); };
     kickEvents.forEach(function (ev) { document.addEventListener(ev, kick, { passive: true, capture: true }); });
-    bgm.addEventListener('play', function () { kickEvents.forEach(function (ev) { document.removeEventListener(ev, kick, { capture: true }); }); });
+    var gate = document.createElement('div');
+    gate.setAttribute('aria-hidden', 'true');
+    gate.style.cssText = 'position:fixed;inset:0;z-index:90;touch-action:none;background:transparent';
+    if (window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches) gate.style.pointerEvents = 'none';
+    document.body.appendChild(gate);
+    var gateY = null;
+    gate.addEventListener('pointerdown', function (e) { gateY = e.clientY; });
+    gate.addEventListener('pointermove', function (e) {
+      if (gateY === null) return;
+      window.scrollBy(0, gateY - e.clientY);
+      gateY = e.clientY;
+    });
+    var gateOff = function () { if (gate.parentNode) gate.parentNode.removeChild(gate); };
+    ['pointerup', 'pointercancel', 'touchend', 'click'].forEach(function (ev) {
+      gate.addEventListener(ev, function () { gateY = null; tryPlay(); gateOff(); });
+    });
+    bgm.addEventListener('play', function () {
+      kickEvents.forEach(function (ev) { document.removeEventListener(ev, kick, { capture: true }); });
+      gateOff();
+    });
     $$('.off_speaker').forEach(function (e) { e.addEventListener('click', function (ev) { ev.stopPropagation(); userPaused = false; tryPlay(); }); });
     $$('.on_speaker').forEach(function (e) { e.addEventListener('click', function (ev) { ev.stopPropagation(); userPaused = true; bgm.pause(); }); });
     tryPlay();
