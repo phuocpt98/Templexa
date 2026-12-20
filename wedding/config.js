@@ -380,4 +380,11 @@ var WEDDING = {
         description: 'Trân trọng kính mời dự tiệc chung vui — 11:30 Thứ Bảy 02/01/2027 tại Nhà Hàng Cường Vy, Sảnh Celina, 234 Hoàng Văn Thụ, P1 Bảo Lộc, Tỉnh Lâm Đồng',
         image: '../../products/Invitation/Wedding/khach_tuong-huy-thuy-dung/og-cover.jpg',
     },
+    // Thuỳ Dung - Tường Huy (nhà gái) — job-tuong-huy-thuy-dung (mẫu 315, Greatest Day xám tro)
+    'thuy-dung-tuong-huy': {
+        src: '../../products/Invitation/Wedding/khach_thuy-dung-tuong-huy/index.html',
+        title: 'Thuỳ Dung & Tường Huy — Thiệp Cưới',
+        description: 'Trân trọng kính mời dự tiệc chung vui — 17:30 Thứ Năm 31/12/2026 tại Nhà Hàng Hồng Phát, Sảnh Vàng Son, 26 Lý Tự Trọng, P2 Bảo Lộc, Tỉnh Lâm Đồng',
+        image: '../../products/Invitation/Wedding/khach_thuy-dung-tuong-huy/og-cover.jpg',
+    },
 };
