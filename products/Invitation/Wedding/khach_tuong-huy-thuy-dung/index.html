@@ -1776,7 +1776,7 @@ body.BGlock-scroll { overflow: hidden; }
 <div class="pop" id="pop8" hidden><div class="pop-box"><div class="pop-bg"></div><div class="el" id="g122"><div class="el im ClientEditImage" id="i111"><i></i></div><div class="el t t54-robot16b ClientEditText" id="p98">MỪNG CƯỚI</div><div class="qr-info">CTK: VU DINH TUONG HUY<br>STK: 102879645555<br>NH: VietinBank</div></div><button class="pop-x" type="button" aria-label="Đóng">×</button></div></div>
 <div class="pop" id="pop11" hidden><div class="pop-box"><div class="pop-bg"></div><div class="el" id="g194"><div class="el im ClientEditImage" id="i132"><i></i></div><div class="el t t54-robot16b ClientEditText" id="p133">MỪNG CƯỚI</div><div class="qr-info">CTK: LE THI THUY DUNG<br>STK: 104868409417<br>NH: VietinBank</div></div><button class="pop-x" type="button" aria-label="Đóng">×</button></div></div>
 
-<button type="button" class="music-btn off_speaker" aria-label="Bật nhạc Nothing Gonna Change My Love For You - Westlife"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></button><button type="button" class="music-btn on_speaker" aria-label="Tắt nhạc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button><audio id="bgm" loop preload="auto" src="../../../shared/music/wedding/Nothing-Gonna-Change-My-Love-For-You-Westlife.mp3"></audio>
+<button type="button" class="music-btn off_speaker" aria-label="Bật nhạc Nothing Gonna Change My Love For You - Westlife"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></button><button type="button" class="music-btn on_speaker" aria-label="Tắt nhạc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></button><audio id="bgm" preload="auto" src="../../../shared/music/wedding/Nothing-Gonna-Change-My-Love-For-You-Westlife.mp3"></audio>
 <div class="lightbox" id="lightbox" hidden><img alt=""><button class="lb-x" type="button" aria-label="Đóng">×</button><button class="lb-prev" type="button" aria-label="Ảnh trước">‹</button><button class="lb-next" type="button" aria-label="Ảnh sau">›</button></div>
 <script>
 window.CARD={"key":"tpx-tuong-huy-thuy-dung","mw":420,"date":"2027-01-02T11:30:00+07:00"};
@@ -1849,7 +1849,20 @@ window.WISHES=[];
       $$('.off_speaker').forEach(function (e) { e.style.display = bgm.paused ? 'block' : 'none'; });
     };
     var userPaused = false;
-    var tryPlay = function () { if (userPaused || !bgm.paused) return; var p = bgm.play(); if (p && p.catch) p.catch(function () {}); };
+    // Nhac bat dau o giay 13 (khong cat file thu vien dung chung): tua san truoc lan phat dau,
+    // het bai lap lai ve giay 13; khach tat/bat lai giua chung thi phat tiep vi tri dang nghe
+    var START_AT = 13;
+    var started = false;
+    var seekStart = function () { try { bgm.currentTime = START_AT; } catch (e) {} };
+    if (bgm.readyState >= 1) seekStart();
+    else bgm.addEventListener('loadedmetadata', function () { if (!started) seekStart(); });
+    bgm.addEventListener('playing', function () { started = true; });
+    bgm.addEventListener('ended', function () { seekStart(); if (!userPaused) { var p = bgm.play(); if (p && p.catch) p.catch(function () {}); } });
+    var tryPlay = function () {
+      if (userPaused || !bgm.paused) return;
+      if (!started && bgm.readyState >= 1 && bgm.currentTime < START_AT) seekStart();
+      var p = bgm.play(); if (p && p.catch) p.catch(function () {});
+    };
     bgm.addEventListener('play', sync); bgm.addEventListener('pause', sync); sync();
     // Tu bat nhac o hanh dong dau tien (cham/cuon/bam phim); cuon chua du quyen phat thi giu listener, thu lai o hanh dong tiep theo
     var kickEvents = ['pointerdown', 'touchstart', 'touchend', 'click', 'wheel', 'scroll', 'keydown'];
