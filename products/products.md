@@ -27,14 +27,14 @@ products/
 |------------|----------|------|--------|
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
-| **Invitation** | other | 102 | 92 |
+| **Invitation** | other | 100 | 90 |
 | **Invitation** | wedding | 114 | 78 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **342** | **296** |
+| | **Tong** | **340** | **294** |
 
 _Cap nhat tu data.js: 2026-12-22 — chay `node scripts/build-products-md.js` de sinh lai._
 
@@ -168,7 +168,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 283 | Lời Nhắn QR — Chibi Yêu Thương | `./loi-nhan/chibi-yeu-thuong` |  | public |
 | 284 | Lời Nhắn QR — Hoa Lá Nhẹ Nhàng | `./loi-nhan/hoa-la` |  | public |
 
-### Invitation / other (102)
+### Invitation / other (100)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
@@ -269,11 +269,9 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 350 | Thôi Nôi Bé Dương — Bản Đồ Kho Báu | `Invitation/Other/gen_350_ban-do-kho-bau` | thoi-noi | public |
 | 352 | Thôi Nôi Bé Dương — Chai Thư & Chim Rio | `Invitation/Other/gen_352_thu-trong-chai-chim-rio` | thoi-noi | public |
 | 354 | Thiệp Party Team Nhung — Hồng Pastel Simba | `Invitation/Other/gen_354_party-team-nhung-hoang-hon-chrome` | luxury / party | public |
-| 362 | Thôi Nôi Bé Gia Bảo — Nhà Thám Hiểm Nhí | `Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi` | rustic / thoi-noi | public |
 | 363 | Thôi Nôi Bé Minh Anh — Caro Bé Tròn 1 Tuổi | `Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi` | playful / thoi-noi | public |
 | 364 | Thôi Nôi Bé Sóc — Wild One Safari | `Invitation/Other/gen_364_thoi-noi-wild-one-be-soc` | playful / thoi-noi | public |
 | 365 | Thôi Nôi Bé Rio — Chai Thư Đại Dương | `Invitation/Other/khach_chu-thien-duong` | thoi-noi | public |
-| 368 | Thôi Nôi Bé Gia Bảo — Nhật Ký Lưu Niệm | `Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem` | rustic / thoi-noi | public |
 
 ### Invitation / wedding (114)
 
