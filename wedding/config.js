@@ -387,4 +387,12 @@ var WEDDING = {
         description: 'Trân trọng kính mời dự tiệc chung vui — 17:30 Thứ Năm 31/12/2026 tại Nhà Hàng Hồng Phát, Sảnh Vàng Son, 26 Lý Tự Trọng, P2 Bảo Lộc, Tỉnh Lâm Đồng',
         image: '../../products/Invitation/Wedding/khach_thuy-dung-tuong-huy/og-cover.jpg',
     },
+
+    // Ngọc Bảo & Khải Dương — job 2026-12-22_ngoc-bao-khai-duong
+    'ngoc-bao-khai-duong': {
+        src: '../../products/Invitation/Wedding/khach_ngoc-bao-khai-duong/code.html',
+        title: 'Thiệp Cưới Ngọc Bảo ♥ Khải Dương',
+        description: 'Thiệp cưới online của Ngọc Bảo ♥ Khải Dương — Trân trọng kính mời dự Lễ Tân Hôn 14:30 Chủ Nhật 17/01/2027 và tiệc chung vui 17:00 tại Tư Gia, Thôn Dân Hiệp, Xã Hàm Kiệm, Lâm Đồng.',
+        image: '../../products/Invitation/Wedding/khach_ngoc-bao-khai-duong/og-cover.jpg',
+    },
 };
