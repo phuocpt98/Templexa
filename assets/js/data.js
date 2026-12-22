@@ -1543,6 +1543,41 @@ const PRODUCTS = [
         "updatedAt": "2026-12-03"
     },
     {
+        "id": 368,
+        "name": "Thôi Nôi Bé Gia Bảo — Nhật Ký Lưu Niệm",
+        "slug": "thoi-noi-be-gia-bao-nhat-ky-luu-niem",
+        "description": "Thiệp mời thôi nôi online phong cách cắm trại kiểu nhật ký/sổ lưu niệm: phong bì xanh rừng dấu sáp lửa trại, mỗi tháng 1 mục như trang nhật ký (ảnh polaroid + ghi chú viết tay) đến tròn 1 tuổi, album ảnh bé, đếm ngược và form xác nhận dạng 'thư xác nhận' hiện luôn ngoài trang.",
+        "category": "other",
+        "type": "invitation",
+        "style": "rustic",
+        "event": "thoi-noi",
+        "tags": ["thoi-noi", "sinh-nhật", "1-tuoi", "cam-trai", "nha-tham-hiem", "nhat-ky", "timeline-12-thang", "rsvp"],
+        "price": "",
+        "images": [
+            "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/shots/open.webp",
+            "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/shots/cover.webp",
+            "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/shots/sec-1.webp"
+        ],
+        "thumbnail": "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/og-cover.jpg",
+        "mobileView": "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/shots/open.webp",
+        "path": "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/",
+        "demoUrl": "./products/Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem/index.html",
+        "variants": [],
+        "features": [
+            "Mỗi tháng 1 mục nhật ký: ảnh polaroid + ghi chú viết tay",
+            "Form xác nhận dạng 'thư xác nhận', hiện luôn ngoài trang",
+            "Phong cách sổ lưu niệm, giấy kẻ dòng"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": 0,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": true,
+        "updatedAt": "2026-12-18"
+    },
+    {
         "id": 369,
         "name": "Thiệp Cưới Song Hỷ Đỏ Burgundy — Phong Bì Nơ Lụa Rượu Vang",
         "slug": "thiep-cuoi-song-hy-do-burgundy",
