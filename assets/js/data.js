@@ -1579,6 +1579,41 @@ const PRODUCTS = [
         "updatedAt": "2026-12-18"
     },
     {
+        "id": 370,
+        "name": "Thôi Nôi Bé Gấu — Khinh Khí Cầu ONEderful",
+        "slug": "thoi-noi-be-gau-khinh-khi-cau",
+        "description": "Thiệp mời thôi nôi online phong cách Beary Special: tranh màu nước gấu bông mặc yếm ngồi giỏ khinh khí cầu xanh slate sao vàng trên nền be ấm, chữ ONEderful, ảnh bé khung vòm, lời mời của ba mẹ, ngày giờ địa điểm kèm nút chỉ đường, đếm ngược, form xác nhận tham dự kèm lời chúc.",
+        "category": "other",
+        "type": "invitation",
+        "style": "playful",
+        "event": "thoi-noi",
+        "tags": ["thoi-noi", "gau-bong", "khinh-khi-cau", "onederful", "1-tuoi", "rsvp", "countdown", "birthday"],
+        "price": "",
+        "images": [
+            "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/shots/cover.webp",
+            "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/shots/open.webp",
+            "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/shots/sec-1.webp"
+        ],
+        "thumbnail": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/images/og-cover.jpg",
+        "mobileView": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/shots/cover.webp",
+        "path": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/",
+        "demoUrl": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/index.html?v=1",
+        "variants": [],
+        "features": [
+            "Tranh màu nước gấu bông trên khinh khí cầu xanh slate sao vàng, chữ ONEderful",
+            "Ảnh bé khung vòm, tên khách mời qua ?ten=, lời mời ba mẹ trân trọng kính mời",
+            "Ngày giờ địa điểm kèm nút chỉ đường, đếm ngược, form xác nhận tham dự + lời chúc"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": -4,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": false,
+        "updatedAt": "2026-12-22"
+    },
+    {
         id: 199,
         name: 'Thiệp Cưới Chibi - Bảo & Ánh',
         slug: 'thiep-cuoi-chibi-bao-anh-demo',
