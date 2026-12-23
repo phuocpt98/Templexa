@@ -1141,8 +1141,11 @@
       function getWishes() {
         var local = [];
         try { local = JSON.parse(localStorage.getItem(STORAGE_WISHES_KEY) || '[]'); } catch (_) {}
-        var seed = (CFG.guestbook && CFG.guestbook.seedEntries) || [];
-        return local.concat(seed);
+        var sheet = window.__sheetWishes || [];
+        var seen = {};
+        sheet.forEach(function (w) { seen[w.name + '|' + w.message] = 1; });
+        var extra = local.filter(function (w) { return !seen[w.name + '|' + w.message]; });
+        return extra.concat(sheet);
       }
       function escHtml(s) {
         return String(s).replace(/[&<>"']/g, function (c) {
@@ -1183,6 +1186,11 @@
       renderWishList();
       rotateLiveComments();
       setInterval(rotateLiveComments, 5500);
+      document.addEventListener('sheet-wishes-loaded', function () {
+        renderWishList();
+        liveIdx = 0;
+        rotateLiveComments();
+      });
 
       doc.getElementById('openGuestbookBtn').addEventListener('click', function () {
         renderWishList();
@@ -1263,6 +1271,26 @@
       }
       function postSheet(cols) {
         if (window.sheetsAPI && CFG.sheetId) sheetsAPI.post(CFG.sheetId, cols).catch(function () {});
+      }
+      /* Load lời chúc thật từ Sheet lên thiệp */
+      if (window.sheetsAPI && CFG.sheetId) {
+        sheetsAPI.get(CFG.sheetId).then(function (rows) {
+          var wishes = (rows || []).filter(function (r) {
+            var name = String(r.A || '').trim();
+            var msg = String(r.D || '').trim();
+            return name && msg && name !== 'Tên khách' && name.indexOf('Templexa') !== 0;
+          }).map(function (r) {
+            var t = String(r.E || '').trim();
+            var m = t.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+            return {
+              name: String(r.A).trim(),
+              message: String(r.D).trim(),
+              createdAtIso: m ? (m[3] + '-' + m[2] + '-' + m[1]) : t
+            };
+          }).reverse();
+          window.__sheetWishes = wishes;
+          document.dispatchEvent(new Event('sheet-wishes-loaded'));
+        }).catch(function () {});
       }
       var rsvpForm = document.getElementById('rsvpForm');
       if (rsvpForm) document.addEventListener('submit', function (e) { if (e.target !== rsvpForm) return;
