@@ -27,16 +27,16 @@ products/
 |------------|----------|------|--------|
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
-| **Invitation** | other | 101 | 91 |
+| **Invitation** | other | 79 | 69 |
 | **Invitation** | wedding | 114 | 78 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **341** | **295** |
+| | **Tong** | **319** | **273** |
 
-_Cap nhat tu data.js: 2026-12-22 — chay `node scripts/build-products-md.js` de sinh lai._
+_Cap nhat tu data.js: 2026-12-23 — chay `node scripts/build-products-md.js` de sinh lai._
 
 ---
 
@@ -168,32 +168,10 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 283 | Lời Nhắn QR — Chibi Yêu Thương | `./loi-nhan/chibi-yeu-thuong` |  | public |
 | 284 | Lời Nhắn QR — Hoa Lá Nhẹ Nhàng | `./loi-nhan/hoa-la` |  | public |
 
-### Invitation / other (101)
+### Invitation / other (79)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
-| 98 | Trang thiệp mời sinh nhật phong cách neon hiện đại | `Invitation/Other/Done_8_web_desktop_birthday_modern neon birrthday invite` | birthday | public |
-| 99 | Trang thiệp mời sinh nhật 1 tuổi của Leo (chủ đề Wild One) | `Invitation/Other/Done_9_web_desktop_birthday_whimsical first birthday invite` | birthday | public |
-| 100 | Trang thiệp mời sinh nhật 30 tuổi phong cách hiện đại rực rỡ | `Invitation/Other/Done_10_web_desktop_birthday_modern vibrant 30th birthday` | birthday | public |
-| 101 | Trang thiệp mời sinh nhật Leo chủ đề Safari | `Invitation/Other/Done_11_web_desktop_birthday_whimsical illustrated kids birthday` | birthday | public |
-| 102 | Trang thiệp mời sinh nhật 21 tuổi của Leo | `Invitation/Other/done_12_web_desktop_birthday_vibrant 21st birthday` | birthday | public |
-| 103 | Trang thiệp mời kỷ niệm 25 năm ngày cưới (Silver Jubilee) | `Invitation/Other/Done_13_web_desktop_annivesary_silver anniversary` | anniversary | public |
-| 104 | Trang thiệp mời kỷ niệm 10 năm thành lập công ty | `Invitation/Other/Done_14_web_desktop_annivesary_corporate 10th anniversary` | anniversary | public |
-| 105 | Trang thiệp mời kỷ niệm 50 năm ngày cưới Margaret & John | `Invitation/Other/Done_15_web_desktop_annivesary_golden anniversary` | anniversary | public |
-| 106 | Trang thiệp mời khai mạc triển lãm “New Horizons” | `Invitation/Other/Done_16_web_desktop_annivesary_arrt gallery opening invite` | anniversary | public |
-| 107 | Trang thiệp mời họp lớp THPT niên khóa 2005 | `Invitation/Other/Done_17_web_desktop_annivesary_high school reunion` | reunion | public |
-| 108 | Trang thiệp mời dạ tiệc gây quỹ Hope Gala 2024 | `Invitation/Other/Done_18_web_desktop_annivesary_charity gala invitation` | anniversary | public |
-| 109 | Trang thiệp mời dạ tiệc Giáng Sinh tối giản hiện đại | `Invitation/Other/Done_19_web_desktop_holiday_modern minimalist christmas gala` | holiday | public |
-| 110 | Trang thiệp mời tiệc Giáng Sinh phong cách Retro thập niên 50 | `Invitation/Other/Done_20_web_desktop_holiday_retro 50s christmas party invite` | holiday | public |
-| 111 | Trang thiệp mời tiệc lễ hội sang trọng | `Invitation/Other/Done_21_web_desktop_holiday_luxury gold & charcoal` | holiday | public |
-| 112 | Trang thiệp mời Giáng Sinh phong cách cabin mộc mạc | `Invitation/Other/Done_22_web_desktop_holiday_rustic cozy cabin christmas` | holiday | public |
-| 113 | Trang thiệp mời workshop Giáng Sinh cho trẻ em | `Invitation/Other/Done_23_web_desktop_holiday_interactive kids christmas workshop` | holiday | public |
-| 114 | Trang thiệp mời tiệc Giáng Sinh “Mùa Lễ Hội Đáng Nhớ” | `Invitation/Other/Done_24_web_desktop_holiday_festive christmas party` | holiday | public |
-| 115 | Trang thiệp mời tiệc mừng Tết Nguyên Đán | `Invitation/Other/Done_25_web_desktop_holiday_lunar new year celebration` | holiday | public |
-| 116 | Trang thiệp mời tiệc biển mùa hè 2024 | `Invitation/Other/Done_26_web_desktop_holiday_summer beach bash` | holiday | public |
-| 117 | Trang thiệp mời kỳ nghỉ “Winter Wonderland” | `Invitation/Other/Done_27_web_desktop_holiday_winter wonderland retreat` | holiday | public |
-| 118 | Trang thiệp mời lễ hội mùa thu (Harvest Festival) | `Invitation/Other/Done_28_web_desktop_holiday_autum harvest festival` | holiday | public |
-| 119 | Trang thiệp mời tiệc Spring Break phong cách nhiệt đới | `Invitation/Other/Done_29_web_desktop_holiday_tropical spring break` | holiday | public |
 | 149 | Rồi Ai Sẽ Ngắm Pháo Hoa | `Invitation/Other/rồi ai sẽ ngắm pháo hoa` | confession | public |
 | 151 | Happy White Day 14/3 — Lời Yêu Thương Dành Cho Em | `Invitation/Other/gen_151_white-day-14-3` | confession | public |
 | 157 | Thiệp Tỏ Tình "Gửi Anh" — Thư Tình Ngày 14/3 | `Invitation/Other/gen_157_white-day-love-letter-thuy` | confession | public, 5 variants |

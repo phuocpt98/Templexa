@@ -171,6 +171,9 @@ const LANDINGS = [
         slug: 'thiep-moi-su-kien',
         category: 'other',
         event: 'holiday',
+        // Sau khi xoá mã 98–119 (23/12/2026) không còn mẫu holiday nào;
+        // trang sự kiện gom thêm mẫu party + liên hoan/gặp mặt (reunion) còn lại.
+        events: ['holiday', 'party', 'reunion'],
         legacyQuery: 'category=other&event=holiday',
         navLabel: 'Thiệp mời sự kiện',
         crumb: 'Sự kiện, tất niên',
