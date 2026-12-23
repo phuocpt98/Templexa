@@ -5657,14 +5657,14 @@ const PRODUCTS = [
         tags: ['thoi-noi', 'thôi-nôi', 'đầy-tháng', 'baby', '1-tuoi', 'bunny', 'cloud', 'pastel', 'cute', 'kawaii', 'countdown', 'rsvp', 'timeline'],
         price: '',
         images: [
-            './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/open.webp',
+            './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/open.webp?v=2',
             './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/sec-1.webp',
             './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/cover.webp',
         ],
-        thumbnail: './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/open.webp',
-        mobileView: './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/open.webp',
+        thumbnail: './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/open.webp?v=2',
+        mobileView: './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/shots/open.webp?v=2',
         path: './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/',
-        demoUrl: './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/index.html',
+        demoUrl: './products/Invitation/Other/gen_268_thoi-noi-be-bunny-cloud/index.html?v=2',
         variants: [],
         features: [
             'Phong bì thỏ trên trăng, chạm mở với hiệu ứng sao bay',
