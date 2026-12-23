@@ -28,13 +28,13 @@ products/
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
 | **Invitation** | other | 79 | 69 |
-| **Invitation** | wedding | 114 | 78 |
+| **Invitation** | wedding | 115 | 79 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **319** | **273** |
+| | **Tong** | **320** | **274** |
 
 _Cap nhat tu data.js: 2026-12-23 — chay `node scripts/build-products-md.js` de sinh lai._
 
@@ -252,7 +252,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 365 | Thôi Nôi Bé Rio — Chai Thư Đại Dương | `Invitation/Other/khach_chu-thien-duong` | thoi-noi | public |
 | 368 | Thôi Nôi Bé Gia Bảo — Nhật Ký Lưu Niệm | `Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem` | rustic / thoi-noi | public |
 
-### Invitation / wedding (114)
+### Invitation / wedding (115)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
@@ -370,6 +370,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 341 | Thiệp Cưới Văn Thức & Thuý Hằng | `Invitation/Wedding/khach_van-thuc-thuy-hang` | vintage / wedding | hidden |
 | 355 | Thiệp Cưới - Đoàn Minh & Bảo Anh | `Invitation/Wedding/khach_doan-minh-bao-anh` | floral / wedding | hidden |
 | 369 | Thiệp Cưới Song Hỷ Đỏ Burgundy — Phong Bì Nơ Lụa Rượu Vang | `Invitation/Wedding/gen_369_song-hy-do-burgundy` | luxury / wedding | public |
+| 371 | Thiệp Cưới Phong Bì Màu Be — Ngày Chung Đôi | `Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi` | floral / wedding | public |
 
 ### Web / e-commerce (33)
 

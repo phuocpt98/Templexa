@@ -1614,6 +1614,42 @@ const PRODUCTS = [
         "updatedAt": "2026-12-18"
     },
     {
+        "id": 371,
+        "name": "Thiệp Cưới Phong Bì Màu Be — Ngày Chung Đôi",
+        "slug": "thiep-cuoi-phong-bi-mau-be-ngay-chung-doi",
+        "description": "Thiệp cưới online tông be kem nhẹ nhàng: phong bì màu be đóng dấu sáp nâu, chạm để mở thiệp kèm nhạc nền, hoa cúc và hoa hồng pastel, lời mời và thơ tình, lịch tháng khoanh ngày cưới, đếm ngược, album ảnh cưới, chi tiết tiệc kèm chỉ đường, xác nhận tham dự, sổ lưu bút lời chúc và hộp quà yêu thương.",
+        "category": "wedding",
+        "type": "invitation",
+        "style": "floral",
+        "event": "wedding",
+        "tags": ["wedding", "phong-bi", "mau-be", "dau-sap", "hoa", "pastel", "rsvp", "countdown", "album", "luu-but", "hop-qua"],
+        "price": "",
+        "images": [
+            "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/shots/open.webp",
+            "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/shots/cover.webp",
+            "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/shots/sec-1.webp"
+        ],
+        "thumbnail": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/og-cover.jpg",
+        "mobileView": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/shots/open.webp",
+        "path": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/",
+        "demoUrl": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/index.html?v=1",
+        "variants": [],
+        "features": [
+            "Phong bì màu be đóng dấu sáp nâu, chạm để mở thiệp, nhạc nền khi mở",
+            "Lời mời, thơ tình, lịch tháng khoanh ngày cưới và đếm ngược",
+            "Album ảnh cưới, chi tiết tiệc kèm nút xem đường đi",
+            "Xác nhận tham dự, sổ lưu bút lời chúc, hộp quà yêu thương"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": -4,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": true,
+        "updatedAt": "2026-12-23"
+    },
+    {
         id: 199,
         name: 'Thiệp Cưới Chibi - Bảo & Ánh',
         slug: 'thiep-cuoi-chibi-bao-anh-demo',
