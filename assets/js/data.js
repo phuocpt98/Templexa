@@ -1629,10 +1629,10 @@ const PRODUCTS = [
             "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/shots/cover.webp",
             "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/shots/sec-1.webp"
         ],
-        "thumbnail": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/og-cover.jpg",
+        "thumbnail": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/og-cover.jpg?v=2",
         "mobileView": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/shots/open.webp",
         "path": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/",
-        "demoUrl": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/index.html?v=1",
+        "demoUrl": "./products/Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi/index.html?v=2",
         "variants": [],
         "features": [
             "Phong bì màu be đóng dấu sáp nâu, chạm để mở thiệp, nhạc nền khi mở",
