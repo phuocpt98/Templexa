@@ -1665,14 +1665,14 @@
   </script>
 
   <script>
-    /* Mời bữa cơm thân mật: ngày/giờ theo link ?com_gio=16:00&com_ngay=08/01/2027, mặc định 16:00 08/01/2027 */
+    /* Mời bữa cơm thân mật: ngày/giờ theo link ?gio=16:00&ngay=08/01/2027 (vẫn đọc com_gio/com_ngay cũ), mặc định 16:00 08/01/2027 */
     (function () {
       try {
         var q = new URLSearchParams(location.search);
         var gioEl = document.getElementById('comGio');
         var ngayEl = document.getElementById('comNgayText');
         if (!gioEl || !ngayEl) return;
-        var rawGio = (q.get('com_gio') || '').trim();
+        var rawGio = (q.get('gio') || q.get('com_gio') || '').trim();
         var mg = rawGio.match(/^(\d{1,2})(?:[:hH](\d{2})?)?$/);
         if (mg) {
           var hh = parseInt(mg[1], 10), mm = mg[2] ? parseInt(mg[2], 10) : 0;
@@ -1680,7 +1680,7 @@
             gioEl.textContent = (hh < 10 ? '0' : '') + hh + ':' + (mm < 10 ? '0' : '') + mm;
           }
         }
-        var rawNgay = (q.get('com_ngay') || '').trim();
+        var rawNgay = (q.get('ngay') || q.get('com_ngay') || '').trim();
         var mn = rawNgay.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
         if (mn) {
           var d = parseInt(mn[1], 10), mo = parseInt(mn[2], 10), y = parseInt(mn[3], 10);
