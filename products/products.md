@@ -27,14 +27,14 @@ products/
 |------------|----------|------|--------|
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
-| **Invitation** | other | 80 | 70 |
+| **Invitation** | other | 78 | 68 |
 | **Invitation** | wedding | 115 | 79 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **321** | **275** |
+| | **Tong** | **319** | **273** |
 
 _Cap nhat tu data.js: 2026-12-23 — chay `node scripts/build-products-md.js` de sinh lai._
 
@@ -168,7 +168,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 283 | Lời Nhắn QR — Chibi Yêu Thương | `./loi-nhan/chibi-yeu-thuong` |  | public |
 | 284 | Lời Nhắn QR — Hoa Lá Nhẹ Nhàng | `./loi-nhan/hoa-la` |  | public |
 
-### Invitation / other (80)
+### Invitation / other (78)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
@@ -177,10 +177,8 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 157 | Thiệp Tỏ Tình "Gửi Anh" — Thư Tình Ngày 14/3 | `Invitation/Other/gen_157_white-day-love-letter-thuy` | confession | public, 5 variants |
 | 158 | Thiệp Tỏ Tình "Gửi Em" — Thư Tình Ngày 14/3 | `Invitation/Other/gen_158_white-day-love-manh` | confession | public, 2 variants |
 | 159 | Câu Chuyện Của Đôi Mình | `Invitation/Other/gen_159_white-day-our-story` | confession | public |
-| 160 | Thiệp Tỏ Tình — Nhật Ký Tình Yêu | `Invitation/Other/gen_160_white-day-love-diary` | confession | public, 2 variants |
 | 161 | Ngàn Lời Yêu Thương | `Invitation/Other/gen_161_white-day-thousand-words` | confession | public |
 | 162 | Mãi Bên Nhau | `Invitation/Other/gen_162_white-day-together-forever` | confession | public |
-| 163 | Hành Trình Yêu Thương | `Invitation/Other/gen_163_white-day-love-journey` | confession | public |
 | 164 | Em Ơi... Anh Có Điều Muốn Nói | `Invitation/Other/gen_164_love-confession-playful` | confession | public |
 | 165 | Gửi Anh — Quỳnh Quỳnh | `Invitation/Other/gen_165_white-day-quynh-quynh` | confession | hidden |
 | 166 | Gửi Anh — Nguyễn Minh Huyền | `Invitation/Other/gen_166_white-day-minh-huyen` | confession | hidden |
