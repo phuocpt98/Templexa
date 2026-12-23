@@ -395,4 +395,18 @@ var WEDDING = {
         description: 'Thiệp cưới online của Ngọc Bảo ♥ Khải Dương — Trân trọng kính mời dự Lễ Tân Hôn 14:30 Chủ Nhật 17/01/2027 và tiệc chung vui 17:00 tại Tư Gia, Thôn Dân Hiệp, Xã Hàm Kiệm, Lâm Đồng.',
         image: '../../products/Invitation/Wedding/khach_ngoc-bao-khai-duong/og-cover.jpg',
     },
+    // Vũ Minh & Đỗ Nhài — job vu-minh-do-nhai (mẫu 371, nhà trai)
+    'vu-minh-do-nhai': {
+        src: '../../products/Invitation/Wedding/khach_vu-minh-do-nhai/index.html',
+        title: 'Thiệp Cưới Vũ Minh ♥ Đỗ Nhài',
+        description: 'Thiệp cưới online của Vũ Minh ♥ Đỗ Nhài — Trân trọng kính mời quý khách đến dự Lễ Thành Hôn 14:30 Thứ Bảy 09/01/2027 tại Tư Gia Nhà Trai, Xã Dương Hòa, Hà Nội.',
+        image: '../../products/Invitation/Wedding/khach_vu-minh-do-nhai/og-cover.jpg',
+    },
+    // Đỗ Nhài & Vũ Minh — job vu-minh-do-nhai (mẫu 371, nhà gái)
+    'do-nhai-vu-minh': {
+        src: '../../products/Invitation/Wedding/khach_do-nhai-vu-minh/index.html',
+        title: 'Thiệp Cưới Đỗ Nhài ♥ Vũ Minh',
+        description: 'Thiệp cưới online của Đỗ Nhài ♥ Vũ Minh — Trân trọng kính mời quý khách đến dự Lễ Vu Quy 09:00 Thứ Bảy 09/01/2027 tại Tư Gia Nhà Gái, Xã Nam Minh, Ninh Bình.',
+        image: '../../products/Invitation/Wedding/khach_do-nhai-vu-minh/og-cover.jpg',
+    },
 };

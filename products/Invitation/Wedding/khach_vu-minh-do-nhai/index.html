@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Thiệp cưới Vũ Minh &amp; Đỗ Nhài — Phong Bì Màu Be</title>
+  <meta name="description" content="Chạm vào phong bì màu be đóng sáp nâu để mở thiệp cưới của Vũ Minh &amp; Đỗ Nhài (09.01.2027).">
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="vi_VN">
+  <meta property="og:title" content="Thiệp cưới Vũ Minh &amp; Đỗ Nhài">
+  <meta property="og:description" content="Trân trọng kính mời quý khách đến dự Lễ Thành Hôn của Vũ Minh &amp; Đỗ Nhài vào lúc 14:30 Thứ Bảy 09.01.2027 tại Tư Gia Nhà Trai, Xã Dương Hòa, Hà Nội.">
+  <meta property="og:image" content="./og-cover.jpg">
+  <link rel="stylesheet" href="./assets/css/fonts.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #eeeeee;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      color: #1d1d1d;
+    }
+
+    :root {
+      --canvas-phone-max-width: 430px;
+      --card-phone-max-width: 430px;
+      --accent-beige: #94745C;
+      --accent-sand: #BAA58A;
+      --live-comment-bg: rgba(148, 116, 92, 0.72);
+      --live-comment-color: #ffffff;
+    }
+
+    /* === STAGE WRAPPER (Desktop centered 430px, Mobile fluid 100% scale) === */
+    .canvas-public-view {
+      min-height: 100svh;
+      width: 100%;
+      background: #eeeeee;
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+    .canvas-public-phone {
+      width: 100%;
+      max-width: var(--canvas-phone-max-width);
+      background: #FAFAFA;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+    #canvas-scale-outer {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    #root-page-container {
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      transform-origin: top left !important;
+    }
+    .relative { position: relative; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+
+    /* === CANVAS ELEMENTS === */
+    .fx-wrap {
+      width: 100%;
+      height: 100%;
+      will-change: transform, opacity;
+    }
+    .text-box-component .fx-wrap { height: auto; }
+    .photo-component { width: 100%; height: 100%; }
+    .photo-component .photo-bg-wrap {
+      width: 100%;
+      height: 100%;
+      background-position: 50%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-clip: border-box;
+    }
+    .material-component { width: 100%; height: 100%; }
+    .material-component .svg-wrap,
+    .material-component .svg-wrap__inner {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+    .material-component .svg-wrap__inner svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .material-component .photo-bg-wrap {
+      width: 100%;
+      height: 100%;
+      background-position: 50%;
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+    .text-box-component div:empty::after { content: "\00a0"; }
+
+    /* === EXACT SCROLL REVEAL TRANSITIONS === */
+    .fx-wrap[data-fx] { opacity: 0; }
+    .fx-wrap[data-fx="slide-up"]    { transform: translate3d(0, 42px, 0); }
+    .fx-wrap[data-fx="slide-down"]  { transform: translate3d(0, -42px, 0); }
+    .fx-wrap[data-fx="slide-left"]  { transform: translate3d(42px, 0, 0); }
+    .fx-wrap[data-fx="slide-right"] { transform: translate3d(-42px, 0, 0); }
+    .fx-wrap[data-fx="fade-in"]     { transform: none; }
+    .fx-wrap[data-fx="zoom-in"]     { transform: scale(0.92); }
+
+    .fx-wrap[data-fx].is-shown {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition:
+        opacity var(--fx-dur, 1.3s) var(--fx-ease, ease-out) var(--fx-delay, 0s),
+        transform var(--fx-dur, 1.3s) var(--fx-ease, ease-out) var(--fx-delay, 0s);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fx-wrap[data-fx] {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* === EXACT ORIGINAL CONTINUOUS KEYFRAMES === */
+    @keyframes canvas-animation-float {
+      0%, to { transform: translateY(0); }
+      50%    { transform: translateY(-8px); }
+    }
+    @keyframes canvas-animation-wobble {
+      0%, to { transform: rotate(0); }
+      15%    { transform: rotate(-5deg); }
+      30%    { transform: rotate(4deg); }
+      45%    { transform: rotate(-3deg); }
+      60%    { transform: rotate(2deg); }
+      75%    { transform: rotate(-1deg); }
+    }
+
+    .canvas-qr-box-component__inner {
+      box-sizing: border-box;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      position: relative;
+    }
+    .canvas-qr-box-component__image {
+      background-position: 50%;
+      background-repeat: no-repeat;
+      background-size: contain;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* === EXACT 3D WAX-SEAL ENVELOPE CSS (FROM ORIGINAL TEMPLATE) === */
+    .animated-envelope-component.jsx-2944f9e79f92b546 {
+      position: relative;
+      perspective: 1000px;
+    }
+    .envelope-shadow.jsx-2625315402{width:348.8372093023256px;height:232.55813953488374px;pointer-events:none;z-index:0;margin-left:auto;margin-right:auto;position:absolute;top:0}.envelope-shadow.jsx-2625315402:after{content:"";width:397.6744186046512px;height:25px;top:282.5581395348837px;filter:blur(4px);background:#0003;border-radius:50%;position:absolute;left:50%;transform:translate(-50%);box-shadow:0 0 20px #0003}.envelope-container.jsx-2625315402{width:348.8372093023256px;height:232.55813953488374px;background-color:#c5bcab;cursor:pointer;z-index:1;border-bottom-right-radius:6px;border-bottom-left-radius:6px;margin-left:auto;margin-right:auto;transition:transform .3s cubic-bezier(.25,.46,.45,.94);position:absolute;top:0;box-shadow:0 4px 20px #0003}.front.jsx-2625315402{z-index:3;width:0;height:0;position:absolute}.flap.jsx-2625315402{border-left:174.4186046511628px solid transparent;border-right:174.4186046511628px solid transparent;border-bottom:106.97674418604652px solid transparent;border-top:125.58139534883722px solid #c5bcab;transform-origin:top}.open.jsx-2625315402 .flap.jsx-2625315402{z-index:1;transition:transform 1.2s cubic-bezier(.25,.46,.45,.94),z-index 1.2s;transform:rotateX(180deg)}.close.jsx-2625315402 .flap.jsx-2625315402{z-index:5;transition:transform .8s cubic-bezier(.25,.46,.45,.94) .8s,z-index .8s;transform:rotateX(0)}.pocket.jsx-2625315402{border-left:174.4186046511628px solid #DAD3C8;border-right:174.4186046511628px solid #DAD3C8;border-bottom:116.27906976744187px solid #E8E3D8;border-top:116.27906976744187px solid transparent;border-bottom-right-radius:6px;border-bottom-left-radius:6px}.envelope-texture.jsx-2625315402{pointer-events:none;background-image:url(./assets/images/bg.webp);background-repeat:repeat;background-size:100%;mix-blend-mode:multiply;opacity:.55;position:absolute}.envelope-texture-body.jsx-2625315402{z-index:1;border-bottom-right-radius:6px;border-bottom-left-radius:6px;inset:0}.envelope-texture-pocket.jsx-2625315402{clip-path:polygon(0 0,0 100%,100% 100%,100% 0,50% 50%);z-index:4;inset:0}.envelope-texture-flap.jsx-2625315402{width:100%;height:125.58139534883722px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:6;top:0;left:0}.open.jsx-2625315402 .envelope-texture-flap.jsx-2625315402{z-index:2;transition:transform 1.2s cubic-bezier(.25,.46,.45,.94),z-index 1.2s;transform:rotateX(180deg)}.close.jsx-2625315402 .envelope-texture-flap.jsx-2625315402{z-index:6;transition:transform .8s cubic-bezier(.25,.46,.45,.94) .8s,z-index .8s;transform:rotateX(0)}.wax-seal.jsx-2625315402{top:93.0232558139535px;width:45.34883720930233px;height:45.34883720930233px;z-index:10;background-position:50%;background-repeat:no-repeat;background-size:contain;position:absolute;left:50%;transform:translate(-50%)}.letter.jsx-2625315402{background-color:#fff;border-radius:6px;width:90%;height:90%;margin-left:auto;margin-right:auto;transition:box-shadow .3s;position:relative;top:5%;overflow:hidden;box-shadow:0 2px 26px #0000001f}.letter.jsx-2625315402:after{content:"";pointer-events:none;background-image:linear-gradient(#fff0 25%,#ffe3ef33 75%,#d7e3ef4d 100%);position:absolute;inset:0}.open.jsx-2625315402 .letter.jsx-2625315402{transform:translateY(-110.46511627906978px);z-index:2;transition:transform 1s cubic-bezier(.25,.46,.45,.94) .5s,z-index .5s;box-shadow:0 4px 30px #0003}.close.jsx-2625315402 .letter.jsx-2625315402{z-index:1;transition:transform .6s cubic-bezier(.25,.46,.45,.94) .2s,z-index .2s;transform:translateY(0)}.letter-image.jsx-2625315402{object-fit:cover;object-position:50% 28%;border-radius:6px;width:100%;height:100%}.words.jsx-2625315402{background-color:#eeeff0;width:80%;height:14%;position:absolute;left:10%}.words.line1.jsx-2625315402{width:20%;height:7%;top:15%}.words.line2.jsx-2625315402{top:30%}.words.line3.jsx-2625315402{top:50%}.words.line4.jsx-2625315402{top:70%}.hearts.jsx-2625315402{top:127.90697674418607px;z-index:2;position:absolute;left:0;right:0}.heart.jsx-2625315402{position:absolute;bottom:0;right:10%}.heart.jsx-2625315402:before,.heart.jsx-2625315402:after{content:"";left:37.32558139534884px;width:37.32558139534884px;height:59.65116279069768px;border-radius:37.32558139534884px 37.32558139534884px 0 0;transform-origin:0 100%;background-color:#d00000;position:absolute;top:0;transform:rotate(-45deg)}.heart.jsx-2625315402:after{transform-origin:100% 100%;left:0;transform:rotate(45deg)}.close.jsx-2625315402 .heart.jsx-2625315402{opacity:0;animation:none;transform:scale(0)}.heart.a1.jsx-2625315402{opacity:1;left:20%;transform:scale(.6)}.open.jsx-2625315402 .heart.a1.jsx-2625315402{animation-name:heartFloat,sideSway,heartScale;animation-duration:4s,2s,.5s;animation-timing-function:cubic-bezier(.25,.46,.45,.94),ease-in-out,cubic-bezier(.68,-.55,.265,1.55);animation-iteration-count:1,4,1;animation-direction:normal,alternate,normal;animation-play-state:running,running,running;animation-delay:1.2s;animation-fill-mode:forwards;animation-timeline:auto,auto,auto}.heart.a2.jsx-2625315402{opacity:1;left:55%;transform:scale(1)}.open.jsx-2625315402 .heart.a2.jsx-2625315402{animation-name:heartFloat,sideSway,heartScale;animation-duration:5s,4s,.5s;animation-timing-function:cubic-bezier(.25,.46,.45,.94),ease-in-out,cubic-bezier(.68,-.55,.265,1.55);animation-iteration-count:1,2,1;animation-direction:normal,alternate,normal;animation-play-state:running,running,running;animation-delay:1.4s;animation-fill-mode:forwards;animation-timeline:auto,auto,auto}.heart.a3.jsx-2625315402{opacity:1;left:10%;transform:scale(.8)}.open.jsx-2625315402 .heart.a3.jsx-2625315402{animation-name:heartFloat,sideSway,heartScale;animation-duration:7s,2s,.5s;animation-timing-function:cubic-bezier(.25,.46,.45,.94),ease-in-out,cubic-bezier(.68,-.55,.265,1.55);animation-iteration-count:1,6,1;animation-direction:normal,alternate,normal;animation-play-state:running,running,running;animation-delay:1.6s;animation-fill-mode:forwards;animation-timeline:auto,auto,auto}@keyframes heartFloat{0%{opacity:1;top:0}50%{opacity:.8}80%{opacity:.3}to{opacity:0;visibility:hidden;top:-600px}}@keyframes sideSway{0%{margin-left:0}50%{margin-left:25px}to{margin-left:50px}}@keyframes heartScale{0%{opacity:0;transform:scale(0)}50%{opacity:.8;transform:scale(1.2)}to{transform:scale(var(--heart-scale,1));opacity:1}}
+    .envelope-container.jsx-2625315402.open .wax-seal.jsx-2625315402 {
+      opacity: 0;
+      transform: translate(-50%) scale(0.75);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none;
+    }
+    .envelope-container.jsx-2625315402.close .wax-seal.jsx-2625315402 {
+      opacity: 1;
+      transition: opacity 0.4s ease 1.1s, transform 0.4s ease 1.1s;
+    }
+
+    /* === COUNTDOWN PLUGIN === */
+    .plugin-countdown {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--countdown-spacing, 20px);
+      width: 100%;
+      height: 100%;
+      margin: 0 auto;
+      background-color: transparent !important;
+    }
+    .plugin-countdown > div {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 25%;
+      height: 100%;
+      border-radius: 4px;
+      line-height: 1.45;
+    }
+
+    /* === CALENDAR PLUGIN (template-three) === */
+    .calendar .template-three {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+    .calendar .template-three > div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 14.285%;
+    }
+    .calendar .calendar-day-number { line-height: 1; }
+    .calendar .calendar-day-mark {
+      line-height: 1;
+      display: inline-block;
+      position: relative;
+    }
+    .calendar .calendar-day-mark .calendar-day-number { position: relative; z-index: 1; }
+    .calendar .calendar-day-mark .calendar-day-heart {
+      pointer-events: none;
+      width: 2.35em;
+      height: 2.1em;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, calc(0.08em - 50%));
+    }
+
+    /* === RSVP PLUGIN === */
+    .plugin-rsvp-view {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      height: 100%;
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .plugin-rsvp-head { display: flex; flex-direction: column; gap: 4px; }
+    .plugin-rsvp-eng { color: #999; letter-spacing: 0.12em; font-size: 13px; }
+    .plugin-rsvp-title { margin: 0; font-size: 20px; font-weight: 600; color: #1d1d1d; }
+    .plugin-rsvp-description { color: #666; margin: 0; font-size: 14.5px; line-height: 1.55; }
+    .plugin-rsvp-button {
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin: 6px auto 0;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+      box-shadow: 0 4px 14px rgba(148, 116, 92, 0.34);
+    }
+    .plugin-rsvp-button:hover { opacity: 0.92; transform: translateY(-1px); }
+    .plugin-rsvp-button:active { transform: scale(0.98); }
+
+    [data-action="map"] { transition: transform 0.18s ease, filter 0.18s ease; }
+    [data-action="map"]:hover { filter: brightness(1.06); }
+
+    /* === BGM EQUALIZER BUTTON === */
+    .bgm-wrapper {
+      max-width: var(--canvas-phone-max-width, 430px);
+      z-index: 900;
+      justify-content: flex-end;
+      width: 100%;
+      padding: 15px;
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .bgm-banner { pointer-events: none; display: flex; justify-content: flex-end; align-items: flex-start; }
+    .bgm-banner .sound {
+      color: #fff;
+      cursor: pointer;
+      pointer-events: auto;
+      background: rgba(29, 29, 29, 0.42);
+      backdrop-filter: blur(4px);
+      border: none;
+      border-radius: 12px;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5px;
+      width: 34px;
+      height: 26px;
+      display: flex;
+      padding: 0;
+    }
+    .bgm-banner .sound span {
+      background: #fff;
+      width: 2px;
+      height: 3px;
+      border-radius: 1px;
+      animation: 1.6s ease-in-out infinite soundBar;
+      display: inline-block;
+    }
+    .bgm-banner .sound.is-paused span { animation-play-state: paused; height: 2.5px !important; }
+    .bgm-banner .sound .no-1 { animation-duration: 1.4s; animation-delay: 0s; }
+    .bgm-banner .sound .no-2 { animation-duration: 1.6s; animation-delay: 0.2s; }
+    .bgm-banner .sound .no-3 { animation-duration: 1.8s; animation-delay: 0.4s; }
+    .bgm-banner .sound .no-4 { animation-duration: 1.5s; animation-delay: 0.1s; }
+    @keyframes soundBar {
+      0%   { height: 2px; }
+      20%  { height: 6px; }
+      40%  { height: 10px; }
+      60%  { height: 4px; }
+      80%  { height: 8px; }
+      to   { height: 2px; }
+    }
+
+    /* === LIVE COMMENTS & FLOATING TOOLBAR === */
+    #guestbook-live-comments {
+      box-sizing: border-box;
+      max-width: var(--canvas-phone-max-width, 430px);
+      width: 100%;
+      padding: 0 16px;
+      position: fixed;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 78;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      transition: opacity 0.3s ease;
+    }
+    .guestbook-live-comment {
+      background: var(--live-comment-bg);
+      color: var(--live-comment-color);
+      backdrop-filter: blur(4px);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 12px;
+      line-height: 1.38;
+      max-width: 270px;
+      word-break: break-word;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      animation: liveCommentIn 0.35s ease-out;
+    }
+    .guestbook-live-comment strong { font-weight: 600; margin-right: 4px; }
+    @keyframes liveCommentIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-live-message-toolbar {
+      --toolbar-btn-bg: rgba(94, 80, 68, 0.62);
+      box-sizing: border-box;
+      max-width: var(--canvas-phone-max-width, 430px);
+      width: 100%;
+      padding: 0 12px;
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 79;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-live-message-toolbar__left { flex: 0 215px; min-width: 0; }
+    .card-live-message-toolbar__right { flex: none; display: flex; align-items: center; gap: 9px; }
+    .card-live-message-toolbar__message-btn {
+      background: var(--toolbar-btn-bg);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      cursor: pointer;
+      pointer-events: auto;
+      border: 0;
+      border-radius: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      height: 39px;
+      padding: 0 10px 0 15px;
+      font-family: inherit;
+      font-size: 13px;
+      transition: background 0.2s;
+    }
+    .card-live-message-toolbar__message-btn:hover { background: rgba(74, 62, 52, 0.78); }
+    .card-live-message-toolbar__message-label { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+    .card-live-message-toolbar__tool-btn {
+      background: var(--toolbar-btn-bg);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      cursor: pointer;
+      pointer-events: auto;
+      border: 0;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 39px;
+      height: 39px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .card-live-message-toolbar__tool-btn:hover { background: rgba(74, 62, 52, 0.78); }
+    .card-live-message-toolbar__tool-btn--gift { animation: 6s infinite card-live-message-gift-bounce; }
+    @keyframes card-live-message-gift-bounce {
+      0%, 25%, to { transform: translateY(0); }
+      8%  { transform: translateY(-9px); }
+      13% { transform: translateY(0); }
+      16% { transform: translateY(-4px); }
+      19% { transform: translateY(0); }
+      22% { transform: translateY(-2px); }
+    }
+
+    .canvas-public-view-chrome {
+      box-sizing: border-box;
+      max-width: var(--canvas-phone-max-width, 430px);
+      pointer-events: none;
+      z-index: 82;
+      width: 100%;
+      position: fixed;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: bottom 0.25s ease;
+    }
+    .canvas-public-view.hide-toolbar .card-live-message-toolbar,
+    .canvas-public-view.hide-toolbar #guestbook-live-comments { display: none !important; }
+    .canvas-public-view.hide-toolbar .canvas-public-view-chrome { bottom: 18px; }
+    .canvas-toolbar-toggle-button {
+      cursor: pointer;
+      pointer-events: auto;
+      border: none;
+      background: transparent;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 36px;
+      height: 36px;
+      position: absolute;
+      bottom: 0;
+      right: 10px;
+      padding: 0;
+      overflow: visible;
+    }
+    .canvas-toolbar-toggle-pill {
+      background: linear-gradient(#c6b29a, #94745c);
+      border-radius: 35px;
+      width: 36px;
+      height: 66px;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      box-shadow: 0 3px 12px rgba(148, 116, 92, 0.34);
+      transition: height 0.2s ease;
+    }
+    .canvas-public-view.hide-toolbar .canvas-toolbar-toggle-pill { height: 36px; }
+    .canvas-toolbar-toggle-thumbnail {
+      object-fit: cover;
+      z-index: 1;
+      border: 1.5px solid #fff;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .canvas-public-view.hide-toolbar .canvas-toolbar-toggle-thumbnail {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) scale(0.6);
+    }
+    .canvas-toolbar-toggle-icon {
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 2;
+      transition: transform 0.2s ease;
+    }
+    .canvas-public-view.hide-toolbar .canvas-toolbar-toggle-icon svg { transform: rotate(180deg); }
+
+    /* === MODALS === */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(24, 20, 17, 0.56);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      animation: modalFadeIn 0.2s ease-out;
+    }
+    .modal-backdrop[hidden] { display: none !important; }
+    @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      max-height: 88svh;
+      overflow-y: auto;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px 20px 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.26);
+      position: relative;
+      animation: modalSlideUp 0.24s ease-out;
+    }
+    @keyframes modalSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .modal-spacer { width: 32px; }
+    .modal-title { margin: 0; font-size: 17px; font-weight: 600; color: #1d1d1d; text-align: center; flex: 1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #f4f4f5;
+      color: #52525b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .modal-close:hover { background: #e4e4e7; }
+
+    .form-field { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 12.5px; font-weight: 600; color: #3f3f46; margin-bottom: 6px; }
+    .form-label .req { color: #c2410c; margin-left: 2px; }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      border: 1px solid #e4e4e7;
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #1d1d1d;
+      background: #fafafa;
+      outline: none;
+      transition: border-color 0.18s, background 0.18s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--accent-beige); background: #fff; }
+    .form-textarea { min-height: 86px; resize: vertical; }
+    .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .choice-btn {
+      padding: 10px 8px;
+      border-radius: 12px;
+      border: 1.5px solid #e4e4e7;
+      background: #fff;
+      color: #3f3f46;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .choice-btn.is-active { border-color: var(--accent-beige); background: #f8f4ef; color: #6f5440; font-weight: 600; }
+    .primary-btn {
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent-beige);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.18s;
+      margin-top: 4px;
+    }
+    .primary-btn:hover { opacity: 0.92; }
+    .form-status { margin: 10px 0 0; font-size: 13px; text-align: center; color: #047857; background: #ecfdf5; border-radius: 10px; padding: 9px 12px; }
+    .form-status.is-error { color: #b91c1c; background: #fef2f2; }
+
+    .wish-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 14px 0 0;
+      border-top: 1px solid #f0f0f2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .wish-item { background: #f8f5f1; border-radius: 12px; padding: 10px 12px; }
+    .wish-item__head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .wish-item__name { font-size: 13px; font-weight: 600; color: #7c5e48; }
+    .wish-item__time { font-size: 11px; color: #888; }
+    .wish-item__msg { margin: 0; font-size: 13px; color: #333; line-height: 1.45; white-space: pre-line; }
+
+    .gift-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #f4f4f5;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+    .gift-tab {
+      border: none;
+      background: transparent;
+      border-radius: 9px;
+      padding: 9px 8px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #52525b;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .gift-tab.is-active { background: #fff; color: #1d1d1d; font-weight: 600; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); }
+    .gift-card-box {
+      background: #f8f5f1;
+      border: 1px dashed #d6c8b8;
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .gift-bank-name { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #8b6f58; }
+    .gift-owner-name { font-size: 16px; font-weight: 700; color: #1d1d1d; margin: 4px 0 6px; }
+    .gift-acc-num { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; color: #6f5440; font-variant-numeric: tabular-nums; }
+    .gift-note { font-size: 12.5px; color: #666; margin: 10px 0 0; line-height: 1.45; }
+
+    .ncd-toast {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background: rgba(29, 29, 29, 0.9);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 3000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      white-space: nowrap;
+    }
+    .ncd-toast.is-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="canvas-public-view" id="canvasPublicView">
+    <div class="canvas-public-phone">
+      <div id="floating-bgm-banner">
+        <div class="bgm-wrapper">
+          <div class="bgm-banner">
+            <button type="button" id="bgmToggleBtn" class="sound is-paused" aria-label="Bật / Tắt nhạc nền" aria-pressed="false">
+              <span class="no-1"></span>
+              <span class="no-2"></span>
+              <span class="no-3"></span>
+              <span class="no-4"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="canvas-scale-outer">
+        <div id="root-page-container" style="transform-origin: top left; background-color: rgb(250, 250, 250); width: 500px; height: 8574px; position: relative; overflow: hidden;"><div class="relative h-full w-full"><div class="text-box-component " data-node-id="tOyavd5ccU" style="position: absolute; top: 6.1111px; left: 11px; width: 111px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="tOyavd5ccU-slide-right-1.3-0-ease-out-false" data-node-id="tOyavd5ccU" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 20px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">YOU ARE</div></div></div></div><div class="text-box-component " data-node-id="sDWBwnt-dP" style="position: absolute; top: 6.15555px; left: 152px; width: 196px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="sDWBwnt-dP-slide-up-1.3-0-ease-out-false" data-node-id="sDWBwnt-dP" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 20px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">THE LOVE OF</div></div></div></div><div class="text-box-component " data-node-id="dlerpDjJNE" style="position: absolute; top: 6.2111px; left: 374px; width: 126px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="dlerpDjJNE-slide-left-1.3-0-ease-out-false" data-node-id="dlerpDjJNE" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 20px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">MY LIFE</div></div></div></div><div data-node-id="XfAlAemAHD" style="position: absolute; top: 1458.25px; left: -1px; width: 503px; height: 306.614px; z-index: 0; cursor: default; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="XfAlAemAHD-slide-up-1.3-0.2-ease-out-false" data-node-id="XfAlAemAHD" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div id="svg-XfAlAemAHD" class="svg-wrap" style="width: 100%; height: 100%; overflow: hidden; border-radius: 0px; padding: 0px; box-shadow: none;"><style>#svg-XfAlAemAHD svg path{fill:#2a2929;}</style><div class="svg-wrap__inner"><!--?xml version="1.0" encoding="utf-8"?-->
+<!-- Generator: Adobe Illustrator 19.2.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg preserveAspectRatio="none" width="100%" height="100%" version="1.2" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve">
+<path id="XMLID_12991_" fill="#999999" d="M100,100H0V0h100V100z"></path>
+</svg>
+</div></div></div></div></div></div><div class="text-box-component " data-node-id="4Sx4Lrt0_J" style="position: absolute; top: 1432.28px; left: 153.3px; width: 201px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="4Sx4Lrt0_J-slide-up-1.3-0-ease-out-false" data-node-id="4Sx4Lrt0_J" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">LOVE</div></div></div></div><div class="text-box-component " data-node-id="b_7Qk7ntdv" style="position: absolute; top: 1432.28px; left: 343.7px; width: 148.8px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="b_7Qk7ntdv-slide-left-1.3-0-ease-out-false" data-node-id="b_7Qk7ntdv" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">WEDDING</div></div></div></div><div class="text-box-component " data-node-id="lixVBDlapO" style="position: absolute; top: 1432.29px; left: 8px; width: 152px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="lixVBDlapO-slide-right-1.3-0-ease-out-false" data-node-id="lixVBDlapO" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">FALL IN</div></div></div></div><div data-node-id="3mgEOWXb4C" style="position: absolute; top: 1484.67px; left: -0.5px; width: 502.7px; height: 252.3px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="3mgEOWXb4C-slide-up-1.3-0.2-ease-out-false" data-node-id="3mgEOWXb4C" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8443.jpg&quot;); background-position: 50% 20%;"></div></div></div></div></div><div class="text-box-component " data-node-id="n-6N5-5Iic" style="position: absolute; top: 1739.01px; left: 12.5px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="n-6N5-5Iic-slide-up-1.3-0-ease-out-false" data-node-id="n-6N5-5Iic" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 15px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: Quicksand; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">As the clouds and mist dissipate, I love you and everyone knows it</div></div></div></div><div class="text-box-component " data-node-id="P-vF_AVi0V" style="position: absolute; top: 1177.97px; left: 8.8px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="P-vF_AVi0V-slide-up-1.3-0-ease-out-false" data-node-id="P-vF_AVi0V" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 19px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Signora; line-height: 1.6; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Gửi đến anh/chị/bạn tấm thiệp đầy yêu thương.&nbsp;<div>Những ai nhận được lời mời này đều là những người đặc biệt với bọn mình.&nbsp;</div><div>Mong bạn và gia đình sẽ đến chung vui,&nbsp;</div><div>Cùng chứng kiến khoảnh khắc hạnh phúc nhất của hai đứa.&nbsp;</div><div>Cảm ơn vì luôn bên cạnh và yêu thương.&nbsp;</div><div>Sự hiện diện của anh/chị/bạn là niềm vinh dự lớn trong ngày vui của em.</div></div></div></div></div><div class="text-box-component " data-node-id="wZ7B7VdrvA" style="position: absolute; top: 1814.28px; left: 9.5px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="wZ7B7VdrvA-slide-up-1.3-0-ease-out-false" data-node-id="wZ7B7VdrvA" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Quicksand; line-height: 1.45; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">To Our Family And Friends,&nbsp;<div>Thank You For Celebrating Our Special Day,&nbsp;</div><div>Supporting Us And Sharing Our Love.</div></div></div></div></div><div data-node-id="s6_9y94rW0" style="position: absolute; top: 1957.82px; left: 238.05px; width: 24.4px; height: 24.4px; z-index: 0; cursor: default; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="s6_9y94rW0-slide-up-1.3-0.2-ease-out-false" data-node-id="s6_9y94rW0" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div id="svg-s6_9y94rW0" class="svg-wrap" style="width: 100%; height: 100%; overflow: hidden; border-radius: 0px; padding: 0px; box-shadow: none;"><style>#svg-s6_9y94rW0 svg path{fill:#baa58a;}</style><div class="svg-wrap__inner"><!--?xml version="1.0" encoding="utf-8"?-->
+<!-- Generator: Adobe Illustrator 19.2.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg preserveAspectRatio="none" width="100%" height="100%" version="1.2" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve">
+<path id="XMLID_13374_" fill="#999999" d="M70.7,71.3c-10.6,7.5-19.6,17.9-20.7,22.2c-1.3-4.3-9.4-14.5-20.8-22
+	C17.5,63.8-0.1,56.6,0,37.4c0.2-35,37-42,50-11.9C62.3-3.4,99.8,2.1,100,37.2C100.1,56.4,82.3,63.1,70.7,71.3L70.7,71.3z"></path>
+</svg>
+</div></div></div></div></div></div><div data-node-id="gSsCfJmwCE" style="position: absolute; top: 2036px; left: 118.8px; width: 261.3px; height: 57.2327px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="gSsCfJmwCE-slide-up-1.3-0.2-ease-out-false" data-node-id="gSsCfJmwCE" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/07031777-232d-4d5e-bd4a-3a540ec44628.png&quot;);"></div></div></div></div></div><div data-node-id="jvAtfq9BhA" style="position: absolute; top: 2134.34px; left: 52.6995px; width: 178.881px; height: 258px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="jvAtfq9BhA-slide-right-1.3-0.2-ease-out-false" data-node-id="jvAtfq9BhA" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8199.jpg&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="iM6Ma3Nsom" style="position: absolute; top: 2405.05px; left: 269.9px; width: 180px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="iM6Ma3Nsom-slide-left-1.3-0-ease-out-false" data-node-id="iM6Ma3Nsom" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: normal; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;"><div>|</div>Đỗ Nhài</div></div></div></div><div data-node-id="x_WT9sgzC_" style="position: absolute; top: 2134.29px; left: 269.872px; width: 180.653px; height: 258.076px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="x_WT9sgzC_-slide-left-1.3-0.2-ease-out-false" data-node-id="x_WT9sgzC_" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/7659.jpg&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="UAoLbVZLke" style="position: absolute; top: 2405px; left: 52.7px; width: 178.9px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="UAoLbVZLke-slide-right-1.3-0-ease-out-false" data-node-id="UAoLbVZLke" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;"><div>|</div>Vũ Minh</div></div></div></div><div class="text-box-component " data-node-id="q5Iu9g7n6I" style="position: absolute; top: 2568px; left: 39.4px; width: 420px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="q5Iu9g7n6I-slide-up-1.3-0-ease-out-false" data-node-id="q5Iu9g7n6I" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(37, 37, 37); font-family: PlayfairDisplay; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Trái tim em,&nbsp;<div>Tựa cánh chim nhỏ giữa đồng hoang,&nbsp;</div><div>Đã tìm thấy bầu trời của riêng mình&nbsp;</div><div>Trong đôi mắt anh.</div></div></div></div></div><div class="text-box-component " data-node-id="YzEj0DBToR" style="position: absolute; top: 2719.11px; left: 58.35px; width: 384.1px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="YzEj0DBToR-slide-up-1.3-0-ease-out-false" data-node-id="YzEj0DBToR" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Quicksand; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">My heart, the bird of the wilderness has found its sky in your eye.</div></div></div></div><div class="text-box-component " data-node-id="XBnKttnUJL" style="position: absolute; top: 2851px; left: 9.1px; width: 161px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="XBnKttnUJL-slide-right-1.3-0-ease-out-false" data-node-id="XBnKttnUJL" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Welcome</div></div></div></div><div class="text-box-component " data-node-id="jzHag6bw5U" style="position: absolute; top: 2851.04px; left: 202px; width: 101px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="jzHag6bw5U-slide-up-1.3-0-ease-out-false" data-node-id="jzHag6bw5U" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">To</div></div></div></div><div class="text-box-component " data-node-id="eW_7eNKjpC" style="position: absolute; top: 2851.07px; left: 334.029px; width: 156px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="eW_7eNKjpC-slide-left-1.3-0-ease-out-false" data-node-id="eW_7eNKjpC" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Wedding</div></div></div></div><div data-node-id="G2xdb1I9OK" style="position: absolute; top: 2885.37px; left: -0.916px; width: 500.8px; height: 900.767px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="G2xdb1I9OK-slide-up-1.3-0.2-ease-out-false" data-node-id="G2xdb1I9OK" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/930241f8-db2a-4abd-9add-d87438c9f817.png&quot;);"></div></div></div></div></div><div data-node-id="o9RdGziyb3" style="position: absolute; top: 2912.83px; left: 47.7696px; width: 406.539px; height: 278.019px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="o9RdGziyb3-slide-up-1.3-0.2-ease-out-false" data-node-id="o9RdGziyb3" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8005.jpg&quot;); background-position: 50% 20%;"></div></div></div></div></div><div data-node-id="iw1bdgmYDv" style="position: absolute; top: 3195.99px; left: 47.8px; width: 406.5px; height: 278.957px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="iw1bdgmYDv-slide-up-1.3-0.2-ease-out-false" data-node-id="iw1bdgmYDv" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/2896.jpg&quot;); background-position: 50% 20%;"></div></div></div></div></div><div data-node-id="H4_d5h6SOa" style="position: absolute; top: 3480px; left: 47.8px; width: 406.5px; height: 278.412px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="H4_d5h6SOa-slide-up-1.3-0.2-ease-out-false" data-node-id="H4_d5h6SOa" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8572.jpg&quot;); background-position: 50% 20%;"></div></div></div></div></div><div class="text-box-component " data-node-id="Yp0_gCUv-_" style="position: absolute; top: 3158px; left: 88.4px; width: 324px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="Yp0_gCUv-_-slide-up-1.3-0-ease-out-false" data-node-id="Yp0_gCUv-_" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 16px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: Quicksand; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Ilove three things in this world.</div></div></div></div><div class="text-box-component " data-node-id="JIeFquTHig" style="position: absolute; top: 3444px; left: 112.8px; width: 272px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="JIeFquTHig-slide-up-1.3-0-ease-out-false" data-node-id="JIeFquTHig" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 16px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: Arial; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Sun, moon and you.</div></div></div></div><div class="text-box-component " data-node-id="ZD8wMzWEbt" style="position: absolute; top: 3723.31px; left: 49.2px; width: 403.6px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="ZD8wMzWEbt-slide-up-1.3-0-ease-out-false" data-node-id="ZD8wMzWEbt" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 16px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: Quicksand; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Sun for morning,moon for night, and you forever.</div></div></div></div><div data-node-id="gUfuQKz3JL" style="position: absolute; top: 3780.15px; left: -1.05px; width: 500.9px; height: 150.27px; z-index: 0; cursor: default; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="gUfuQKz3JL-slide-up-1.3-0.2-ease-out-false" data-node-id="gUfuQKz3JL" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div id="svg-gUfuQKz3JL" class="svg-wrap" style="width: 100%; height: 100%; overflow: hidden; border-radius: 0px; padding: 0px; box-shadow: none;"><style>#svg-gUfuQKz3JL svg path{fill:#000000;}</style><div class="svg-wrap__inner"><!--?xml version="1.0" encoding="utf-8"?-->
+<!-- Generator: Adobe Illustrator 19.2.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg preserveAspectRatio="none" width="100%" height="100%" version="1.2" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve">
+<path id="XMLID_12991_" fill="#999999" d="M100,100H0V0h100V100z"></path>
+</svg>
+</div></div></div></div></div></div><div data-node-id="BZ1HUhZG0j" style="position: absolute; top: 3801.1px; left: 34.3325px; width: 433.335px; height: 108.334px; z-index: 0; transform: rotate(0deg);"><div data-transition-key="BZ1HUhZG0j-slide-up-1.3-0.3-ease-out-false" data-node-id="BZ1HUhZG0j" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.3s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; padding: 0px; border-radius: 0px; background-color: transparent; opacity: 1;"><div class="plugin-countdown componentBOX" data-countdown-target="2027-01-09T14:30:00+07:00" style="color: rgb(255, 255, 255); background-color: transparent; width: 100%; height: 100%; font-size: 14px; font-family: &quot;scarlet-bradley.regular&quot;; --countdown-spacing: 20px;"><div style="background-color: rgb(0, 0, 0);"><div data-unit="days">0</div><div>ngày</div></div><div style="background-color: rgb(0, 0, 0);"><div data-unit="hours">0</div><div>giờ</div></div><div style="background-color: rgb(0, 0, 0);"><div data-unit="minutes">0</div><div>phút</div></div><div style="background-color: rgb(0, 0, 0);"><div data-unit="seconds">0</div><div>giây</div></div></div></div></div></div><div class="text-box-component " data-node-id="F47nCtOy_t" style="position: absolute; top: 4017.71px; left: 8.8px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="F47nCtOy_t-slide-up-1.3-0-ease-out-false" data-node-id="F47nCtOy_t" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Signora; line-height: 1.63; letter-spacing: 0.86px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Có lẽ thế gian này có vô vàn điều tươi đẹp,&nbsp;<div>Nhưng trong lòng em, đẹp nhất vẫn chỉ có anh</div></div></div></div></div><div class="text-box-component " data-node-id="kwKijrnR8P" style="position: absolute; top: 4210.09px; left: 16.5019px; width: 125px; height: auto; z-index: 0; transform: rotate(90deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="kwKijrnR8P-slide-right-1.3-0-ease-out-false" data-node-id="kwKijrnR8P" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 22px; text-align: center; font-weight: 500; font-style: normal; color: rgb(190, 161, 46); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">MY LOVE</div></div></div></div><div data-node-id="d5LMAIvghz" style="position: absolute; top: 4158.68px; left: 98.8283px; width: 367.842px; height: 490.973px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="d5LMAIvghz-slide-up-1.3-0.2-ease-out-false" data-node-id="d5LMAIvghz" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8299.jpg&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="6F5zcNKgaV" style="position: absolute; top: 4366.7px; left: -4.9863px; width: 168px; height: auto; z-index: 0; transform: rotate(90deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="6F5zcNKgaV-slide-right-1.3-0-ease-out-false" data-node-id="6F5zcNKgaV" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 22px; text-align: center; font-weight: 500; font-style: normal; color: rgb(190, 161, 46); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">FOREVER</div></div></div></div><div data-node-id="9wTxaEY3wS" style="position: absolute; top: 4448.62px; left: 11.0019px; width: 325.2px; height: 460.862px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="9wTxaEY3wS-slide-up-1.3-0.2-ease-out-false" data-node-id="9wTxaEY3wS" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8376.jpg&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="r6Qs5pmho0" style="position: absolute; top: 4802.35px; left: 218px; width: 246.5px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="r6Qs5pmho0-slide-up-1.3-0-ease-out-false" data-node-id="r6Qs5pmho0" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: flex-end; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 16px; text-align: right; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Mong gió xuân dịu dàng với em hơn,&nbsp;<div>Xua tan muộn phiền,&nbsp;</div><div>Để mọi thứ chỉ còn lại dịu êm.</div></div></div></div></div><div data-node-id="OoQnofRl6O" style="position: absolute; top: 4711px; left: 265px; width: 200px; height: 43.0528px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="OoQnofRl6O-slide-left-1.3-0.2-ease-out-false" data-node-id="OoQnofRl6O" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/9fedc644-e471-4afb-8248-43d0b92bdb5c.png&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="8258owyAi0" style="position: absolute; top: 5174.05px; left: 156.5px; width: 166px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="8258owyAi0-slide-up-1.3-0-ease-out-false" data-node-id="8258owyAi0" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">love</div></div></div></div><div data-node-id="XIcYhA0pIw" style="position: absolute; top: 4909.27px; left: 0px; width: 499.9px; height: 261px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="XIcYhA0pIw-slide-up-1.3-0.2-ease-out-false" data-node-id="XIcYhA0pIw" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8656.jpg&quot;); background-position: 50% 20%;"></div></div></div></div></div><div class="text-box-component " data-node-id="QjMDZnlcba" style="position: absolute; top: 5173.4px; left: 1.85px; width: 132.1px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="QjMDZnlcba-slide-right-1.3-0-ease-out-false" data-node-id="QjMDZnlcba" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Fall in</div></div></div></div><div data-node-id="GRSwXBjsbE" style="position: absolute; top: 5202.66px; left: 0px; width: 501px; height: 261.575px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="GRSwXBjsbE-slide-up-1.3-0.2-ease-out-false" data-node-id="GRSwXBjsbE" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/8259.jpg&quot;); background-position: 50% 20%;"></div></div></div></div></div><div class="text-box-component " data-node-id="31AgkNYPmA" style="position: absolute; top: 5173.35px; left: 341.1px; width: 155.7px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="31AgkNYPmA-slide-left-1.3-0-ease-out-false" data-node-id="31AgkNYPmA" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: ShowcaseSans; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Wedding</div></div></div></div><div data-node-id="Shsj0PYmFZ" style="position: absolute; top: 5601.33px; left: 103.8px; width: 292.4px; height: 39.351px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="Shsj0PYmFZ-slide-up-1.3-0.2-ease-out-false" data-node-id="Shsj0PYmFZ" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/d79f07a6-85e6-447b-af27-2d815974fbda.png&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="GvCpyUbOM6" style="position: absolute; top: 5701.74px; left: 62px; width: 374.8px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="GvCpyUbOM6-slide-up-1.3-0-ease-out-false" data-node-id="GvCpyUbOM6" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Quicksand; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Đi một vòng lớn rồi vẫn gặp anh,&nbsp;<div>Từ đó, thế gian bỗng hóa dịu dàng.</div></div></div></div></div><div data-node-id="svSZKOd1zv" style="position: absolute; top: 5817.96px; left: 32.3141px; width: 435.4px; height: 697.113px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="svSZKOd1zv-slide-up-1.3-0.2-ease-out-false" data-node-id="svSZKOd1zv" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/39aff564-c62b-4085-ac23-5d6738524191.png&quot;);"></div></div></div></div></div><div data-node-id="83ILEHjtI7" style="position: absolute; top: 5526.01px; left: 236px; width: 27px; height: 27px; z-index: 0; cursor: default; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="83ILEHjtI7-slide-up-1.3-0.2-ease-out-false" data-node-id="83ILEHjtI7" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div id="svg-83ILEHjtI7" class="svg-wrap" style="width: 100%; height: 100%; overflow: hidden; border-radius: 0px; padding: 0px; box-shadow: none;"><style>#svg-83ILEHjtI7 svg path{fill:#baa58a;}</style><div class="svg-wrap__inner"><!--?xml version="1.0" encoding="utf-8"?-->
+<!-- Generator: Adobe Illustrator 19.2.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg preserveAspectRatio="none" width="100%" height="100%" version="1.2" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve">
+<path id="XMLID_13374_" fill="#999999" d="M70.7,71.3c-10.6,7.5-19.6,17.9-20.7,22.2c-1.3-4.3-9.4-14.5-20.8-22
+	C17.5,63.8-0.1,56.6,0,37.4c0.2-35,37-42,50-11.9C62.3-3.4,99.8,2.1,100,37.2C100.1,56.4,82.3,63.1,70.7,71.3L70.7,71.3z"></path>
+</svg>
+</div></div></div></div></div></div><div data-node-id="DIA4WaYKRV" style="position: absolute; top: 5849.07px; left: 58.3px; width: 384.1px; height: 547.577px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="DIA4WaYKRV-slide-up-1.3-0.2-ease-out-false" data-node-id="DIA4WaYKRV" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/7673.jpg&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="Shzgv6Aq0w" style="position: absolute; top: 6423.98px; left: 89px; width: 323px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="Shzgv6Aq0w-slide-up-1.3-0-ease-out-false" data-node-id="Shzgv6Aq0w" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 26px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: &quot;Madam Ghea&quot;; line-height: 1.52; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Thứ Bảy, 09/01/2027<div>Âm lịch 02/12 | 14:30</div></div></div></div></div><div class="text-box-component " data-node-id="Ojepte4738" style="position: absolute; top: 6569.41px; left: 45.95px; width: 408.9px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="Ojepte4738-slide-up-1.3-0-ease-out-false" data-node-id="Ojepte4738" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Hạnh phúc lớn nhất chính là được nắm tay anh,&nbsp;<div>Cùng nhau đi hết cuộc đời lãng mạn này</div></div></div></div></div><div data-node-id="DNfIMgdrnr" style="position: absolute; top: 6138.42px; left: 102.38px; width: 297.4px; height: 243.868px; z-index: 0; transform: rotate(0deg);"><div data-transition-key="DNfIMgdrnr-slide-up-1.3-0.3-ease-out-false" data-node-id="DNfIMgdrnr" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.3s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; padding: 0px; border-radius: 0px; background-color: transparent; opacity: 1;"><div class="calendar componentBOX" style="width: 100%; height: 100%; color: rgb(255, 255, 255); font-size: 14px; font-family: Arial;"><div class="template-three"><div class="empty"><div></div></div><div class="empty"><div></div></div><div class="empty"><div></div></div><div class="empty"><div></div></div><div class="calendar-day"><span class="calendar-day-number">1</span></div><div class="calendar-day"><span class="calendar-day-number">2</span></div><div class="calendar-day"><span class="calendar-day-number">3</span></div><div class="calendar-day"><span class="calendar-day-number">4</span></div><div class="calendar-day"><span class="calendar-day-number">5</span></div><div class="calendar-day"><span class="calendar-day-number">6</span></div><div class="calendar-day"><span class="calendar-day-number">7</span></div><div class="calendar-day"><span class="calendar-day-number">8</span></div><div class="calendar-day calendar-day--selected"><div class="calendar-day-mark"><span class="calendar-day-number" style="color: rgb(243, 150, 161);">9</span><svg class="calendar-day-heart" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="rgb(243, 150, 161)" stroke-width="1.2" stroke-linejoin="round" preserveAspectRatio="xMidYMid meet"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg></div></div><div class="calendar-day"><span class="calendar-day-number">10</span></div><div class="calendar-day"><span class="calendar-day-number">11</span></div><div class="calendar-day"><span class="calendar-day-number">12</span></div><div class="calendar-day"><span class="calendar-day-number">13</span></div><div class="calendar-day"><span class="calendar-day-number">14</span></div><div class="calendar-day"><span class="calendar-day-number">15</span></div><div class="calendar-day"><span class="calendar-day-number">16</span></div><div class="calendar-day"><span class="calendar-day-number">17</span></div><div class="calendar-day"><span class="calendar-day-number">18</span></div><div class="calendar-day"><span class="calendar-day-number">19</span></div><div class="calendar-day"><span class="calendar-day-number">20</span></div><div class="calendar-day"><span class="calendar-day-number">21</span></div><div class="calendar-day"><span class="calendar-day-number">22</span></div><div class="calendar-day"><span class="calendar-day-number">23</span></div><div class="calendar-day"><span class="calendar-day-number">24</span></div><div class="calendar-day"><span class="calendar-day-number">25</span></div><div class="calendar-day"><span class="calendar-day-number">26</span></div><div class="calendar-day"><span class="calendar-day-number">27</span></div><div class="calendar-day"><span class="calendar-day-number">28</span></div><div class="calendar-day"><span class="calendar-day-number">29</span></div><div class="calendar-day"><span class="calendar-day-number">30</span></div><div class="calendar-day"><span class="calendar-day-number">31</span></div></div></div></div></div></div><div data-node-id="S22rLxL4ql" style="position: absolute; top: 6670.61px; left: -0.889px; width: 500.7px; height: 845.509px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="S22rLxL4ql-slide-up-1.3-0.2-ease-out-false" data-node-id="S22rLxL4ql" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: url(&quot;./assets/images/017_qnyb431guuf.png&quot;); -webkit-mask-box-image-slice: 0 fill; mask-image: url(&quot;./assets/images/017_qnyb431guuf.png&quot;); mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/7130.jpg&quot;);"></div></div></div></div></div><div class="text-box-component " data-node-id="p6fDK1kCEZ" style="position: absolute; top: 6684.1px; left: 1.8px; width: 140.3px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="p6fDK1kCEZ-slide-right-1.3-0-ease-out-false" data-node-id="p6fDK1kCEZ" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: &quot;Belinda Avenue&quot;; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">SWEET</div></div></div></div><div class="text-box-component " data-node-id="AQH9Xp_9iF" style="position: absolute; top: 6684.1px; left: 156.55px; width: 194.5px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="AQH9Xp_9iF-slide-up-1.3-0-ease-out-false" data-node-id="AQH9Xp_9iF" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: &quot;Belinda Avenue&quot;; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">WEDDING</div></div></div></div><div class="text-box-component " data-node-id="Jbo6px2iMv" style="position: absolute; top: 6684.1px; left: 334px; width: 165.3px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="Jbo6px2iMv-slide-left-1.3-0-ease-out-false" data-node-id="Jbo6px2iMv" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 18px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: &quot;Belinda Avenue&quot;; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">INVITATION</div></div></div></div><div class="text-box-component " data-node-id="0oXL6Tdll-" style="position: absolute; top: 7455.87px; left: 10.1px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="0oXL6Tdll--slide-up-1.3-0-ease-out-false" data-node-id="0oXL6Tdll-" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 16px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">"Hết lần này đến lần khác, đem chuyện tình riêng khoe với thế gian,&nbsp;<div>Chỉ vì mỗi lần nhìn em, anh lại thấy đó là điều đáng tự hào nhất."</div></div></div></div></div><div data-node-id="GkJ4lxbb9r" style="position: absolute; top: 7583.64px; left: 235.3px; width: 27px; height: 27px; z-index: 0; cursor: default; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="GkJ4lxbb9r-slide-up-1.3-0.2-ease-out-false" data-node-id="GkJ4lxbb9r" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div id="svg-GkJ4lxbb9r" class="svg-wrap" style="width: 100%; height: 100%; overflow: hidden; border-radius: 0px; padding: 0px; box-shadow: none;"><style>#svg-GkJ4lxbb9r svg path{fill:#baa58a;}</style><div class="svg-wrap__inner"><!--?xml version="1.0" encoding="utf-8"?-->
+<!-- Generator: Adobe Illustrator 19.2.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg preserveAspectRatio="none" width="100%" height="100%" version="1.2" baseProfile="tiny" id="图层_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 100 100" xml:space="preserve">
+<path id="XMLID_13374_" fill="#999999" d="M70.7,71.3c-10.6,7.5-19.6,17.9-20.7,22.2c-1.3-4.3-9.4-14.5-20.8-22
+	C17.5,63.8-0.1,56.6,0,37.4c0.2-35,37-42,50-11.9C62.3-3.4,99.8,2.1,100,37.2C100.1,56.4,82.3,63.1,70.7,71.3L70.7,71.3z"></path>
+</svg>
+</div></div></div></div></div></div><div class="text-box-component " data-node-id="UEIG04DUDa" style="position: absolute; top: 7756.72px; left: 107.9px; width: 280.2px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="UEIG04DUDa-slide-up-1.3-0-ease-out-false" data-node-id="UEIG04DUDa" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 20px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Hộp quà cưới</div></div></div></div><div data-node-id="UXbf4wWSUL" style="position: absolute; top: 8502.4px; left: 149.1px; width: 200px; height: 62.6794px; z-index: 0; transform: rotate(0deg) scale(1, 1); cursor: default;"><div data-transition-key="UXbf4wWSUL-slide-up-1.3-0.2-ease-out-false" data-node-id="UXbf4wWSUL" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; padding: 0px; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1; box-shadow: none; border-radius: 0px; overflow: hidden;"><div class="photo-component" style="-webkit-mask-box-image-source: none; -webkit-mask-box-image-slice: 0 fill; mask-image: none; mask-size: 100% 100%; mask-repeat: no-repeat;"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/219b39fa-fc08-4234-b4bb-114cc4a795d0.png&quot;);"></div></div></div></div></div><div data-node-id="uQobnFV6Tv" style="position: absolute; top: 8330.89px; left: 205.15px; width: 91.7px; height: 121.304px; z-index: 0; cursor: default; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="uQobnFV6Tv-slide-up-1.3-0.2-ease-out-false" data-node-id="uQobnFV6Tv" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/h4py3okq2aoga2u5n94fcq.png&quot;); border-radius: 0px; padding: 0px; box-shadow: none;"></div></div></div></div></div><div class="canvas-qr-box-component" data-action="gift" title="Mở hộp quà cưới" data-canvas-live-target="qr-box" data-node-id="NzxigWsMXR" style="position: absolute; top: 7633.78px; left: 201px; width: 100px; height: 100px; z-index: 0; cursor: pointer; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="NzxigWsMXR-slide-up-1.3-0.3-ease-out-false" data-node-id="NzxigWsMXR" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.3s;--fx-ease:ease-out;"><div class="canvas-qr-box-component__inner" style="opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; animation-name: canvas-animation-wobble; animation-duration: 2s; animation-delay: 0s; animation-iteration-count: infinite; animation-timing-function: ease-in-out;"><div class="canvas-qr-box-component__image" style="background-image: url(&quot;./assets/images/bc7ro23uqhun7ge954163l.png&quot;);"></div></div></div></div><div data-node-id="jHNKbtDtTs" style="position: absolute; top: 152.225px; left: -25.311px; width: 103px; height: 168px; z-index: 0; cursor: default; transform: rotate(45deg) scale(1, 1);"><div data-transition-key="jHNKbtDtTs-slide-right-1.3-0.2-ease-out-false" data-node-id="jHNKbtDtTs" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/gm7mq3ru5s7k4o1dt5ymhp.png&quot;); border-radius: 0px; padding: 0px; box-shadow: none;"></div></div></div></div></div><div data-node-id="IKV_5eV5cU" style="position: absolute; top: 548.911px; left: 419.411px; width: 136.505px; height: 130.818px; z-index: 0; cursor: default; transform: rotate(321.017deg) scale(1, 1);"><div data-transition-key="IKV_5eV5cU-slide-left-1.3-0.2-ease-out-false" data-node-id="IKV_5eV5cU" class="fx-wrap" data-fx="slide-left" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/unri8axa4zmlj5408kc4ko.png&quot;); border-radius: 0px; padding: 0px; box-shadow: none;"></div></div></div></div></div><div data-node-id="jYeSlbfrAb" style="position: absolute; top: 110px; left: -49.6px; width: 103px; height: 168px; z-index: 0; cursor: default; transform: rotate(8.91432deg) scale(1, 1);"><div data-transition-key="jYeSlbfrAb-slide-right-1.3-0.2-ease-out-false" data-node-id="jYeSlbfrAb" class="fx-wrap" data-fx="slide-right" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/gm7mq3ru5s7k4o1dt5ymhp.png&quot;); border-radius: 0px; padding: 0px; box-shadow: none;"></div></div></div></div></div><div class="text-box-component " data-node-id="DlZvF0QJ6C" style="position: absolute; top: 75.822px; left: 12.5px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="DlZvF0QJ6C-slide-up-1.3-0-ease-out-false" data-node-id="DlZvF0QJ6C" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 68px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: &quot;Katty Diona&quot;; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Wedding Invitation</div></div></div></div><div class="text-box-component" data-node-id="t3SChtiRYp" style="position: absolute; top: 614.282px; left: 8.95px; width: 478.7px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default;"><div data-transition-key="t3SChtiRYp-slide-up-1.3-0-ease-out-false" data-node-id="t3SChtiRYp" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px; display: flex; align-items: center; justify-content: center; box-sizing: border-box;"><div style="width: 100%; min-width: 20px; color: rgb(186, 165, 138); font-size: 32px; font-weight: 500; font-style: normal; font-family: Aquarelle; text-align: center; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; pointer-events: none; overflow: hidden; word-break: break-word; white-space: pre-line;" id="guestNameText">Quý khách</div></div></div></div><div class="text-box-component " data-node-id="MottbHWQBx" style="position: absolute; top: 552.327px; left: 73.85px; width: 351px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="MottbHWQBx-slide-up-1.3-0-ease-out-false" data-node-id="MottbHWQBx" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 23px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">TRÂN TRỌNG KÍNH MỜI</div></div></div></div><div data-node-id="hONF6aOJQY" style="position: absolute; top: 7834.68px; left: 103.8px; width: 300px; height: 411px; z-index: 0; overflow: visible; transform: rotate(0deg); box-sizing: border-box;"><div data-transition-key="hONF6aOJQY-slide-up-1.3-0.3-ease-out-false" data-node-id="hONF6aOJQY" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.3s;--fx-ease:ease-out;"><div class="plugin-rsvp-view"><div class="plugin-rsvp-head"><span class="plugin-rsvp-eng">R.S.V.P.</span><h3 class="plugin-rsvp-title">Xác nhận tham dự</h3></div><p class="plugin-rsvp-description">Vui lòng xác nhận tham dự để chúng mình chuẩn bị lễ cưới được thuận lợi và trọn vẹn nhất.</p><button type="button" class="plugin-rsvp-button" data-open-rsvp="1" tabindex="0" style="background-color: rgb(186, 165, 138); color: rgb(255, 255, 255); padding: 10px 18px; border-radius: 999px; pointer-events: auto;"><svg class="plugin-rsvp-button-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M20.7064 2.33496C22.3837 2.3344 23.6313 3.88575 23.271 5.52393L21.4971 13.5886C21.3733 14.151 21.1057 14.6511 20.7389 15.0549L20.7394 15.0555L20.7571 15.1432L22.0269 23.65L22.036 23.7394C22.0567 24.1823 21.7388 24.5777 21.2909 24.6446C20.8428 24.7115 20.4234 24.4261 20.3139 23.9963L20.2962 23.9086L19.1182 16.0165C18.8751 16.0753 18.6224 16.1077 18.3634 16.1077H16.9785L16.009 24.8896C15.9557 25.3697 15.523 25.7162 15.0428 25.6632C14.5626 25.61 14.2162 25.1772 14.2692 24.697L15.2183 16.1077H8.43302L6.90861 24.942C6.82638 25.4181 6.37356 25.7378 5.89746 25.6558C5.42137 25.5736 5.10169 25.1207 5.18368 24.6446L6.65739 16.1077H5.74536C5.26222 16.1077 4.87054 15.7158 4.87036 15.2327C4.87036 14.7494 5.26211 14.3577 5.74536 14.3577H9.33993L11.4312 4.85628C11.7548 3.38567 13.0574 2.33777 14.5632 2.33724L20.7064 2.33496ZM14.5637 4.08724C13.8793 4.0875 13.2872 4.56381 13.1401 5.23226L11.1321 14.3577H18.3634C19.048 14.3577 19.6409 13.8812 19.7881 13.2126L21.562 5.14795C21.682 4.60193 21.266 4.08477 20.707 4.08496L14.5637 4.08724Z" fill="currentColor"></path></svg><span>Gửi xác nhận</span></button></div></div></div><div class="text-box-component " data-node-id="W0gKt_GlzP" style="position: absolute; top: 705.086px; left: 9.1px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="W0gKt_GlzP-slide-up-1.3-0-ease-out-false" data-node-id="W0gKt_GlzP" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 23px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: 1.33; letter-spacing: 0px; text-transform: uppercase; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">ĐẾN DỰ LỄ THÀNH HÔN&nbsp;<div>CÙNG GIA ĐÌNH CHÚNG TÔI VÀO LÚC</div></div></div></div></div><div class="text-box-component " data-node-id="THl0xT6-Qp" style="position: absolute; top: 780.144px; left: 9.1px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="THl0xT6-Qp-slide-up-1.3-0-ease-out-false" data-node-id="THl0xT6-Qp" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 42px; text-align: center; font-weight: 500; font-style: normal; color: rgb(186, 165, 138); font-family: Signora; line-height: 1.59; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">14 GIỜ 30 | THỨ BẢY | 09.01.2027</div></div></div></div><div class="text-box-component " data-node-id="fohGLycAR0" style="position: absolute; top: 851.71px; left: 10px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="fohGLycAR0-slide-up-1.3-0-ease-out-false" data-node-id="fohGLycAR0" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 20px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Signora; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">(Nhằm ngày 02 tháng 12 năm Bính Ngọ)</div></div></div></div><div class="text-box-component " data-node-id="_ZIuLky9w2" style="position: absolute; top: 931.195px; left: 8px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="_ZIuLky9w2-slide-up-1.3-0-ease-out-false" data-node-id="_ZIuLky9w2" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 23px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: 1.33; letter-spacing: 0px; text-transform: uppercase; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">HÔN LỄ ĐƯỢC CỬ HÀNH TẠI</div></div></div></div><div class="text-box-component " data-node-id="T4qkBV4KAh" style="position: absolute; top: 975.962px; left: 11px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="T4qkBV4KAh-slide-up-1.3-0-ease-out-false" data-node-id="T4qkBV4KAh" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 42px; text-align: center; font-weight: 500; font-style: normal; color: rgb(186, 165, 138); font-family: Signora; line-height: 1.22; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">TƯ GIA NHÀ TRAI</div></div></div></div><div class="text-box-component " data-node-id="cJzuUYg2KP" style="position: absolute; top: 1033.1px; left: 10px; width: 480px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="cJzuUYg2KP-slide-up-1.3-0-ease-out-false" data-node-id="cJzuUYg2KP" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 20px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Signora; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Số 1 - Ngõ 54 Đường Đắc Sở 1 - Thôn Đắc Sở 1, Xã Dương Hòa, Thành phố Hà Nội</div></div></div></div><div data-action="map" title="Xem đường đi trên Google Maps" class="text-box-component " data-node-id="RYMiya0E69" style="position: absolute; top: 1075.64px; left: 141.8px; width: 217.4px; height: auto; z-index: 0; transform: rotate(0deg); cursor: pointer; --text-box-border-size: 0px;"><div data-transition-key="RYMiya0E69-slide-up-1.3-0-ease-out-false" data-node-id="RYMiya0E69" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: rgb(148, 116, 92); padding: 0px; border-radius: 23px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 19px; text-align: center; font-weight: 500; font-style: normal; color: rgb(255, 255, 255); font-family: Arial; line-height: 1.69; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;">Xem đường đi</div></div></div></div><div data-node-id="pr7g5xbMas" style="position: absolute; top: 875.666px; left: 156.7px; width: 188.7px; height: 50.6032px; z-index: 0; cursor: default; transform: rotate(0deg) scale(1, 1);"><div data-transition-key="pr7g5xbMas-slide-up-1.3-0.2-ease-out-false" data-node-id="pr7g5xbMas" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0.2s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background-color: transparent; text-shadow: rgba(0, 0, 0, 0) 0px 0px 2px; opacity: 1;"><div class="material-component"><div class="photo-bg-wrap" style="background-image: url(&quot;./assets/images/16cvdln0hsto193fhow8kr.svg&quot;); border-radius: 0px; padding: 0px; box-shadow: none;"></div></div></div></div></div><div class="text-box-component " data-node-id="uNAvnXCWU6" style="position: absolute; top: 245.407px; left: 100.05px; width: 301px; height: auto; z-index: 0; transform: rotate(0deg); cursor: default; --text-box-border-size: 0px;"><div data-transition-key="uNAvnXCWU6-slide-up-1.3-0-ease-out-false" data-node-id="uNAvnXCWU6" class="fx-wrap" data-fx="slide-up" style="--fx-dur:1.3s;--fx-delay:0s;--fx-ease:ease-out;"><div style="position: relative; width: 100%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; opacity: 1; background-color: transparent; padding: 0px; border-radius: 0px;"><div disabled="" contenteditable="false" style="width: 100%; min-width: 20px; font-size: 23px; text-align: center; font-weight: 500; font-style: normal; color: rgb(0, 0, 0); font-family: Mallong; line-height: normal; letter-spacing: 0px; text-transform: none; text-decoration: none; outline: none; word-break: break-word; pointer-events: none;"><span id="envelopeHintText">Chạm để mở thiệp</span></div></div></div></div><div data-node-id="TOCdk090aQ" class="jsx-2944f9e79f92b546 animated-envelope-component" style="position: absolute; top: 307.585px; left: 79.4186px; width: 348.837px; height: 232.558px; z-index: 1; cursor: pointer; transform: rotate(0deg);"><div data-transition-key="TOCdk090aQ-fade-in-1.6-0-ease-out-false" data-node-id="TOCdk090aQ" class="fx-wrap" data-fx="fade-in" style="--fx-dur:1.6s;--fx-delay:0s;--fx-ease:ease-out;"><div class="jsx-2944f9e79f92b546 animated-envelope-motion" style="position: relative; width: 100%; height: 100%; animation-name: canvas-animation-float; animation-duration: 3s; animation-delay: 0s; animation-iteration-count: infinite; animation-timing-function: ease-in-out;"><div class="jsx-2625315402 envelope-shadow"></div><div class="jsx-2625315402 envelope-container close"><div class="jsx-2625315402 front flap"></div><div class="jsx-2625315402 front pocket"></div><div class="jsx-2625315402 envelope-texture envelope-texture-body"></div><div class="jsx-2625315402 envelope-texture envelope-texture-pocket"></div><div class="jsx-2625315402 envelope-texture envelope-texture-flap"></div><div class="jsx-2625315402 wax-seal" style="background-image: url(&quot;./assets/images/wax-seal.webp&quot;);"></div><div class="jsx-2625315402 letter"><img alt="Letter" class="jsx-2625315402 letter-image" src="./assets/images/8259.jpg"></div><div class="jsx-2625315402 hearts"><div class="jsx-2625315402 heart a1"></div><div class="jsx-2625315402 heart a2"></div><div class="jsx-2625315402 heart a3"></div></div></div></div></div></div></div></div>
+      </div>
+
+      <div id="guestbook-live-comments" aria-live="polite"></div>
+
+      <div class="card-live-message-toolbar">
+        <div class="card-live-message-toolbar__left">
+          <button type="button" class="card-live-message-toolbar__message-btn" id="openGuestbookBtn">
+            <span class="card-live-message-toolbar__message-label">Gửi lời chúc tới cô dâu chú rể...</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="card-live-message-toolbar__right">
+          <button type="button" class="card-live-message-toolbar__tool-btn" data-action="map" aria-label="Xem bản đồ" title="Xem đường đi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </button>
+          <button type="button" class="card-live-message-toolbar__tool-btn card-live-message-toolbar__tool-btn--gift" data-action="gift" aria-label="Hộp quà cưới" title="Hộp quà yêu thương">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 12 20 22 4 22 4 12"></polyline>
+              <rect x="2" y="7" width="20" height="5"></rect>
+              <line x1="12" y1="22" x2="12" y2="7"></line>
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="canvas-public-view-chrome">
+        <button type="button" class="canvas-toolbar-toggle-button" id="toolbarToggleBtn" aria-label="Ẩn/hiện thanh công cụ">
+          <span class="canvas-toolbar-toggle-pill"></span>
+          <img class="canvas-toolbar-toggle-thumbnail" src="./assets/images/8259.jpg" alt="Vũ Minh &amp; Đỗ Nhài">
+          <span class="canvas-toolbar-toggle-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgmAudio" loop preload="auto" src="./assets/audio/bgm.mp3"></audio>
+
+  <div class="modal-backdrop" id="rsvpModal" hidden role="dialog" aria-modal="true" aria-labelledby="rsvpModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-spacer"></span>
+        <h3 class="modal-title" id="rsvpModalTitle">Xác nhận tham dự</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Đóng">&times;</button>
+      </div>
+      <form id="rsvpForm" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="rsvpName">Tên của bạn <span class="req">*</span></label>
+          <input class="form-input" id="rsvpName" name="name" type="text" required placeholder="Nhập họ tên của bạn...">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="rsvpTel">Số điện thoại</label>
+          <input class="form-input" id="rsvpTel" name="tel" type="tel" placeholder="VD: 0912 345 678">
+        </div>
+        <div class="form-field">
+          <label class="form-label">Bạn sẽ đến chung vui chứ?</label>
+          <div class="choice-grid" data-choice-group="attend">
+            <button type="button" class="choice-btn is-active" data-value="yes">Chắc chắn tham dự</button>
+            <button type="button" class="choice-btn" data-value="no">Rất tiếc bận rồi</button>
+          </div>
+        </div>
+        <div class="form-field" id="rsvpPeopleField">
+          <label class="form-label" for="rsvpPeople">Số lượng người tham dự</label>
+          <select class="form-select" id="rsvpPeople" name="people">
+            <option value="1">1 người</option>
+            <option value="2" selected>2 người</option>
+            <option value="3">3 người</option>
+            <option value="4">4 người</option>
+            <option value="5+">Từ 5 người trở lên</option>
+          </select>
+        </div>
+        <button type="submit" class="primary-btn">Gửi xác nhận</button>
+        <p class="form-status" id="rsvpStatus" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="guestbookModal" hidden role="dialog" aria-modal="true" aria-labelledby="guestbookModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-spacer"></span>
+        <h3 class="modal-title" id="guestbookModalTitle">Sổ lưu bút &amp; Lời chúc</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Đóng">&times;</button>
+      </div>
+      <form id="guestbookForm" novalidate>
+        <div class="form-field">
+          <label class="form-label" for="gbName">Tên của bạn <span class="req">*</span></label>
+          <input class="form-input" id="gbName" name="name" type="text" required placeholder="Nhập tên của bạn...">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="gbMessage">Lời chúc <span class="req">*</span></label>
+          <textarea class="form-textarea" id="gbMessage" name="message" required placeholder="Gửi lời chúc hạnh phúc tới Vũ Minh &amp; Đỗ Nhài..."></textarea>
+        </div>
+        <button type="submit" class="primary-btn">Gửi lời chúc</button>
+        <p class="form-status" id="gbStatus" hidden></p>
+      </form>
+      <ul class="wish-list" id="wishList"></ul>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="giftModal" hidden role="dialog" aria-modal="true" aria-labelledby="giftModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span class="modal-spacer"></span>
+        <h3 class="modal-title" id="giftModalTitle">Hộp quà yêu thương</h3>
+        <button type="button" class="modal-close" data-close-modal aria-label="Đóng">&times;</button>
+      </div>
+      <div class="gift-tabs" id="giftTabs"></div>
+      <div class="gift-card-box">
+        <img id="giftQrImg" alt="Mã QR mừng cưới" style="display:block;width:220px;max-width:80%;margin:0 auto 12px;border-radius:12px;">
+        <div class="gift-bank-name" id="giftBank"></div>
+        <div class="gift-owner-name" id="giftName"></div>
+        <div class="gift-acc-num" id="giftNumber"></div>
+        <p class="gift-note">Cảm ơn bạn đã gửi gắm tình cảm và lời chúc phúc tốt đẹp đến gia đình nhỏ của chúng mình!</p>
+      </div>
+      <button type="button" class="primary-btn" id="copyBankBtn">Copy số tài khoản</button>
+    </div>
+  </div>
+
+  <div class="ncd-toast" id="toastEl" role="status" aria-live="polite"></div>
+
+  <script>
+    window.__INVITATION_CONFIG__ = {
+      title: "Thiệp cưới Vũ Minh & Đỗ Nhài",
+      canvasWidth: 500,
+      canvasHeight: 8574,
+      phoneMaxWidth: 430,
+      eventDate: "2027-01-09T14:30:00+07:00",
+      mapUrl: "https://maps.app.goo.gl/hg47arJQdskTLsoN8?g_st=iz",
+      sheetId: "khach_60",
+      bgm: {
+        enabled: true,
+        isAutoPlay: true
+      },
+      giftBox: {
+        title: "Hộp quà yêu thương",
+        accounts: [
+          { id: "groom", displayName: "Chú rể", bank: "Techcombank", name: "VU TRONG MINH", accountNumber: "19033535441010", qr: "./assets/images/qr-groom.png" },
+          { id: "bride", displayName: "Cô dâu", bank: "Techcombank", name: "DO THI NHAI", accountNumber: "19032764636023", qr: "./assets/images/qr-bride.png" }
+        ]
+      },
+      guestbook: {
+        seedEntries: [
+          { name: "Bạn thân", message: "Chúc Vũ Minh & Đỗ Nhài trăm năm hạnh phúc, mãi bên nhau nhé!", createdAtIso: "2026-12-23T09:30:00.000Z" },
+          { name: "Gia đình", message: "Thiệp đẹp quá! Hẹn gặp hai bạn ngày 09.01 nhé!", createdAtIso: "2026-12-23T09:35:00.000Z" }
+        ]
+      }
+    };
+
+    (function () {
+      var CFG = window.__INVITATION_CONFIG__;
+      var doc = document;
+
+      /* 1. Responsive Canvas Scaling (500px layout -> 430px desktop / 100vw mobile) */
+      var scaleOuter = doc.getElementById('canvas-scale-outer');
+      var rootCanvas = doc.getElementById('root-page-container');
+      function updateCanvasScale() {
+        var targetW = scaleOuter.clientWidth || Math.min(window.innerWidth, CFG.phoneMaxWidth);
+        var scale = targetW / CFG.canvasWidth;
+        rootCanvas.style.transform = 'scale(' + scale + ')';
+        scaleOuter.style.height = Math.ceil(CFG.canvasHeight * scale) + 'px';
+      }
+      updateCanvasScale();
+      window.addEventListener('resize', updateCanvasScale);
+
+      /* 2. Toast Helper */
+      var toastEl = doc.getElementById('toastEl');
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('is-show'); }, 2400);
+      }
+
+      /* 3. Background Music */
+      var audio = doc.getElementById('bgmAudio');
+      var bgmBtn = doc.getElementById('bgmToggleBtn');
+      var userMuted = false;
+
+      function setMusicUi(playing) {
+        bgmBtn.classList.toggle('is-paused', !playing);
+        bgmBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      }
+      function tryPlayMusic() {
+        if (!audio || userMuted || !CFG.bgm.enabled) return;
+        audio.volume = 0.55;
+        var p = audio.play();
+        if (p && typeof p.then === 'function') {
+          p.then(function () { setMusicUi(true); }, function () { setMusicUi(false); });
+        } else {
+          setMusicUi(!audio.paused);
+        }
+      }
+      bgmBtn.addEventListener('click', function () {
+        if (audio.paused) {
+          userMuted = false;
+          tryPlayMusic();
+        } else {
+          userMuted = true;
+          audio.pause();
+          setMusicUi(false);
+        }
+      });
+      ['pointerup', 'touchend', 'click', 'keydown'].forEach(function (ev) {
+        doc.addEventListener(ev, function () {
+          if (!userMuted && audio.paused && CFG.bgm.isAutoPlay) {
+            tryPlayMusic();
+          }
+        }, { once: true, passive: true });
+      });
+      var wasPlayingBeforeHide = false;
+      doc.addEventListener('visibilitychange', function () {
+        if (doc.hidden) {
+          wasPlayingBeforeHide = !audio.paused;
+          if (wasPlayingBeforeHide) audio.pause();
+        } else if (wasPlayingBeforeHide && !userMuted) {
+          tryPlayMusic();
+        }
+      });
+
+      /* 4. 3D Wax-Seal Envelope Open/Close Animation */
+      var envNode = doc.querySelector('[data-node-id="TOCdk090aQ"]');
+      var envContainer = envNode ? envNode.querySelector('.envelope-container') : null;
+      var envHint = doc.getElementById('envelopeHintText');
+
+      function toggleEnvelope() {
+        if (!envContainer) return;
+        var isOpening = envContainer.classList.contains('close');
+        envContainer.classList.toggle('close', !isOpening);
+        envContainer.classList.toggle('open', isOpening);
+        if (envHint) {
+          envHint.textContent = isOpening ? 'Chạm để đóng thiệp' : 'Chạm để mở thiệp';
+        }
+        if (isOpening) {
+          tryPlayMusic();
+        }
+      }
+      if (envNode) {
+        envNode.addEventListener('click', toggleEnvelope);
+      }
+      if (envHint && envHint.parentElement) {
+        envHint.parentElement.style.pointerEvents = 'auto';
+        envHint.parentElement.style.cursor = 'pointer';
+        envHint.parentElement.addEventListener('click', toggleEnvelope);
+      }
+
+      /* 5. Scroll Reveal Animations (all 78 elements) */
+      var fxNodes = [].slice.call(doc.querySelectorAll('.fx-wrap[data-fx]'));
+      if (location.hash === '#show-all' || !('IntersectionObserver' in window)) {
+        fxNodes.forEach(function (el) { el.classList.add('is-shown'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('is-shown');
+              io.unobserve(en.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -3% 0px', threshold: 0.02 });
+        fxNodes.forEach(function (el) { io.observe(el); });
+      }
+
+      /* 6. Live Countdown */
+      var cdBox = doc.querySelector('[data-countdown-target]');
+      if (cdBox) {
+        var targetTs = new Date(CFG.eventDate || cdBox.getAttribute('data-countdown-target')).getTime();
+        var elD = cdBox.querySelector('[data-unit="days"]');
+        var elH = cdBox.querySelector('[data-unit="hours"]');
+        var elM = cdBox.querySelector('[data-unit="minutes"]');
+        var elS = cdBox.querySelector('[data-unit="seconds"]');
+        function tickCountdown() {
+          var diff = Math.max(0, targetTs - Date.now());
+          elD.textContent = String(Math.floor(diff / 86400000));
+          elH.textContent = String(Math.floor((diff / 3600000) % 24));
+          elM.textContent = String(Math.floor((diff / 60000) % 60));
+          elS.textContent = String(Math.floor((diff / 1000) % 60));
+        }
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+      }
+
+      /* 7. Map Action */
+      doc.querySelectorAll('[data-action="map"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          window.open(CFG.mapUrl, '_blank', 'noopener,noreferrer');
+        });
+      });
+
+      /* 8. Modals Manager */
+      function openModal(id) {
+        var m = doc.getElementById(id);
+        if (m) m.hidden = false;
+      }
+      function closeAllModals() {
+        doc.querySelectorAll('.modal-backdrop').forEach(function (m) { m.hidden = true; });
+      }
+      doc.querySelectorAll('.modal-backdrop').forEach(function (m) {
+        m.addEventListener('click', function (e) {
+          if (e.target === m) closeAllModals();
+        });
+      });
+      doc.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', closeAllModals);
+      });
+      doc.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      /* 9. Gift Box Modal */
+      var giftTabsEl = doc.getElementById('giftTabs');
+      var giftBank = doc.getElementById('giftBank');
+      var giftName = doc.getElementById('giftName');
+      var giftNumber = doc.getElementById('giftNumber');
+      var copyBankBtn = doc.getElementById('copyBankBtn');
+      var currentGift = null;
+
+      function selectGiftTab(tabId) {
+        var accs = CFG.giftBox.accounts || [];
+        var picked = accs.find(function (a) { return a.id === tabId; }) || accs[0];
+        if (!picked) return;
+        currentGift = picked;
+        giftTabsEl.querySelectorAll('.gift-tab').forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-tab') === picked.id);
+        });
+        giftBank.textContent = picked.bank;
+        giftName.textContent = picked.name;
+        giftNumber.textContent = picked.accountNumber;
+        copyBankBtn.textContent = 'Copy số tài khoản';
+      }
+
+      (CFG.giftBox.accounts || []).forEach(function (acc) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'gift-tab';
+        b.setAttribute('data-tab', acc.id);
+        b.textContent = acc.displayName;
+        b.addEventListener('click', function () { selectGiftTab(acc.id); });
+        giftTabsEl.appendChild(b);
+      });
+
+      doc.querySelectorAll('[data-action="gift"]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          selectGiftTab(el.getAttribute('data-gift-tab') || 'groom');
+          openModal('giftModal');
+        });
+      });
+
+      copyBankBtn.addEventListener('click', function () {
+        if (!currentGift) return;
+        var num = currentGift.accountNumber;
+        function done() {
+          copyBankBtn.textContent = 'Đã copy!';
+          showToast('Đã sao chép số tài khoản ' + num);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(num).then(done, done);
+        } else {
+          done();
+        }
+      });
+
+      /* 10. RSVP Modal */
+      var rsvpState = { attend: 'yes' };
+      var peopleField = doc.getElementById('rsvpPeopleField');
+      doc.querySelectorAll('[data-choice-group="attend"] .choice-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          rsvpState.attend = btn.getAttribute('data-value');
+          doc.querySelectorAll('[data-choice-group="attend"] .choice-btn').forEach(function (b) {
+            b.classList.toggle('is-active', b === btn);
+          });
+          peopleField.style.display = rsvpState.attend === 'yes' ? 'block' : 'none';
+        });
+      });
+
+      doc.querySelectorAll('[data-open-rsvp]').forEach(function (btn) {
+        btn.addEventListener('click', function () { openModal('rsvpModal'); });
+      });
+
+      var rsvpForm = doc.getElementById('rsvpForm');
+      var rsvpStatus = doc.getElementById('rsvpStatus');
+      rsvpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = rsvpForm.elements.name.value.trim();
+        if (!name) {
+          rsvpStatus.hidden = false;
+          rsvpStatus.className = 'form-status is-error';
+          rsvpStatus.textContent = 'Vui lòng nhập tên của bạn nhé.';
+          return;
+        }
+        try {
+          var saved = JSON.parse(localStorage.getItem('ncd_vu-minh-do-nhai_rsvp') || '[]');
+          saved.push({
+            name: name,
+            tel: rsvpForm.elements.tel.value.trim(),
+            attend: rsvpState.attend,
+            people: rsvpForm.elements.people.value,
+            createdAt: new Date().toISOString()
+          });
+          localStorage.setItem('ncd_vu-minh-do-nhai_rsvp', JSON.stringify(saved));
+        } catch (_) {}
+        rsvpStatus.hidden = false;
+        rsvpStatus.className = 'form-status';
+        rsvpStatus.textContent = rsvpState.attend === 'yes'
+          ? 'Cảm ơn ' + name + '! Vũ Minh & Đỗ Nhài rất hân hạnh được đón tiếp anh/chị/bạn.'
+          : 'Cảm ơn ' + name + ' đã phản hồi cho chúng mình nhé!';
+        rsvpForm.reset();
+        showToast('Đã gửi xác nhận tham dự!');
+      });
+
+      /* 11. Guestbook & Floating Live Comments */
+      var STORAGE_WISHES_KEY = 'ncd_vu-minh-do-nhai_wishes';
+      function getWishes() {
+        var local = [];
+        try { local = JSON.parse(localStorage.getItem(STORAGE_WISHES_KEY) || '[]'); } catch (_) {}
+        var seed = (CFG.guestbook && CFG.guestbook.seedEntries) || [];
+        return local.concat(seed);
+      }
+      function escHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+      }
+      function fmtTime(iso) {
+        var d = new Date(iso);
+        if (isNaN(d)) return '';
+        var p = function (n) { return n < 10 ? '0' + n : String(n); };
+        return p(d.getDate()) + '/' + p(d.getMonth() + 1) + '/' + d.getFullYear();
+      }
+      var wishListEl = doc.getElementById('wishList');
+      var liveCommentsEl = doc.getElementById('guestbook-live-comments');
+
+      function renderWishList() {
+        var items = getWishes();
+        wishListEl.innerHTML = items.map(function (w) {
+          return '<li class="wish-item"><div class="wish-item__head"><span class="wish-item__name">' +
+            escHtml(w.name) + '</span><time class="wish-item__time">' + escHtml(fmtTime(w.createdAtIso)) +
+            '</time></div><p class="wish-item__msg">' + escHtml(w.message) + '</p></li>';
+        }).join('');
+      }
+      function renderLiveComment(entry) {
+        if (!entry) return;
+        liveCommentsEl.innerHTML =
+          '<div class="guestbook-live-comment"><strong>' + escHtml(entry.name) + ':</strong>' +
+          escHtml(entry.message) + '</div>';
+      }
+
+      var liveIdx = 0;
+      function rotateLiveComments() {
+        var items = getWishes();
+        if (!items.length) return;
+        renderLiveComment(items[liveIdx % items.length]);
+        liveIdx++;
+      }
+      renderWishList();
+      rotateLiveComments();
+      setInterval(rotateLiveComments, 5500);
+
+      doc.getElementById('openGuestbookBtn').addEventListener('click', function () {
+        renderWishList();
+        openModal('guestbookModal');
+      });
+
+      var gbForm = doc.getElementById('guestbookForm');
+      var gbStatus = doc.getElementById('gbStatus');
+      gbForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = gbForm.elements.name.value.trim();
+        var msg = gbForm.elements.message.value.trim();
+        if (!name || !msg) {
+          gbStatus.hidden = false;
+          gbStatus.className = 'form-status is-error';
+          gbStatus.textContent = 'Vui lòng nhập đầy đủ tên và lời chúc nhé.';
+          return;
+        }
+        var entry = { name: name, message: msg, createdAtIso: new Date().toISOString() };
+        try {
+          var local = JSON.parse(localStorage.getItem(STORAGE_WISHES_KEY) || '[]');
+          local.unshift(entry);
+          localStorage.setItem(STORAGE_WISHES_KEY, JSON.stringify(local));
+        } catch (_) {}
+        gbForm.reset();
+        gbStatus.hidden = false;
+        gbStatus.className = 'form-status';
+        gbStatus.textContent = 'Cảm ơn anh/chị/bạn! Lời chúc đã được gửi tới Vũ Minh & Đỗ Nhài.';
+        renderWishList();
+        renderLiveComment(entry);
+        showToast('Đã gửi lời chúc!');
+      });
+
+      /* 12. Toolbar Collapse Toggle */
+      var viewEl = doc.getElementById('canvasPublicView');
+      doc.getElementById('toolbarToggleBtn').addEventListener('click', function () {
+        viewEl.classList.toggle('hide-toolbar');
+      });
+    })();
+  </script>
+
+  <script src="../../../shared/wedding/wishes-api.js"></script>
+  <script>
+    (function () {
+      var CFG = window.__INVITATION_CONFIG__ || {};
+      /* Tên khách mời ?ten= (giải mã lặp nếu bị mã hoá 2 lần) */
+      try {
+        var raw = new URLSearchParams(location.search).get('ten') || '';
+        var ten = raw;
+        for (var i = 0; i < 3; i++) {
+          var dec = decodeURIComponent(ten.replace(/\+/g, ' '));
+          if (dec === ten) break;
+          ten = dec;
+        }
+        ten = ten.trim();
+        if (ten) {
+          var el = document.getElementById('guestNameText');
+          if (el) el.textContent = ten;
+        }
+      } catch (_) {}
+      /* QR theo tab hộp quà */
+      var qrImg = document.getElementById('giftQrImg');
+      function syncQr() {
+        var accs = (CFG.giftBox && CFG.giftBox.accounts) || [];
+        var active = document.querySelector('.gift-tab.is-active');
+        var picked = accs.find(function (a) { return active && a.id === active.getAttribute('data-tab'); }) || accs[0];
+        if (qrImg && picked && picked.qr) qrImg.src = picked.qr;
+      }
+      document.addEventListener('click', function () { setTimeout(syncQr, 30); });
+      syncQr();
+      /* Gửi RSVP + lời chúc về Sheet trung tâm */
+      function nowStr() {
+        try {
+          var parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Saigon', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date());
+          var m = {}; parts.forEach(function (x) { m[x.type] = x.value; });
+          return m.day + '/' + m.month + '/' + m.year + ' ' + m.hour + ':' + m.minute + ':' + m.second;
+        } catch (_) { return new Date().toISOString(); }
+      }
+      function postSheet(cols) {
+        if (window.sheetsAPI && CFG.sheetId) sheetsAPI.post(CFG.sheetId, cols).catch(function () {});
+      }
+      var rsvpForm = document.getElementById('rsvpForm');
+      if (rsvpForm) document.addEventListener('submit', function (e) { if (e.target !== rsvpForm) return;
+        var name = rsvpForm.elements.name.value.trim();
+        if (!name) return;
+        var activeBtn = document.querySelector('[data-choice-group="attend"] .choice-btn.is-active');
+        var attend = activeBtn && activeBtn.getAttribute('data-value') === 'yes' ? 'Tham dự' : 'Không tham dự';
+        var people = rsvpForm.elements.people ? rsvpForm.elements.people.value : '';
+        var note = attend === 'Tham dự' && people ? ('Số người tham dự: ' + people) : '';
+        postSheet({ A: name, B: rsvpForm.elements.tel.value.trim(), C: attend, D: note, E: nowStr() });
+      }, true);
+      var gbForm = document.getElementById('guestbookForm');
+      if (gbForm) document.addEventListener('submit', function (e) { if (e.target !== gbForm) return;
+        var name = gbForm.elements.name.value.trim();
+        var msg = gbForm.elements.message.value.trim();
+        if (!name || !msg) return;
+        postSheet({ A: name, B: '', C: '', D: msg, E: nowStr() });
+      }, true);
+    })();
+  </script>
+</body>
+</html>
