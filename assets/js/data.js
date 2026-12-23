@@ -4929,10 +4929,10 @@ const PRODUCTS = [
         tags: ['trending', 'confession', 'tỏ tình', 'love', 'playful', 'confetti'],
         price: '',
         images: [
-            './products/Invitation/Other/gen_164_love-confession-playful/shots/open.webp',
+            './products/Invitation/Other/gen_164_love-confession-playful/shots/open.webp?v=2',
         ],
         thumbnail: './products/Invitation/Other/gen_164_love-confession-playful/screen.webp',
-        mobileView: './products/Invitation/Other/gen_164_love-confession-playful/shots/open.webp',
+        mobileView: './products/Invitation/Other/gen_164_love-confession-playful/shots/open.webp?v=2',
         path: './products/Invitation/Other/gen_164_love-confession-playful/',
         demoUrl: './products/Invitation/Other/gen_164_love-confession-playful/code.html',
         variants: [],
