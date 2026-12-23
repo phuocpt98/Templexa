@@ -1614,6 +1614,42 @@ const PRODUCTS = [
         "updatedAt": "2026-12-18"
     },
     {
+        "id": 372,
+        "name": "Thiệp Cưới Phớt Hồng Thanh Tao — Cửa Hoa Ly Hồng",
+        "slug": "thiep-cuoi-phot-hong-thanh-tao-cua-hoa-ly-hong",
+        "description": "Thiệp cưới online tông phớt hồng thanh tao: cửa trượt hai cánh hoa ly hồng đóng dấu sáp tự mở vào thiệp, Save The Date ảnh cưới lớn, hai họ và bố mẹ hai bên, thư mời, lễ thành hôn và tiệc mừng kèm xem chỉ đường, lịch tháng khoanh ngày cưới, đếm ngược, album ảnh cưới trượt, xác nhận tham dự, sổ lưu bút lời chúc nổi và hộp quà mừng cưới.",
+        "category": "wedding",
+        "type": "invitation",
+        "style": "floral",
+        "event": "wedding",
+        "tags": ["wedding", "phot-hong", "hoa-ly", "dau-sap", "cua-truot", "pastel", "rsvp", "countdown", "album", "luu-but", "hop-qua"],
+        "price": "",
+        "images": [
+            "./products/Invitation/Wedding/gen_372_phot-hong-thanh-tao/shots/open.webp",
+            "./products/Invitation/Wedding/gen_372_phot-hong-thanh-tao/shots/cover.webp",
+            "./products/Invitation/Wedding/gen_372_phot-hong-thanh-tao/shots/sec-1.webp"
+        ],
+        "thumbnail": "./products/Invitation/Wedding/gen_372_phot-hong-thanh-tao/og-cover.jpg",
+        "mobileView": "./products/Invitation/Wedding/gen_372_phot-hong-thanh-tao/shots/open.webp",
+        "path": "./products/Invitation/Wedding/gen_372_phot-hong-thanh-tao/",
+        "demoUrl": "./products/Invitation/Wedding/gen_372_phot-hong-thanh-tao/index.html?v=1",
+        "variants": [],
+        "features": [
+            "Cửa trượt hai cánh hoa ly hồng đóng dấu sáp, tự mở vào thiệp Save The Date",
+            "Hai họ, thư mời, lễ thành hôn và tiệc mừng kèm nút xem chỉ đường",
+            "Lịch tháng khoanh ngày cưới, đếm ngược, album ảnh cưới trượt phóng to",
+            "Xác nhận tham dự, sổ lưu bút lời chúc nổi, hộp quà mừng cưới"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": -4,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": true,
+        "updatedAt": "2026-12-23"
+    },
+    {
         "id": 371,
         "name": "Thiệp Cưới Phong Bì Màu Be — Ngày Chung Đôi",
         "slug": "thiep-cuoi-phong-bi-mau-be-ngay-chung-doi",
