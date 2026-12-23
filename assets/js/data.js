@@ -1632,7 +1632,7 @@ const PRODUCTS = [
         "thumbnail": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/images/og-cover.jpg",
         "mobileView": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/shots/cover.webp",
         "path": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/",
-        "demoUrl": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/index.html?v=1",
+        "demoUrl": "./products/Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau/index.html?v=2",
         "variants": [],
         "features": [
             "Tranh màu nước gấu bông trên khinh khí cầu xanh slate sao vàng, chữ ONEderful",
@@ -1645,8 +1645,8 @@ const PRODUCTS = [
         "downloads": 0,
         "rating": 4.9,
         "showInSlider": false,
-        "isPublic": false,
-        "updatedAt": "2026-12-22"
+        "isPublic": true,
+        "updatedAt": "2026-12-23"
     },
     {
         id: 199,
