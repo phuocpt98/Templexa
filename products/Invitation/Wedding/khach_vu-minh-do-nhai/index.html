@@ -1852,4 +1852,27 @@ sides.addEventListener('click',open,{once:true});sides.addEventListener('touchen
       } catch (_) {}
     })();
   </script>
+<script>
+/* Album tự chuyển ảnh mỗi 2s khi vào khung nhìn; giữ tay/chuột thì đứng yên, thả ra chạy tiếp */
+(function(){
+  var main=document.querySelector('.photo-gallery-main-image');
+  var nextBtn=document.querySelector('.photo-gallery-nav--next');
+  if(!main||!nextBtn)return;
+  var wrap=main.closest('.photo-gallery-wrapper')||main;
+  var visible=false,held=false,timer=null;
+  function lightboxOpen(){var lb=document.querySelector('.photo-lightbox, .gallery-lightbox, [class*="lightbox"]');return !!(lb&&lb.offsetParent!==null&&getComputedStyle(lb).display!=='none'&&getComputedStyle(lb).visibility!=='hidden');}
+  function stop(){if(timer){clearTimeout(timer);timer=null;}}
+  function schedule(){stop();if(!visible||held)return;timer=setTimeout(function(){timer=null;if(!visible||held)return;if(!lightboxOpen())nextBtn.click();schedule();},2000);}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){visible=es[0].isIntersecting&&es[0].intersectionRatio>0.35;if(visible)schedule();else stop();},{threshold:[0,0.35,0.6]}).observe(wrap);}
+  else{visible=true;schedule();}
+  function holdOn(){held=true;stop();}
+  function holdOff(){if(!held)return;held=false;schedule();}
+  wrap.addEventListener('pointerdown',holdOn,{passive:true});
+  window.addEventListener('pointerup',holdOff,{passive:true});
+  window.addEventListener('pointercancel',holdOff,{passive:true});
+  wrap.addEventListener('touchstart',holdOn,{passive:true});
+  window.addEventListener('touchend',holdOff,{passive:true});
+  wrap.addEventListener('click',function(){if(!held)schedule();});
+})();
+</script>
 </body></html>
