@@ -5166,14 +5166,14 @@ const PRODUCTS = [
         tags: ['baby', 'đầy-tháng', 'bé-trai', 'pastel', 'cute', 'sky-blue', 'lavender'],
         price: '',
         images: [
-            './products/Invitation/Other/gen_226_day-thang-be-bao-cute/shots/open.webp',
+            './products/Invitation/Other/gen_226_day-thang-be-bao-cute/shots/open.webp?v=2',
             './products/Invitation/Other/gen_226_day-thang-be-bao-cute/shots/sec-1.webp',
             './products/Invitation/Other/gen_226_day-thang-be-bao-cute/shots/cover.webp',
         ],
         thumbnail: './products/Invitation/Other/gen_226_day-thang-be-bao-cute/screen.webp',
-        mobileView: './products/Invitation/Other/gen_226_day-thang-be-bao-cute/shots/open.webp',
+        mobileView: './products/Invitation/Other/gen_226_day-thang-be-bao-cute/shots/open.webp?v=2',
         path: './products/Invitation/Other/gen_226_day-thang-be-bao-cute/',
-        demoUrl: './products/Invitation/Other/gen_226_day-thang-be-bao-cute/index.html',
+        demoUrl: './products/Invitation/Other/gen_226_day-thang-be-bao-cute/index.html?v=2',
         variants: [],
         features: [
             'Pastel cute bé trai (sky + lavender + cream)',
