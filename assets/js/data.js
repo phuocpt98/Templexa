@@ -4654,11 +4654,11 @@ const PRODUCTS = [
         tags: ['trending', 'confession', 'fireworks', 'love', 'romantic'],
         price: '',
         images: [
-            './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/shots/open.webp',
+            './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/shots/open.webp?v=2',
             './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/shots/cover.webp',
         ],
         thumbnail: './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/thumbnail.webp',
-        mobileView: './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/shots/open.webp',
+        mobileView: './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/shots/open.webp?v=2',
         path: './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/',
         demoUrl: './products/Invitation/Other/rồi ai sẽ ngắm pháo hoa/index.html?demo=true',
         variants: [],
