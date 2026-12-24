@@ -28,13 +28,13 @@ products/
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
 | **Invitation** | other | 76 | 66 |
-| **Invitation** | wedding | 116 | 80 |
+| **Invitation** | wedding | 109 | 73 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **318** | **272** |
+| | **Tong** | **311** | **265** |
 
 _Cap nhat tu data.js: 2026-12-24 — chay `node scripts/build-products-md.js` de sinh lai._
 
@@ -249,17 +249,10 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 370 | Thôi Nôi Bé Gấu — Khinh Khí Cầu ONEderful | `Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau` | playful / thoi-noi | public |
 | 373 | Thôi Nôi Bé An Nhiên — Bướm Ma Thuật | `Invitation/Other/gen_373_thoi-noi-buom-ma-thuat` | playful / thoi-noi | public |
 
-### Invitation / wedding (116)
+### Invitation / wedding (109)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
-| 91 | Trang thiệp mời đám cưới hoa cổ điển | `Invitation/Wedding/Done_1_web_desktop_wedding_classic floral wedding invitaion` | vintage / wedding | public |
-| 92 | Trang thiệp mời đám cưới Boho của Sara & David | `Invitation/Wedding/Done_2_web_desktop_wedding_boho chic wedding invite` | modern / wedding | public |
-| 93 | Trang save the date phong cách lan tím sang trọng | `Invitation/Wedding/Done_3_web_desktop_wedding_luxury dark orchid invite` | luxury / wedding | public |
-| 94 | Trang thiệp mời cưới tối giản kiểu editorial (A + J) | `Invitation/Wedding/Done_4_web_desktop_wedding_minimalist editorial wedding invation` | minimalist / wedding | public |
-| 95 | Trang thiệp mời tiệc sang trọng Mary & Anno | `Invitation/Wedding/Done_5_web_desktop_wedding_lxxury dark mode celebration landing page` | luxury / wedding | public |
-| 96 | Trang thiệp mời đám cưới Mary & Anno | `Invitation/Wedding/Done_6_web_desktop_wedding_soft romantic floral wedding landing page` | floral / wedding | public |
-| 97 | Trang thiệp mời đám cưới Marcus & Elena | `Invitation/Wedding/Done_7_web_desktop_wedding_elegant wedding invitation` | modern / wedding | public |
 | 152 | Thiệp Cưới Classic Elegant — Minh Khang & Thu Hà | `Invitation/Wedding/gen_152_wedding-classic-elegant` | luxury / wedding | public |
 | 153 | Thiệp Cưới Rustic Garden — Đức Anh & Ngọc Linh | `Invitation/Wedding/gen_153_wedding-rustic-garden` | floral / wedding | public |
 | 154 | Thiệp Cưới Modern Minimalist — Hoàng Nam & Thuỳ Dung | `Invitation/Wedding/gen_154_wedding-modern-minimalist` | minimalist / wedding | public |
