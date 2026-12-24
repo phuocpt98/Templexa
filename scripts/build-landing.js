@@ -70,7 +70,8 @@ function sorted() {
 const ALL = sorted();
 const listOf = (l) => ALL.filter((p) => p.type === 'invitation' && p.category === l.category
     && (!l.style || p.style === l.style)
-    && (l.events ? l.events.includes(p.event) : (!l.event || p.event === l.event)));
+    && (l.events ? l.events.includes(p.event) : (!l.event || p.event === l.event)))
+    .sort((a, b) => (a.sortOrder != null && b.sortOrder != null ? a.sortOrder - b.sortOrder : 0));
 
 // Hub thiep-online: mọi mẫu thiệp mời (cưới + dịp khác; lời nhắn QR / danh thiếp số là công cụ, không tính)
 const HUB_LIST = ALL.filter((p) => p.type === 'invitation' && (p.category === 'wedding' || p.category === 'other'));
