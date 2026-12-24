@@ -69,7 +69,9 @@ function sorted() {
 
 const ALL = sorted();
 const listOf = (l) => ALL.filter((p) => p.type === 'invitation' && p.category === l.category
-    && (!l.style || p.style === l.style) && (!l.event || p.event === l.event));
+    && (!l.style || p.style === l.style)
+    && (l.events ? l.events.includes(p.event) : (!l.event || p.event === l.event)))
+    .sort((a, b) => (a.sortOrder != null && b.sortOrder != null ? a.sortOrder - b.sortOrder : 0));
 
 // Hub thiep-online: mọi mẫu thiệp mời (cưới + dịp khác; lời nhắn QR / danh thiếp số là công cụ, không tính)
 const HUB_LIST = ALL.filter((p) => p.type === 'invitation' && (p.category === 'wedding' || p.category === 'other'));
@@ -97,7 +99,7 @@ const EVENT_LABELS = {
     wedding: 'Đám cưới', 'dam-ngo': 'Dạm ngõ', 'an-hoi': 'Ăn hỏi',
     birthday: 'Sinh nhật', 'thoi-noi': 'Thôi nôi & Đầy tháng', anniversary: 'Kỷ niệm',
     reunion: 'Họp lớp', 'gio-to': 'Giỗ tổ', confession: 'Tỏ tình', graduation: 'Tốt nghiệp',
-    holiday: 'Lễ hội', other: 'Khác',
+    holiday: 'Lễ hội', party: 'Party / Sự kiện', other: 'Khác',
 };
 const CATEGORY_LABELS = { wedding: 'Thiệp cưới', other: 'Sinh nhật & Sự kiện' };
 
@@ -357,7 +359,7 @@ function build(l) {
     // ── body ──
     const dataAttr = ` data-landing="${l.slug}" data-landing-category="${l.category}"`
         + (l.style ? ` data-landing-style="${l.style}"` : '')
-        + (l.event ? ` data-landing-event="${l.event}"` : '');
+        + (l.events ? ` data-landing-event="${l.events.join(',')}"` : l.event ? ` data-landing-event="${l.event}"` : '');
     html = must(html, '<body>', `<body class="invitation-theme"${dataAttr}>`, '<body>');
 
     html = must(html, /<h1 class="hero-reveal" id="heroTitle">[\s\S]*?<\/h1>/,

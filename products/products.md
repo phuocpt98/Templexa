@@ -27,16 +27,16 @@ products/
 |------------|----------|------|--------|
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
-| **Invitation** | other | 101 | 91 |
-| **Invitation** | wedding | 113 | 77 |
+| **Invitation** | other | 75 | 65 |
+| **Invitation** | wedding | 116 | 80 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **340** | **294** |
+| | **Tong** | **317** | **271** |
 
-_Cap nhat tu data.js: 2026-12-03 — chay `node scripts/build-products-md.js` de sinh lai._
+_Cap nhat tu data.js: 2026-12-24 — chay `node scripts/build-products-md.js` de sinh lai._
 
 ---
 
@@ -168,41 +168,17 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 283 | Lời Nhắn QR — Chibi Yêu Thương | `./loi-nhan/chibi-yeu-thuong` |  | public |
 | 284 | Lời Nhắn QR — Hoa Lá Nhẹ Nhàng | `./loi-nhan/hoa-la` |  | public |
 
-### Invitation / other (101)
+### Invitation / other (75)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
-| 98 | Trang thiệp mời sinh nhật phong cách neon hiện đại | `Invitation/Other/Done_8_web_desktop_birthday_modern neon birrthday invite` | birthday | public |
-| 99 | Trang thiệp mời sinh nhật 1 tuổi của Leo (chủ đề Wild One) | `Invitation/Other/Done_9_web_desktop_birthday_whimsical first birthday invite` | birthday | public |
-| 100 | Trang thiệp mời sinh nhật 30 tuổi phong cách hiện đại rực rỡ | `Invitation/Other/Done_10_web_desktop_birthday_modern vibrant 30th birthday` | birthday | public |
-| 101 | Trang thiệp mời sinh nhật Leo chủ đề Safari | `Invitation/Other/Done_11_web_desktop_birthday_whimsical illustrated kids birthday` | birthday | public |
-| 102 | Trang thiệp mời sinh nhật 21 tuổi của Leo | `Invitation/Other/done_12_web_desktop_birthday_vibrant 21st birthday` | birthday | public |
-| 103 | Trang thiệp mời kỷ niệm 25 năm ngày cưới (Silver Jubilee) | `Invitation/Other/Done_13_web_desktop_annivesary_silver anniversary` | anniversary | public |
-| 104 | Trang thiệp mời kỷ niệm 10 năm thành lập công ty | `Invitation/Other/Done_14_web_desktop_annivesary_corporate 10th anniversary` | anniversary | public |
-| 105 | Trang thiệp mời kỷ niệm 50 năm ngày cưới Margaret & John | `Invitation/Other/Done_15_web_desktop_annivesary_golden anniversary` | anniversary | public |
-| 106 | Trang thiệp mời khai mạc triển lãm “New Horizons” | `Invitation/Other/Done_16_web_desktop_annivesary_arrt gallery opening invite` | anniversary | public |
-| 107 | Trang thiệp mời họp lớp THPT niên khóa 2005 | `Invitation/Other/Done_17_web_desktop_annivesary_high school reunion` | reunion | public |
-| 108 | Trang thiệp mời dạ tiệc gây quỹ Hope Gala 2024 | `Invitation/Other/Done_18_web_desktop_annivesary_charity gala invitation` | anniversary | public |
-| 109 | Trang thiệp mời dạ tiệc Giáng Sinh tối giản hiện đại | `Invitation/Other/Done_19_web_desktop_holiday_modern minimalist christmas gala` | holiday | public |
-| 110 | Trang thiệp mời tiệc Giáng Sinh phong cách Retro thập niên 50 | `Invitation/Other/Done_20_web_desktop_holiday_retro 50s christmas party invite` | holiday | public |
-| 111 | Trang thiệp mời tiệc lễ hội sang trọng | `Invitation/Other/Done_21_web_desktop_holiday_luxury gold & charcoal` | holiday | public |
-| 112 | Trang thiệp mời Giáng Sinh phong cách cabin mộc mạc | `Invitation/Other/Done_22_web_desktop_holiday_rustic cozy cabin christmas` | holiday | public |
-| 113 | Trang thiệp mời workshop Giáng Sinh cho trẻ em | `Invitation/Other/Done_23_web_desktop_holiday_interactive kids christmas workshop` | holiday | public |
-| 114 | Trang thiệp mời tiệc Giáng Sinh “Mùa Lễ Hội Đáng Nhớ” | `Invitation/Other/Done_24_web_desktop_holiday_festive christmas party` | holiday | public |
-| 115 | Trang thiệp mời tiệc mừng Tết Nguyên Đán | `Invitation/Other/Done_25_web_desktop_holiday_lunar new year celebration` | holiday | public |
-| 116 | Trang thiệp mời tiệc biển mùa hè 2024 | `Invitation/Other/Done_26_web_desktop_holiday_summer beach bash` | holiday | public |
-| 117 | Trang thiệp mời kỳ nghỉ “Winter Wonderland” | `Invitation/Other/Done_27_web_desktop_holiday_winter wonderland retreat` | holiday | public |
-| 118 | Trang thiệp mời lễ hội mùa thu (Harvest Festival) | `Invitation/Other/Done_28_web_desktop_holiday_autum harvest festival` | holiday | public |
-| 119 | Trang thiệp mời tiệc Spring Break phong cách nhiệt đới | `Invitation/Other/Done_29_web_desktop_holiday_tropical spring break` | holiday | public |
 | 149 | Rồi Ai Sẽ Ngắm Pháo Hoa | `Invitation/Other/rồi ai sẽ ngắm pháo hoa` | confession | public |
 | 151 | Happy White Day 14/3 — Lời Yêu Thương Dành Cho Em | `Invitation/Other/gen_151_white-day-14-3` | confession | public |
 | 157 | Thiệp Tỏ Tình "Gửi Anh" — Thư Tình Ngày 14/3 | `Invitation/Other/gen_157_white-day-love-letter-thuy` | confession | public, 5 variants |
 | 158 | Thiệp Tỏ Tình "Gửi Em" — Thư Tình Ngày 14/3 | `Invitation/Other/gen_158_white-day-love-manh` | confession | public, 2 variants |
 | 159 | Câu Chuyện Của Đôi Mình | `Invitation/Other/gen_159_white-day-our-story` | confession | public |
-| 160 | Thiệp Tỏ Tình — Nhật Ký Tình Yêu | `Invitation/Other/gen_160_white-day-love-diary` | confession | public, 2 variants |
 | 161 | Ngàn Lời Yêu Thương | `Invitation/Other/gen_161_white-day-thousand-words` | confession | public |
 | 162 | Mãi Bên Nhau | `Invitation/Other/gen_162_white-day-together-forever` | confession | public |
-| 163 | Hành Trình Yêu Thương | `Invitation/Other/gen_163_white-day-love-journey` | confession | public |
 | 164 | Em Ơi... Anh Có Điều Muốn Nói | `Invitation/Other/gen_164_love-confession-playful` | confession | public |
 | 165 | Gửi Anh — Quỳnh Quỳnh | `Invitation/Other/gen_165_white-day-quynh-quynh` | confession | hidden |
 | 166 | Gửi Anh — Nguyễn Minh Huyền | `Invitation/Other/gen_166_white-day-minh-huyen` | confession | hidden |
@@ -258,23 +234,21 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 334 | Thiệp Thôi Nôi Nhật Báo Bé Yêu — Bé Minh An | `Invitation/Other/gen_334_thoi-noi-nhat-bao-be-yeu` | thoi-noi | public |
 | 335 | Thiệp Sinh Nhật 25 — Đêm Tiệc Đen Vàng Sang Trọng | `Invitation/Other/gen_335_sinh-nhat-den-vang-sang-trong` | birthday | public |
 | 336 | Thiệp Sinh Nhật Mèo Hồng Đáng Yêu | `Invitation/Other/gen_336_sinh-nhat-meo-hong-dang-yeu` | birthday | public |
-| 337 | Thiệp Sinh Nhật 30 — Đĩa Than Retro | `Invitation/Other/gen_337_sinh-nhat-dia-than-retro` | birthday | public |
+| 337 | Thiệp Sinh Nhật 20 — Đĩa Than Retro | `Invitation/Other/gen_337_sinh-nhat-dia-than-retro` | birthday | public |
 | 338 | Thiệp Sinh Nhật Bé — Phiêu Lưu Đáy Biển | `Invitation/Other/gen_338_sinh-nhat-day-bien-be-tom` | birthday | public |
 | 339 | Thiệp Sinh Nhật Hộp Quà Bóng Bay | `Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay` | birthday | public |
 | 340 | Thiệp Sinh Nhật Hồng Vàng Bóng Bay — Birthday | `Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay` | birthday | public |
 | 346 | Thôi Nôi Bé Dương — Chuyến Xe Đi Tìm Đại Dương (Cá Voi Nhỏ) | `Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat` | thoi-noi | public |
 | 347 | Thôi Nôi Bé Dương — Khu Rừng Kỳ Diệu (Gấu Con) | `Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh` | thoi-noi | public |
 | 348 | Thôi Nôi Bé Dương — Chuyến Tàu Đêm Đến Vì Sao (Sao Nhỏ) | `Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao` | thoi-noi | public |
-| 349 | Thôi Nôi Bé Dương — Chai Thư Từ Đại Dương | `Invitation/Other/gen_349_thu-trong-chai` | thoi-noi | public |
-| 350 | Thôi Nôi Bé Dương — Bản Đồ Kho Báu | `Invitation/Other/gen_350_ban-do-kho-bau` | thoi-noi | public |
-| 352 | Thôi Nôi Bé Dương — Chai Thư & Chim Rio | `Invitation/Other/gen_352_thu-trong-chai-chim-rio` | thoi-noi | public |
-| 353 | Thôi Nôi Bé Dương — Chuyến Lặn Tàu Ngầm Xuống Đại Dương Bí Ẩn | `Invitation/Other/gen_353_tau-ngam-dai-duong-bi-an` | thoi-noi | public |
 | 354 | Thiệp Party Team Nhung — Hồng Pastel Simba | `Invitation/Other/gen_354_party-team-nhung-hoang-hon-chrome` | luxury / party | public |
-| 362 | Thôi Nôi Bé Gia Bảo — Nhà Thám Hiểm Nhí | `Invitation/Other/gen_362_thoi-noi-camper-nha-tham-hiem-nhi` | rustic / thoi-noi | public |
 | 363 | Thôi Nôi Bé Minh Anh — Caro Bé Tròn 1 Tuổi | `Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi` | playful / thoi-noi | public |
+| 364 | Thôi Nôi Bé Sóc — Wild One Safari | `Invitation/Other/gen_364_thoi-noi-wild-one-be-soc` | playful / thoi-noi | public |
 | 365 | Thôi Nôi Bé Rio — Chai Thư Đại Dương | `Invitation/Other/khach_chu-thien-duong` | thoi-noi | public |
+| 368 | Thôi Nôi Bé Gia Bảo — Nhật Ký Lưu Niệm | `Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem` | rustic / thoi-noi | public |
+| 370 | Thôi Nôi Bé Gấu — Khinh Khí Cầu ONEderful | `Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau` | playful / thoi-noi | public |
 
-### Invitation / wedding (113)
+### Invitation / wedding (116)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
@@ -391,6 +365,9 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 328 | Thiệp Cưới Trúc Đào — Xanh Rêu Ấn Son | `Invitation/Wedding/gen_328_truc-dao-xanh-reu` | traditional / wedding | public |
 | 341 | Thiệp Cưới Văn Thức & Thuý Hằng | `Invitation/Wedding/khach_van-thuc-thuy-hang` | vintage / wedding | hidden |
 | 355 | Thiệp Cưới - Đoàn Minh & Bảo Anh | `Invitation/Wedding/khach_doan-minh-bao-anh` | floral / wedding | hidden |
+| 369 | Thiệp Cưới Song Hỷ Đỏ Burgundy — Phong Bì Nơ Lụa Rượu Vang | `Invitation/Wedding/gen_369_song-hy-do-burgundy` | luxury / wedding | public |
+| 371 | Thiệp Cưới Phong Bì Màu Be — Ngày Chung Đôi | `Invitation/Wedding/gen_371_phong-bi-mau-be-ngay-chung-doi` | floral / wedding | public |
+| 372 | Thiệp Cưới Phớt Hồng Thanh Tao — Cửa Hoa Ly Hồng | `Invitation/Wedding/gen_372_phot-hong-thanh-tao` | floral / wedding | public |
 
 ### Web / e-commerce (33)
 
