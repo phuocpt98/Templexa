@@ -1582,7 +1582,7 @@ const PRODUCTS = [
         images: [
             './products/Invitation/Wedding/gen_200_valentine-pink-romantic/shots/cover.webp?v=2',
         ],
-        thumbnail: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/screen.png',
+        thumbnail: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/shots/cover.webp?v=2',
         mobileView: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/shots/cover.webp?v=2',
         path: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/',
         demoUrl: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/code.html',
