@@ -1560,6 +1560,52 @@ var WEDDING_DATA = {
             sampleText: 'Please join us!'
         },
         {
+            path: 'products/shared/fonts/windsong.woff2',
+            name: 'WindSong',
+            family: 'WindSong',
+            type: 'script formal',
+            vietnameseSupport: true,
+            suggestedFor: 'Chu script trang trong mot tu/tieu de ngan (One!)',
+            sampleText: 'One!'
+        },
+        {
+            path: 'products/shared/fonts/windsong-medium.woff2',
+            name: 'WindSong Medium',
+            family: 'WindSong-Medium',
+            weight: 500,
+            type: 'script formal',
+            vietnameseSupport: true,
+            suggestedFor: 'Chu script display dam hon ban Regular (One!)',
+            sampleText: 'One!'
+        },
+        {
+            path: 'products/shared/fonts/bevan.woff2',
+            name: 'Bevan',
+            family: 'Bevan',
+            type: 'slab display',
+            vietnameseSupport: true,
+            suggestedFor: 'Tieu de poster rap xiec/carnival (STEP RIGHT UP); them text-shadow vang de giong mau',
+            sampleText: 'STEP RIGHT UP'
+        },
+        {
+            path: 'products/shared/fonts/alfa-slab-one.woff2',
+            name: 'Alfa Slab One',
+            family: 'AlfaSlabOne',
+            type: 'slab display',
+            vietnameseSupport: true,
+            suggestedFor: 'Tieu de slab nang/rong kieu poster',
+            sampleText: 'STEP RIGHT UP'
+        },
+        {
+            path: 'products/shared/fonts/allura.woff2',
+            name: 'Allura',
+            family: 'Allura',
+            type: 'script calligraphy',
+            vietnameseSupport: true,
+            suggestedFor: 'Tieu de script calligraphy (A Baby Shower for Annabelle)',
+            sampleText: 'A Baby Shower for Annabelle'
+        },
+        {
             path: 'products/shared/fonts/great-vibes.woff2',
             name: 'Great Vibes',
             family: 'GreatVibes',

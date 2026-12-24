@@ -52,6 +52,12 @@ Danh sách font đã kiểm tra hỗ trợ tiếng Việt, dùng cho thiệp m�
 | bitter.woff2 / bitter-italic.woff2 | Bitter (variable 100–900) | ✅ | Slab serif western/rodeo — 800 tiêu đề, 700 chi tiết (Patua One/Arvo/Zilla Slab không có tiếng Việt) |
 
 > Nguồn đợt 2 (24/12/2026, từ 4 ảnh thiệp mẫu woodland/barnyard/baby shower/rodeo): Google Fonts chính thức, giấy phép SIL OFL 1.1 (file `OFL-*.txt` cùng thư mục), subset Latin + Latin-ext + Vietnamese, đã kiểm glyph dấu khó + render thử tiếng Anh/tiếng Việt.
+| windsong.woff2 / windsong-medium.woff2 | WindSong 400/500 | ✅ | Script trang trọng một từ/tiêu đề ngắn ("One!") |
+| bevan.woff2 | Bevan | ✅ | Slab display poster rạp xiếc ("STEP RIGHT UP", thêm text-shadow vàng) |
+| alfa-slab-one.woff2 | Alfa Slab One | ✅ | Slab display nặng/rộng kiểu poster |
+| allura.woff2 | Allura | ✅ | Script calligraphy ("A Baby Shower for Annabelle") |
+
+> Nguồn đợt 3 (24/12/2026, từ 4 ảnh "One!" / "STEP RIGHT UP" / mermaid / baby shower Annabelle): Google Fonts OFL 1.1, subset như trên, kiểm glyph + render thử. Ảnh mermaid dùng Patrick Hand và dòng thông tin Annabelle dùng Open Sans — cả hai đã có sẵn trong thư viện từ đợt trước.
 
 > Nguồn (24/12/2026): Google Fonts chính thức — https://fonts.google.com/specimen/Cormorant+Garamond và https://fonts.google.com/specimen/Send+Flowers (file gốc từ repo `google/fonts`, giấy phép SIL OFL 1.1 — xem `OFL-cormorant-garamond.txt`, `OFL-send-flowers.txt`). File local đã subset Latin + Latin-ext + Vietnamese, giữ nguyên trục weight và tính năng OpenType; đã kiểm glyph (ố ồ ể ễ ữ ợ ầ ẫ ậ Đ đ) và render thử tiếng Việt + tiếng Anh trên trình duyệt. Lưu ý: 2 file Cormorant cũ trong thư mục này thực ra là bản Light/Light Italic chỉ có subset Latin (thiếu dấu tiếng Việt) — đã thay bằng bản variable đủ dấu ở trên, giữ nguyên tên file.
 | playfairdisplay.woff2 | Playfair Display | ✅ | Serif heading |
@@ -107,3 +113,7 @@ body { font-variant-numeric: lining-nums; } /* số thẳng hàng */
 | Arvo / Zilla Slab / Bree Serif / Crete Round | Không có Vietnamese subset — thay bằng Bitter |
 | Gaegu / Coming Soon / Schoolbell / Handlee / Short Stack | Thiếu dấu tiếng Việt — chữ hoa viết tay thay bằng Patrick Hand |
 | Lato | Chỉ Latin + Latin-ext, thiếu dấu tổ hợp tiếng Việt — thay bằng Open Sans |
+| Parisienne / Sacramento / Bilbo Swash Caps / Rouge Script / Petit Formal Script / Herr Von Muellerhoff / Monsieur La Doulaise / Norican / Satisfy / Kristi / Rochester / Engagement / Yesteryear / Zeyada / Julee / League Script / Felipa / Calligraffitti | Script không có subset tiếng Việt, rớt dấu — thay bằng WindSong/Allura/Ms Madi/Send Flowers |
+| Ultra / Sancreek / Rye / Smokum / Ribeye / Ewert / Frijole / Vast Shadow / Ranchers / Boogaloo / Kreon / Sanchez / Josefin Slab | Slab/carnival không có tiếng Việt — thay bằng Bevan/Alfa Slab One/Bitter |
+| Handlee / Delius / Kalam / Gochi Hand | Hand-lettered thiếu dấu tiếng Việt — thay bằng Patrick Hand |
+| Poppins | Thiếu dấu tổ hợp tiếng Việt |
