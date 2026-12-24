@@ -1335,14 +1335,14 @@ const PRODUCTS = [
         ],
         "price": "",
         "images": [
-            "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/open.webp",
-            "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/cover.webp",
-            "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/sec-1.webp"
+            "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/open.webp?v=3",
+            "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/cover.webp?v=3",
+            "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/sec-1.webp?v=3"
         ],
         "thumbnail": "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/og-cover.jpg",
-        "mobileView": "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/open.webp",
+        "mobileView": "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/shots/open.webp?v=3",
         "path": "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/",
-        "demoUrl": "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/index.html?v=2",
+        "demoUrl": "./products/Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi/index.html?v=3",
         "variants": [],
         "features": [
             "Nền caro màu nước vẽ tay, dải ảnh 4 tấm viền đen nghiêng, bánh sinh nhật vẽ tay",
@@ -1357,7 +1357,7 @@ const PRODUCTS = [
         "rating": 4.9,
         "showInSlider": false,
         "isPublic": true,
-        "updatedAt": "2026-12-01"
+        "updatedAt": "2026-12-24"
     },
     {
         "id": 364,
