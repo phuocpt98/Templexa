@@ -266,17 +266,17 @@ const PRODUCTS = [
         tags: ['website', 'invitation', 'wedding', 'vintage', 'film', 'ky-uc', 'auto-slideshow'],
         price: '',
         images: [
-            './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/open.webp',
+            './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/open.webp?v=3',
             './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/cover.webp',
         ],
-        thumbnail: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/screen.webp',
-        mobileView: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/open.webp',
+        thumbnail: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/open.webp?v=3',
+        mobileView: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/open.webp?v=3',
         path: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/',
         demoUrl: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/code.html',
         variants: [
             {
                 id: 175,
-                thumbnail: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/open.webp',
+                thumbnail: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/shots/open.webp?v=3',
                 demoUrl: './products/Invitation/Wedding/gen_175_cuon-phim-ky-uc-wedding/code.html',
                 label: 'Mẫu gốc',
                 kind: 'master',
