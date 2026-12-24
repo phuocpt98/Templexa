@@ -42,6 +42,16 @@ Danh sách font đã kiểm tra hỗ trợ tiếng Việt, dùng cho thiệp m�
 | cormorant-garamond-regular.woff2 | Cormorant Garamond (variable 300–700) | ✅ | Serif elegant — tiêu đề, ngày giờ, địa chỉ; bật `font-variant-numeric: lining-nums` để số thẳng hàng |
 | cormorant-garamond-italic.woff2 | Cormorant Garamond Italic (variable 300–700) | ✅ | Quote, caption nghiêng, dòng RSVP |
 | send-flowers.woff2 | Send Flowers | ✅ | Script monoline — dòng chữ tay mở đầu thiệp |
+| ms-madi.woff2 | Ms Madi | ✅ | Script monoline nghiêng — "One wildly wonderful year" |
+| patrick-hand.woff2 | Patrick Hand | ✅ | Chữ hoa viết tay, nhãn nhỏ (thay Gaegu/Coming Soon — không có tiếng Việt) |
+| oswald.woff2 | Oswald (variable 200–700) | ✅ | Sans condensed — ngày giờ, địa chỉ |
+| baloo-2.woff2 | Baloo 2 (variable 400–800) | ✅ | Tiêu đề tròn đậm thiệp bé (thay Cabin Sketch/Fredoka/Titan One — không có tiếng Việt) |
+| pattaya.woff2 | Pattaya | ✅ | Tiêu đề script đậm kiểu Lobster (Lobster Two không có tiếng Việt) |
+| playball.woff2 | Playball | ✅ | Script đậm, bản mảnh hơn Pattaya |
+| open-sans.woff2 | Open Sans (variable 300–800) | ✅ | Nội dung, ngày giờ, địa chỉ (Lato thiếu dấu tiếng Việt) |
+| bitter.woff2 / bitter-italic.woff2 | Bitter (variable 100–900) | ✅ | Slab serif western/rodeo — 800 tiêu đề, 700 chi tiết (Patua One/Arvo/Zilla Slab không có tiếng Việt) |
+
+> Nguồn đợt 2 (24/12/2026, từ 4 ảnh thiệp mẫu woodland/barnyard/baby shower/rodeo): Google Fonts chính thức, giấy phép SIL OFL 1.1 (file `OFL-*.txt` cùng thư mục), subset Latin + Latin-ext + Vietnamese, đã kiểm glyph dấu khó + render thử tiếng Anh/tiếng Việt.
 
 > Nguồn (24/12/2026): Google Fonts chính thức — https://fonts.google.com/specimen/Cormorant+Garamond và https://fonts.google.com/specimen/Send+Flowers (file gốc từ repo `google/fonts`, giấy phép SIL OFL 1.1 — xem `OFL-cormorant-garamond.txt`, `OFL-send-flowers.txt`). File local đã subset Latin + Latin-ext + Vietnamese, giữ nguyên trục weight và tính năng OpenType; đã kiểm glyph (ố ồ ể ễ ữ ợ ầ ẫ ậ Đ đ) và render thử tiếng Việt + tiếng Anh trên trình duyệt. Lưu ý: 2 file Cormorant cũ trong thư mục này thực ra là bản Light/Light Italic chỉ có subset Latin (thiếu dấu tiếng Việt) — đã thay bằng bản variable đủ dấu ở trên, giữ nguyên tên file.
 | playfairdisplay.woff2 | Playfair Display | ✅ | Serif heading |
@@ -89,5 +99,11 @@ body { font-variant-numeric: lining-nums; } /* số thẳng hàng */
 | Canva Sans | Font riêng Canva, không public |
 | Great Vibes | Chỉ Latin — lỗi dấu tiếng Việt |
 | Sacramento | Chỉ Latin — lỗi dấu tiếng Việt |
-| Patrick Hand | Thiếu nhiều ký tự Việt |
 | Fredoka | Thiếu Vietnamese subset |
+| Cabin Sketch | Chỉ Latin — tiêu đề vân sketch trong ảnh barnyard; thay bằng Baloo 2 |
+| Titan One | Chỉ Latin — thay bằng Baloo 2 |
+| Lobster Two | Chỉ Latin — tiêu đề baby shower trong ảnh mẫu; thay bằng Pattaya/Playball |
+| Patua One | Chỉ Latin — tiêu đề rodeo trong ảnh mẫu; thay bằng Bitter |
+| Arvo / Zilla Slab / Bree Serif / Crete Round | Không có Vietnamese subset — thay bằng Bitter |
+| Gaegu / Coming Soon / Schoolbell / Handlee / Short Stack | Thiếu dấu tiếng Việt — chữ hoa viết tay thay bằng Patrick Hand |
+| Lato | Chỉ Latin + Latin-ext, thiếu dấu tổ hợp tiếng Việt — thay bằng Open Sans |

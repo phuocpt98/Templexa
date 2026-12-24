@@ -1475,6 +1475,91 @@ var WEDDING_DATA = {
             sampleText: 'join us to celebrate'
         },
         {
+            path: 'products/shared/fonts/ms-madi.woff2',
+            name: 'Ms Madi',
+            family: 'MsMadi',
+            type: 'script monoline',
+            vietnameseSupport: true,
+            suggestedFor: 'Dong chu tay nghieng mo dau thiep (One wildly wonderful year)',
+            sampleText: 'One wildly wonderful year'
+        },
+        {
+            path: 'products/shared/fonts/patrick-hand.woff2',
+            name: 'Patrick Hand',
+            family: 'PatrickHand',
+            type: 'handwritten caps',
+            vietnameseSupport: true,
+            suggestedFor: 'Chu hoa viet tay, thong tin ngan, nhan nho',
+            sampleText: 'COME CELEBRATE ONE YEAR'
+        },
+        {
+            path: 'products/shared/fonts/oswald.woff2',
+            name: 'Oswald (variable 200-700)',
+            family: 'Oswald',
+            weight: 500,
+            type: 'sans condensed',
+            vietnameseSupport: true,
+            suggestedFor: 'Thong tin ngay gio dia chi dang condensed (Join Us For a / May 4th)',
+            sampleText: 'Join Us For a'
+        },
+        {
+            path: 'products/shared/fonts/baloo-2.woff2',
+            name: 'Baloo 2 (variable 400-800)',
+            family: 'Baloo2',
+            weight: 700,
+            type: 'display rounded',
+            vietnameseSupport: true,
+            suggestedFor: 'Tieu de tron dam cho thiep be (thay Cabin Sketch/Fredoka - hai font do khong co tieng Viet)',
+            sampleText: "Riley's 7th Birthday"
+        },
+        {
+            path: 'products/shared/fonts/pattaya.woff2',
+            name: 'Pattaya',
+            family: 'Pattaya',
+            type: 'script bold',
+            vietnameseSupport: true,
+            suggestedFor: 'Tieu de script dam kieu Lobster (Lobster Two khong co tieng Viet)',
+            sampleText: 'A Baby Shower for Meredith'
+        },
+        {
+            path: 'products/shared/fonts/playball.woff2',
+            name: 'Playball',
+            family: 'Playball',
+            type: 'script bold',
+            vietnameseSupport: true,
+            suggestedFor: 'Tieu de script dam, ban manh hon Pattaya',
+            sampleText: "You're Invited to"
+        },
+        {
+            path: 'products/shared/fonts/open-sans.woff2',
+            name: 'Open Sans (variable 300-800)',
+            family: 'OpenSans',
+            type: 'sans humanist',
+            vietnameseSupport: true,
+            suggestedFor: 'Noi dung, ngay gio dia chi (Lato khong du tieng Viet)',
+            sampleText: 'August 23rd'
+        },
+        {
+            path: 'products/shared/fonts/bitter.woff2',
+            name: 'Bitter (variable 100-900)',
+            family: 'Bitter',
+            weight: 800,
+            type: 'slab serif',
+            vietnameseSupport: true,
+            suggestedFor: 'Tieu de + thong tin kieu western/rodeo (Patua One khong co tieng Viet); dung 800 tieu de, 700 chi tiet',
+            sampleText: "Evan's 1st Rodeo"
+        },
+        {
+            path: 'products/shared/fonts/bitter-italic.woff2',
+            name: 'Bitter Italic (variable 100-900)',
+            family: 'Bitter-Italic',
+            weight: 700,
+            type: 'slab serif italic',
+            vietnameseSupport: true,
+            suggestedFor: 'Quote, caption nghieng dang slab',
+            sampleText: 'Please join us!'
+        },
+        {
             path: 'products/shared/fonts/great-vibes.woff2',
             name: 'Great Vibes',
             family: 'GreatVibes',
