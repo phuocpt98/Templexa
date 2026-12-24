@@ -18,6 +18,7 @@ Danh sách font đã kiểm tra hỗ trợ tiếng Việt, dùng cho thiệp m�
 | Font | Google Fonts | Vietnamese | Dùng cho |
 |------|:---:|:---:|----------|
 | Dancing Script | ✅ | ✅ | Script accent — tên, ngày, label |
+| Send Flowers | ✅ | ✅ | Script monoline — dòng chữ tay mở đầu thiệp ("join us to celebrate" / "Mời bạn đến chung vui"); file local `send-flowers.woff2` |
 | Meow Script | ✅ | ✅ | Calligraphy — tên, accent text |
 | Luxurious Script | ✅ | ✅ | Elegant formal script |
 | Caveat | ✅ | ✅ | Viết tay casual — hỗ trợ qua latin-ext |
@@ -38,7 +39,11 @@ Danh sách font đã kiểm tra hỗ trợ tiếng Việt, dùng cho thiệp m�
 | montserrat.woff2 | Montserrat | ✅ | Heading/body offline |
 | quicksand.woff2 | Quicksand | ✅ | Body rounded offline |
 | great-vibes.woff2 | Great Vibes | ❌ | CHỈ dùng cho tên KHÔNG DẤU |
-| cormorant-garamond-*.woff2 | Cormorant Garamond | ✅ | Serif elegant |
+| cormorant-garamond-regular.woff2 | Cormorant Garamond (variable 300–700) | ✅ | Serif elegant — tiêu đề, ngày giờ, địa chỉ; bật `font-variant-numeric: lining-nums` để số thẳng hàng |
+| cormorant-garamond-italic.woff2 | Cormorant Garamond Italic (variable 300–700) | ✅ | Quote, caption nghiêng, dòng RSVP |
+| send-flowers.woff2 | Send Flowers | ✅ | Script monoline — dòng chữ tay mở đầu thiệp |
+
+> Nguồn (24/12/2026): Google Fonts chính thức — https://fonts.google.com/specimen/Cormorant+Garamond và https://fonts.google.com/specimen/Send+Flowers (file gốc từ repo `google/fonts`, giấy phép SIL OFL 1.1 — xem `OFL-cormorant-garamond.txt`, `OFL-send-flowers.txt`). File local đã subset Latin + Latin-ext + Vietnamese, giữ nguyên trục weight và tính năng OpenType; đã kiểm glyph (ố ồ ể ễ ữ ợ ầ ẫ ậ Đ đ) và render thử tiếng Việt + tiếng Anh trên trình duyệt. Lưu ý: 2 file Cormorant cũ trong thư mục này thực ra là bản Light/Light Italic chỉ có subset Latin (thiếu dấu tiếng Việt) — đã thay bằng bản variable đủ dấu ở trên, giữ nguyên tên file.
 | playfairdisplay.woff2 | Playfair Display | ✅ | Serif heading |
 | ergisa.otf | Ergisa | ✅ | Serif display cong mềm — tên cô dâu/chú rể, tiêu đề lớn (381 glyph, đủ dấu tiếng Việt; rộng hơn Great Vibes ~6% nên cần giảm cỡ chữ khi thay) |
 
@@ -56,6 +61,14 @@ Danh sách font đã kiểm tra hỗ trợ tiếng Việt, dùng cho thiệp m�
 
 <!-- Combo 4: Calligraphy (thiệp sang) -->
 <link href="https://fonts.googleapis.com/css2?family=Meow+Script&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Combo 5: Script monoline + serif elegant (kiểu "Mason's 1st Birthday") — dùng file local trong shared/fonts/ -->
+<style>
+@font-face { font-family: 'Send Flowers'; src: url('/products/shared/fonts/send-flowers.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/products/shared/fonts/cormorant-garamond-regular.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: 'Cormorant Garamond'; src: url('/products/shared/fonts/cormorant-garamond-italic.woff2') format('woff2'); font-weight: 300 700; font-style: italic; font-display: swap; }
+body { font-variant-numeric: lining-nums; } /* số thẳng hàng */
+</style>
 ```
 
 ## Quy Tắc Chọn Font

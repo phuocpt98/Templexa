@@ -1449,21 +1449,30 @@ var WEDDING_DATA = {
         },
         {
             path: 'products/shared/fonts/cormorant-garamond-regular.woff2',
-            name: 'Cormorant Garamond Regular',
+            name: 'Cormorant Garamond (variable 300-700)',
             family: 'CormorantGaramond',
-            type: 'serif body',
+            type: 'serif elegant',
             vietnameseSupport: true,
-            suggestedFor: 'Body text elegant, mo ta, thong tin, heritage theme',
-            sampleText: 'Nous nous marions'
+            suggestedFor: 'Tieu de, ngay gio, dia chi kieu sang trong; bat font-variant-numeric: lining-nums de so thang hang',
+            sampleText: 'MASON 1ST BIRTHDAY'
         },
         {
             path: 'products/shared/fonts/cormorant-garamond-italic.woff2',
-            name: 'Cormorant Garamond Italic',
+            name: 'Cormorant Garamond Italic (variable 300-700)',
             family: 'CormorantGaramond-Italic',
             type: 'serif italic',
             vietnameseSupport: true,
-            suggestedFor: 'Quote, highlight, caption nghieng, heritage theme',
-            sampleText: 'Notre histoire'
+            suggestedFor: 'Quote, caption nghieng, dong RSVP kieu sang trong',
+            sampleText: 'rsvp to rachel'
+        },
+        {
+            path: 'products/shared/fonts/send-flowers.woff2',
+            name: 'Send Flowers',
+            family: 'SendFlowers',
+            type: 'script monoline',
+            vietnameseSupport: true,
+            suggestedFor: 'Dong chu tay mo dau thiep, loi moi ngan (join us to celebrate / Moi ban den chung vui)',
+            sampleText: 'join us to celebrate'
         },
         {
             path: 'products/shared/fonts/great-vibes.woff2',
