@@ -1732,11 +1732,21 @@ sides.addEventListener('click',open,{once:true});sides.addEventListener('touchen
           ten = dec;
         }
         ten = ten.trim();
-        var fullParam = (new URLSearchParams(location.search).get('full') || '').toLowerCase();
-        if (fullParam === '1' || fullParam === 'x' || fullParam === 'true') {
-          var bd = document.getElementById('boDuongLine');
-          if (bd) bd.style.display = 'block';
+        function applyFull() {
+          var searches = [location.search];
+          try { if (window.parent && window.parent !== window) searches.push(window.parent.location.search); } catch (_) {}
+          var isFull = searches.some(function (q) {
+            var v = (new URLSearchParams(q).get('full') || '').toLowerCase();
+            return v === '1' || v === 'x' || v === 'true';
+          });
+          if (isFull) {
+            var bd = document.getElementById('boDuongLine');
+            if (bd) bd.style.setProperty('display', 'block', 'important');
+          }
         }
+        applyFull();
+        document.addEventListener('DOMContentLoaded', applyFull);
+        window.addEventListener('load', applyFull);
         if (ten) {
           ['guestNameText', 'guestNameTextBody'].forEach(function (id) {
             var el = document.getElementById(id);
