@@ -1580,10 +1580,10 @@ const PRODUCTS = [
         tags: ['website', 'invitation', 'wedding', 'valentine', 'pink', 'romantic', 'hearts', 'lock-screen', 'celebration'],
         price: '',
         images: [
-            './products/Invitation/Wedding/gen_200_valentine-pink-romantic/shots/cover.webp',
+            './products/Invitation/Wedding/gen_200_valentine-pink-romantic/shots/cover.webp?v=2',
         ],
         thumbnail: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/screen.png',
-        mobileView: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/shots/cover.webp',
+        mobileView: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/shots/cover.webp?v=2',
         path: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/',
         demoUrl: './products/Invitation/Wedding/gen_200_valentine-pink-romantic/code.html',
         variants: [],
@@ -1599,7 +1599,7 @@ const PRODUCTS = [
         rating: 4.9,
         showInSlider: true,
         isPublic: true,
-        updatedAt: '2026-03-22',
+        updatedAt: '2026-12-24',
     },
     {
         id: 202,
