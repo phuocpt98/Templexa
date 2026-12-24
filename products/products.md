@@ -27,14 +27,14 @@ products/
 |------------|----------|------|--------|
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
-| **Invitation** | other | 77 | 67 |
+| **Invitation** | other | 78 | 68 |
 | **Invitation** | wedding | 116 | 80 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **319** | **273** |
+| | **Tong** | **320** | **274** |
 
 _Cap nhat tu data.js: 2026-12-24 — chay `node scripts/build-products-md.js` de sinh lai._
 
@@ -168,7 +168,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 283 | Lời Nhắn QR — Chibi Yêu Thương | `./loi-nhan/chibi-yeu-thuong` |  | public |
 | 284 | Lời Nhắn QR — Hoa Lá Nhẹ Nhàng | `./loi-nhan/hoa-la` |  | public |
 
-### Invitation / other (77)
+### Invitation / other (78)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
@@ -234,6 +234,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 334 | Thiệp Thôi Nôi Nhật Báo Bé Yêu — Bé Minh An | `Invitation/Other/gen_334_thoi-noi-nhat-bao-be-yeu` | thoi-noi | public |
 | 335 | Thiệp Sinh Nhật 25 — Đêm Tiệc Đen Vàng Sang Trọng | `Invitation/Other/gen_335_sinh-nhat-den-vang-sang-trong` | birthday | public |
 | 336 | Thiệp Sinh Nhật Mèo Hồng Đáng Yêu | `Invitation/Other/gen_336_sinh-nhat-meo-hong-dang-yeu` | birthday | public |
+| 337 | Thiệp Sinh Nhật 20 — Đĩa Than Retro | `Invitation/Other/gen_337_sinh-nhat-dia-than-retro` | birthday | public |
 | 338 | Thiệp Sinh Nhật Bé — Phiêu Lưu Đáy Biển | `Invitation/Other/gen_338_sinh-nhat-day-bien-be-tom` | birthday | public |
 | 339 | Thiệp Sinh Nhật Hộp Quà Bóng Bay | `Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay` | birthday | public |
 | 340 | Thiệp Sinh Nhật Hồng Vàng Bóng Bay — Birthday | `Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay` | birthday | public |
