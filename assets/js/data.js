@@ -1656,6 +1656,41 @@ const PRODUCTS = [
         "updatedAt": "2026-12-23"
     },
     {
+        "id": 373,
+        "name": "Thôi Nôi Bé An Nhiên — Bướm Ma Thuật",
+        "slug": "thoi-noi-buom-ma-thuat",
+        "description": "Thiệp mời thôi nôi online phong cách Magical Butterflies: màn bìa mở thiệp ảnh bé khung tròn viền vàng, bướm màu nước pastel bay vỗ cánh quanh ảnh, chạm mở vào nội dung chính gồm ảnh bé khung vòm, thông tin tiệc kèm nút chỉ đường, đếm ngược, album ảnh bé và form xác nhận tham dự kèm lời chúc.",
+        "category": "other",
+        "type": "invitation",
+        "style": "playful",
+        "event": "thoi-noi",
+        "tags": ["thoi-noi", "buom", "butterfly", "be-gai", "hong-pastel", "1-tuoi", "rsvp", "countdown", "birthday"],
+        "price": "",
+        "images": [
+            "./products/Invitation/Other/gen_373_thoi-noi-buom-ma-thuat/shots/cover.webp",
+            "./products/Invitation/Other/gen_373_thoi-noi-buom-ma-thuat/shots/open.webp",
+            "./products/Invitation/Other/gen_373_thoi-noi-buom-ma-thuat/shots/sec-1.webp"
+        ],
+        "thumbnail": "./products/Invitation/Other/gen_373_thoi-noi-buom-ma-thuat/images/og-cover.jpg",
+        "mobileView": "./products/Invitation/Other/gen_373_thoi-noi-buom-ma-thuat/shots/cover.webp",
+        "path": "products/Invitation/Other/gen_373_thoi-noi-buom-ma-thuat/",
+        "demoUrl": "./products/Invitation/Other/gen_373_thoi-noi-buom-ma-thuat/index.html?v=1",
+        "variants": [],
+        "features": [
+            "Màn bìa mở thiệp: ảnh bé khung tròn viền vàng, bướm màu nước bay vỗ cánh, tên khách qua ?ten=",
+            "Ảnh bé khung vòm, thông tin tiệc kèm nút chỉ đường, đếm ngược ngày vui",
+            "Album 6 ảnh bé, form xác nhận tham dự + lời chúc, icon bướm/bánh/quà chuyển động xuyên suốt"
+        ],
+        "status": "",
+        "featured": false,
+        "priority": -4,
+        "downloads": 0,
+        "rating": 4.9,
+        "showInSlider": false,
+        "isPublic": false,
+        "updatedAt": "2026-12-24"
+    },
+    {
         "id": 371,
         "name": "Thiệp Cưới Phong Bì Màu Be — Ngày Chung Đôi",
         "slug": "thiep-cuoi-phong-bi-mau-be-ngay-chung-doi",
