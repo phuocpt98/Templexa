@@ -1402,7 +1402,7 @@ const PRODUCTS = [
     },
     {
         "id": 347,
-        "name": "Thôi Nôi Bé Dương — Khu Rừng Kỳ Diệu (Gấu Con)",
+        "name": "Thôi Nôi Bé Thư — Khu Rừng Kỳ Diệu (Gấu Con)",
         "slug": "thoi-noi-be-duong-gau-con-rung-xanh",
         "description": "Thiệp mời thôi nôi online phong cách giấy cắt rừng xanh: bìa ghép ảnh bé vào thân gấu con ngồi xe kéo gỗ, xe gỗ chạy theo nhịp cuộn trang qua cú mèo, gấu ngủ gật, đom đóm và nhà nấm tới bãi picnic. Thẻ cột mốc 1 năm, lưới 12 ảnh tròn trong vòng nguyệt quế lá, biển gỗ thông tin tiệc Nhà hàng Hoa Sữa, đếm ngược, xác nhận tham dự. Âm thanh guitar mộc, chim hót và gió thoảng mặc định tắt.",
         "category": "other",
@@ -1424,14 +1424,14 @@ const PRODUCTS = [
         ],
         "price": "",
         "images": [
-            "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/open.webp",
-            "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/cover.webp",
-            "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/sec-1.webp"
+            "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/open.webp?v=2",
+            "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/cover.webp?v=2",
+            "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/sec-1.webp?v=2"
         ],
-        "thumbnail": "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/open.webp",
-        "mobileView": "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/open.webp",
+        "thumbnail": "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/open.webp?v=2",
+        "mobileView": "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/shots/open.webp?v=2",
         "path": "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/",
-        "demoUrl": "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/index.html",
+        "demoUrl": "./products/Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh/index.html?v=2",
         "variants": [],
         "features": [
             "Xe gỗ chạy theo nhịp cuộn trang, ảnh bé ở bìa, cửa sổ vòng lá và lưới 12 ảnh tròn",
@@ -1450,7 +1450,7 @@ const PRODUCTS = [
     },
     {
         "id": 348,
-        "name": "Thôi Nôi Bé Dương — Chuyến Tàu Đêm Đến Vì Sao (Sao Nhỏ)",
+        "name": "Thôi Nôi Bé Mai — Chuyến Tàu Đêm Đến Vì Sao (Sao Nhỏ)",
         "slug": "thoi-noi-be-duong-sao-nho-dem-sao",
         "description": "Thiệp mời thôi nôi online phong cách giấy cắt đêm sao: bìa ghép ảnh bé vào thân đồ ngủ ôm gối mây ngồi trên lưng trăng khuyết, tàu ánh trăng chạy theo nhịp cuộn trang qua trăng đội mũ ngủ, chòm sao, sao băng tới ngôi sao lớn. Thẻ cột mốc 1 năm, lưới 12 ảnh tròn viền vàng, thông tin tiệc Nhà hàng Hoa Sữa, đếm ngược, xác nhận tham dự. Âm thanh nhạc hộp và chuông nhỏ mặc định tắt.",
         "category": "other",
@@ -1473,14 +1473,14 @@ const PRODUCTS = [
         ],
         "price": "",
         "images": [
-            "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/open.webp",
-            "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/cover.webp",
-            "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/sec-1.webp"
+            "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/open.webp?v=2",
+            "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/cover.webp?v=2",
+            "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/sec-1.webp?v=2"
         ],
-        "thumbnail": "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/open.webp",
-        "mobileView": "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/open.webp",
+        "thumbnail": "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/open.webp?v=2",
+        "mobileView": "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/shots/open.webp?v=2",
         "path": "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/",
-        "demoUrl": "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/index.html",
+        "demoUrl": "./products/Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao/index.html?v=2",
         "variants": [],
         "features": [
             "Tàu ánh trăng chạy theo nhịp cuộn trang, ảnh bé ở bìa, cửa sổ trăng và lưới 12 ảnh tròn",
@@ -7079,7 +7079,7 @@ const PRODUCTS = [
     },
     {
         id: 346,
-        name: 'Thôi Nôi Bé Dương — Chuyến Xe Đi Tìm Đại Dương (Cá Voi Nhỏ)',
+        name: 'Thôi Nôi Bé Quân — Chuyến Xe Đi Tìm Đại Dương (Cá Voi Nhỏ)',
         slug: 'thoi-noi-be-duong-ca-voi-nho-giay-cat',
         description: 'Thiệp mời thôi nôi online phong cách giấy cắt nhiều lớp: bìa ghép ảnh bé vào thân thủy thủ ngồi phao bơi cùng cá voi, xe vàng chạy theo nhịp cuộn trang qua mặt trời, mây, khinh khí cầu xuống bờ biển. Thẻ cột mốc 1 năm (cân nặng, chiều cao, răng, con thích, con biết), lưới 12 ảnh tròn phóng to được, thông tin tiệc Nhà hàng Hoa Sữa, đếm ngược, xác nhận tham dự. Âm thanh sóng biển và piano mặc định tắt.',
         category: 'other',
@@ -7089,14 +7089,14 @@ const PRODUCTS = [
         tags: ['thoi-noi', 'sinh-nhật', '1-tuoi', 'bé-trai', 'xe-di-tim-dai-duong', 'ca-voi-nho', 'giay-cat', 'paper-craft', 'countdown', 'rsvp', 'cuon-trang'],
         price: '',
         images: [
-            './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/open.webp',
-            './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/cover.webp',
-            './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/sec-1.webp',
+            './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/open.webp?v=2',
+            './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/cover.webp?v=2',
+            './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/sec-1.webp?v=2',
         ],
-        thumbnail: './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/open.webp',
-        mobileView: './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/open.webp',
+        thumbnail: './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/open.webp?v=2',
+        mobileView: './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/shots/open.webp?v=2',
         path: './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/',
-        demoUrl: './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/index.html',
+        demoUrl: './products/Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat/index.html?v=2',
         variants: [],
         features: [
             'Xe vàng chạy theo nhịp cuộn trang, ảnh bé ở bìa, cửa sổ xe và lưới 12 ảnh tròn',
