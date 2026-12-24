@@ -27,14 +27,14 @@ products/
 |------------|----------|------|--------|
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
-| **Invitation** | other | 75 | 65 |
-| **Invitation** | wedding | 116 | 80 |
+| **Invitation** | other | 76 | 66 |
+| **Invitation** | wedding | 109 | 73 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **317** | **271** |
+| | **Tong** | **311** | **265** |
 
 _Cap nhat tu data.js: 2026-12-24 — chay `node scripts/build-products-md.js` de sinh lai._
 
@@ -168,7 +168,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 283 | Lời Nhắn QR — Chibi Yêu Thương | `./loi-nhan/chibi-yeu-thuong` |  | public |
 | 284 | Lời Nhắn QR — Hoa Lá Nhẹ Nhàng | `./loi-nhan/hoa-la` |  | public |
 
-### Invitation / other (75)
+### Invitation / other (76)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
@@ -226,7 +226,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 311 | Thôi Nôi Nhân Mã — Mũi Tên Bay | `Invitation/Other/gen_311_thoi-noi-nhan-ma-mui-ten-bay` | thoi-noi | public |
 | 312 | Thiệp Thôi Nôi Cung Xử Nữ — Khu Vườn Nhỏ Của Bé | `Invitation/Other/gen_312_thoi-noi-xu-nu-khu-vuon-be-mat` | thoi-noi | public |
 | 313 | Thiệp Thôi Nôi Cung Thiên Bình — Bập Bênh Trên Mây | `Invitation/Other/gen_313_thoi-noi-thien-binh-bap-benh-tren-may` | thoi-noi | public |
-| 329 | Thiệp Thôi Nôi Bầu Trời Mây Xanh — Bé Gia Bảo | `Invitation/Other/gen_329_thoi-noi-bau-troi-may-xanh` | thoi-noi | public |
+| 329 | Thiệp Thôi Nôi Bầu Trời Mây Xanh — Bé Hoàng Nam | `Invitation/Other/gen_329_thoi-noi-bau-troi-may-xanh` | thoi-noi | public |
 | 330 | Thiệp Thôi Nôi Vườn Hoa Hồng — Bé An Nhiên | `Invitation/Other/gen_330_thoi-noi-vuon-hoa-hong` | thoi-noi | public |
 | 331 | Thiệp Thôi Nôi Đồ Chơi Sắc Màu — Bé Minh Khôi | `Invitation/Other/gen_331_thoi-noi-do-choi-sac-mau` | thoi-noi | public |
 | 332 | Thiệp Thôi Nôi Rừng Xanh Thú Nhỏ — Bé Bảo Ngọc | `Invitation/Other/gen_332_thoi-noi-rung-xanh-thu-nho` | thoi-noi | public |
@@ -238,27 +238,21 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 338 | Thiệp Sinh Nhật Bé — Phiêu Lưu Đáy Biển | `Invitation/Other/gen_338_sinh-nhat-day-bien-be-tom` | birthday | public |
 | 339 | Thiệp Sinh Nhật Hộp Quà Bóng Bay | `Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay` | birthday | public |
 | 340 | Thiệp Sinh Nhật Hồng Vàng Bóng Bay — Birthday | `Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay` | birthday | public |
-| 346 | Thôi Nôi Bé Dương — Chuyến Xe Đi Tìm Đại Dương (Cá Voi Nhỏ) | `Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat` | thoi-noi | public |
-| 347 | Thôi Nôi Bé Dương — Khu Rừng Kỳ Diệu (Gấu Con) | `Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh` | thoi-noi | public |
-| 348 | Thôi Nôi Bé Dương — Chuyến Tàu Đêm Đến Vì Sao (Sao Nhỏ) | `Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao` | thoi-noi | public |
+| 346 | Thôi Nôi Bé Quân — Chuyến Xe Đi Tìm Đại Dương (Cá Voi Nhỏ) | `Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat` | thoi-noi | public |
+| 347 | Thôi Nôi Bé Thư — Khu Rừng Kỳ Diệu (Gấu Con) | `Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh` | thoi-noi | public |
+| 348 | Thôi Nôi Bé Mai — Chuyến Tàu Đêm Đến Vì Sao (Sao Nhỏ) | `Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao` | thoi-noi | public |
 | 354 | Thiệp Party Team Nhung — Hồng Pastel Simba | `Invitation/Other/gen_354_party-team-nhung-hoang-hon-chrome` | luxury / party | public |
 | 363 | Thôi Nôi Bé Minh Anh — Caro Bé Tròn 1 Tuổi | `Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi` | playful / thoi-noi | public |
 | 364 | Thôi Nôi Bé Sóc — Wild One Safari | `Invitation/Other/gen_364_thoi-noi-wild-one-be-soc` | playful / thoi-noi | public |
 | 365 | Thôi Nôi Bé Rio — Chai Thư Đại Dương | `Invitation/Other/khach_chu-thien-duong` | thoi-noi | public |
 | 368 | Thôi Nôi Bé Gia Bảo — Nhật Ký Lưu Niệm | `Invitation/Other/gen_368_thoi-noi-camper-nhat-ky-luu-niem` | rustic / thoi-noi | public |
 | 370 | Thôi Nôi Bé Gấu — Khinh Khí Cầu ONEderful | `Invitation/Other/gen_370_thoi-noi-gau-khinh-khi-cau` | playful / thoi-noi | public |
+| 373 | Thôi Nôi Bé An Nhiên — Bướm Ma Thuật | `Invitation/Other/gen_373_thoi-noi-buom-ma-thuat` | playful / thoi-noi | public |
 
-### Invitation / wedding (116)
+### Invitation / wedding (109)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
-| 91 | Trang thiệp mời đám cưới hoa cổ điển | `Invitation/Wedding/Done_1_web_desktop_wedding_classic floral wedding invitaion` | vintage / wedding | public |
-| 92 | Trang thiệp mời đám cưới Boho của Sara & David | `Invitation/Wedding/Done_2_web_desktop_wedding_boho chic wedding invite` | modern / wedding | public |
-| 93 | Trang save the date phong cách lan tím sang trọng | `Invitation/Wedding/Done_3_web_desktop_wedding_luxury dark orchid invite` | luxury / wedding | public |
-| 94 | Trang thiệp mời cưới tối giản kiểu editorial (A + J) | `Invitation/Wedding/Done_4_web_desktop_wedding_minimalist editorial wedding invation` | minimalist / wedding | public |
-| 95 | Trang thiệp mời tiệc sang trọng Mary & Anno | `Invitation/Wedding/Done_5_web_desktop_wedding_lxxury dark mode celebration landing page` | luxury / wedding | public |
-| 96 | Trang thiệp mời đám cưới Mary & Anno | `Invitation/Wedding/Done_6_web_desktop_wedding_soft romantic floral wedding landing page` | floral / wedding | public |
-| 97 | Trang thiệp mời đám cưới Marcus & Elena | `Invitation/Wedding/Done_7_web_desktop_wedding_elegant wedding invitation` | modern / wedding | public |
 | 152 | Thiệp Cưới Classic Elegant — Minh Khang & Thu Hà | `Invitation/Wedding/gen_152_wedding-classic-elegant` | luxury / wedding | public |
 | 153 | Thiệp Cưới Rustic Garden — Đức Anh & Ngọc Linh | `Invitation/Wedding/gen_153_wedding-rustic-garden` | floral / wedding | public |
 | 154 | Thiệp Cưới Modern Minimalist — Hoàng Nam & Thuỳ Dung | `Invitation/Wedding/gen_154_wedding-modern-minimalist` | minimalist / wedding | public |

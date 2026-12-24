@@ -59,6 +59,12 @@ function sorted() {
         const aType = typeOrder[a.type] === undefined ? 3 : typeOrder[a.type];
         const bType = typeOrder[b.type] === undefined ? 3 : typeOrder[b.type];
         if (aType !== bType) return aType - bType;
+        // Best seller ghim cố định đầu trang (pinOrder 1..8); mẫu mới luôn xếp ngay sau list này
+        if (a.pinOrder != null || b.pinOrder != null) {
+            if (a.pinOrder == null) return 1;
+            if (b.pinOrder == null) return -1;
+            return a.pinOrder - b.pinOrder;
+        }
         if ((a.priority || 0) !== (b.priority || 0)) return (a.priority || 0) - (b.priority || 0);
         if (!!a.featured !== !!b.featured) return a.featured ? -1 : 1;
         if (rank(a) !== rank(b)) return rank(a) - rank(b);
