@@ -1031,12 +1031,12 @@ const PRODUCTS = [
         tags: ['website', 'invitation', 'wedding', 'custom', 'vintage', 'sage-green', 'polaroid', 'envelope'],
         price: '',
         images: [
-            './products/Invitation/Wedding/khach_1_v1/shots/open.webp',
+            './products/Invitation/Wedding/khach_1_v1/shots/open.webp?v=2',
             './products/Invitation/Wedding/khach_1_v1/shots/sec-1.webp',
             './products/Invitation/Wedding/khach_1_v1/shots/cover.webp',
         ],
-        thumbnail: './products/Invitation/Wedding/khach_1_v1/screen.webp',
-        mobileView: './products/Invitation/Wedding/khach_1_v1/shots/open.webp',
+        thumbnail: './products/Invitation/Wedding/khach_1_v1/shots/open.webp?v=2',
+        mobileView: './products/Invitation/Wedding/khach_1_v1/shots/open.webp?v=2',
         path: './products/Invitation/Wedding/khach_1_v1/',
         demoUrl: './products/Invitation/Wedding/khach_1_v1/index.html',
         variants: [],
@@ -1053,7 +1053,7 @@ const PRODUCTS = [
         rating: 4.8,
         showInSlider: false,
         isPublic: true,
-        updatedAt: '2026-08-23',
+        updatedAt: '2026-12-24',
     },
     {
         id: 355,
@@ -1436,7 +1436,7 @@ const PRODUCTS = [
             },
             {
                 id: 198,
-                thumbnail: './products/Invitation/Wedding/khach_1_v1/shots/open.webp',
+                thumbnail: './products/Invitation/Wedding/khach_1_v1/shots/open.webp?v=2',
                 demoUrl: './products/Invitation/Wedding/khach_1_v1/index.html',
                 label: 'Sage Green v1',
                 kind: 'sample',
