@@ -7020,13 +7020,13 @@ const PRODUCTS = [
         tags: ['birthday', 'sinh-nhật', 'tuổi-25', 'hop-qua', 'bong-bay', 'pastel', 'cute', 'countdown', 'rsvp', 'album', 'ban-do'],
         price: '',
         images: [
-            './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/shots/open.webp',
-            './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/shots/cover.webp',
+            './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/shots/open.webp?v=2',
+            './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/shots/cover.webp?v=2',
         ],
-        thumbnail: './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/og-cover.jpg',
-        mobileView: './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/shots/open.webp',
+        thumbnail: './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/og-cover.jpg?v=2',
+        mobileView: './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/shots/open.webp?v=2',
         path: './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/',
-        demoUrl: './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/index.html',
+        demoUrl: './products/Invitation/Other/gen_339_sinh-nhat-hop-qua-bong-bay/index.html?v=2',
         variants: [],
         features: [
             'Bìa hộp quà tím và bóng bay sắc màu, bấm "Mở quà" để mở thiệp, tên khách (?n=), nhạc phát khi mở',
@@ -7041,7 +7041,7 @@ const PRODUCTS = [
         rating: 4.9,
         showInSlider: false,
         isPublic: true,
-        updatedAt: '2026-10-21',
+        updatedAt: '2026-12-24',
     },
     {
         id: 340,
@@ -7055,12 +7055,12 @@ const PRODUCTS = [
         tags: ['birthday', 'sinh-nhật', 'hong', 'vang-kim', 'bong-bay', 'elegant', 'countdown', 'ban-do'],
         price: '',
         images: [
-            './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/shots/cover.webp',
+            './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/shots/cover.webp?v=2',
         ],
-        thumbnail: './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/og-cover.jpg',
-        mobileView: './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/shots/cover.webp',
+        thumbnail: './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/og-cover.jpg?v=2',
+        mobileView: './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/shots/cover.webp?v=2',
         path: './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/',
-        demoUrl: './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/index.html',
+        demoUrl: './products/Invitation/Other/gen_340_sinh-nhat-hong-vang-bong-bay/index.html?v=2',
         variants: [],
         features: [
             'Chữ Birthday nhũ vàng, bóng bay, ngôi sao, ảnh chân dung khung vàng',
@@ -7075,7 +7075,7 @@ const PRODUCTS = [
         rating: 4.9,
         showInSlider: false,
         isPublic: true,
-        updatedAt: '2026-10-21',
+        updatedAt: '2026-12-24',
     },
     {
         id: 346,
