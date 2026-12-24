@@ -27,14 +27,14 @@ products/
 |------------|----------|------|--------|
 | **Invitation** | digital-card | 3 | 3 |
 | **Invitation** | loi-nhan | 3 | 3 |
-| **Invitation** | other | 78 | 68 |
+| **Invitation** | other | 75 | 65 |
 | **Invitation** | wedding | 116 | 80 |
 | **Web** | e-commerce | 33 | 33 |
 | **Web** | education | 31 | 31 |
 | **Web** | onepage | 26 | 26 |
 | **Web** | portfolio | 25 | 25 |
 | **Google-sheet** | e-commerce | 5 | 5 |
-| | **Tong** | **320** | **274** |
+| | **Tong** | **317** | **271** |
 
 _Cap nhat tu data.js: 2026-12-24 — chay `node scripts/build-products-md.js` de sinh lai._
 
@@ -168,7 +168,7 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 283 | Lời Nhắn QR — Chibi Yêu Thương | `./loi-nhan/chibi-yeu-thuong` |  | public |
 | 284 | Lời Nhắn QR — Hoa Lá Nhẹ Nhàng | `./loi-nhan/hoa-la` |  | public |
 
-### Invitation / other (78)
+### Invitation / other (75)
 
 | ID | Ten | Folder | Style / Event | Trang thai |
 |----|-----|--------|---------------|------------|
@@ -241,9 +241,6 @@ DU LIEU TRONG data.csv  >  DU LIEU TU QUET FOLDER  >  GIA TRI MAC DINH
 | 346 | Thôi Nôi Bé Dương — Chuyến Xe Đi Tìm Đại Dương (Cá Voi Nhỏ) | `Invitation/Other/gen_346_thoi-noi-ca-voi-nho-giay-cat` | thoi-noi | public |
 | 347 | Thôi Nôi Bé Dương — Khu Rừng Kỳ Diệu (Gấu Con) | `Invitation/Other/gen_347_thoi-noi-gau-con-rung-xanh` | thoi-noi | public |
 | 348 | Thôi Nôi Bé Dương — Chuyến Tàu Đêm Đến Vì Sao (Sao Nhỏ) | `Invitation/Other/gen_348_thoi-noi-sao-nho-dem-sao` | thoi-noi | public |
-| 349 | Thôi Nôi Bé Dương — Chai Thư Từ Đại Dương | `Invitation/Other/gen_349_thu-trong-chai` | thoi-noi | public |
-| 350 | Thôi Nôi Bé Dương — Bản Đồ Kho Báu | `Invitation/Other/gen_350_ban-do-kho-bau` | thoi-noi | public |
-| 352 | Thôi Nôi Bé Dương — Chai Thư & Chim Rio | `Invitation/Other/gen_352_thu-trong-chai-chim-rio` | thoi-noi | public |
 | 354 | Thiệp Party Team Nhung — Hồng Pastel Simba | `Invitation/Other/gen_354_party-team-nhung-hoang-hon-chrome` | luxury / party | public |
 | 363 | Thôi Nôi Bé Minh Anh — Caro Bé Tròn 1 Tuổi | `Invitation/Other/gen_363_thoi-noi-caro-be-tron-mot-tuoi` | playful / thoi-noi | public |
 | 364 | Thôi Nôi Bé Sóc — Wild One Safari | `Invitation/Other/gen_364_thoi-noi-wild-one-be-soc` | playful / thoi-noi | public |
