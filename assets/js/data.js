@@ -1687,7 +1687,7 @@ const PRODUCTS = [
         "downloads": 0,
         "rating": 4.9,
         "showInSlider": false,
-        "isPublic": false,
+        "isPublic": true,
         "updatedAt": "2026-12-24"
     },
     {
