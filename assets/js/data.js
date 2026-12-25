@@ -5119,14 +5119,14 @@ const PRODUCTS = [
         tags: ['birthday', 'thôi-nôi', 'baby', '1-tuoi', 'pastel', 'dreamy', 'pink', 'cream', 'floral', 'cute'],
         price: '',
         images: [
-            './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/shots/open.webp?v=2',
+            './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/shots/open.webp?v=3',
             './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/shots/sec-1.webp',
             './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/shots/cover.webp',
         ],
         thumbnail: './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/screen.webp',
-        mobileView: './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/shots/open.webp?v=2',
+        mobileView: './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/shots/open.webp?v=3',
         path: './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/',
-        demoUrl: './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/index.html?v=2',
+        demoUrl: './products/Invitation/Other/gen_231_thoi-noi-be-mimi-pastel/index.html?v=3',
         variants: [],
         features: [
             'Pastel dreamy pink-cream, wreath hoa hồng + ảnh tròn cover',
@@ -5141,7 +5141,7 @@ const PRODUCTS = [
         rating: 4.9,
         showInSlider: false,
         isPublic: true,
-        updatedAt: '2026-08-23',
+        updatedAt: '2026-12-25',
     },
     {
         id: 234,
