@@ -2144,18 +2144,18 @@ const PRODUCTS = [
         tags: ['website', 'invitation', 'wedding', 'sage-green', 'gold', 'elegant', 'khach'],
         price: '',
         images: [
-            './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/open.webp',
+            './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/cover.webp?v=2',
+            './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/open.webp?v=2',
             './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/sec-1.webp',
-            './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/cover.webp',
         ],
-        thumbnail: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/couple_1.webp',
-        mobileView: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/open.webp',
+        thumbnail: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/cover.webp?v=2',
+        mobileView: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/cover.webp?v=2',
         path: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/',
         demoUrl: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/code.html',
         variants: [
             {
                 id: 241,
-                thumbnail: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/open.webp',
+                thumbnail: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/shots/cover.webp?v=2',
                 demoUrl: './products/Invitation/Wedding/khach_quynhthuong_kimvuong/code.html',
                 label: 'Mẫu gốc',
                 kind: 'master',
@@ -2216,7 +2216,7 @@ const PRODUCTS = [
         rating: 4.8,
         showInSlider: false,
         isPublic: true,
-        updatedAt: '2026-08-23',
+        updatedAt: '2026-12-25',
     },
     {
         id: 242,
