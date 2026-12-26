@@ -192,6 +192,7 @@ function copyHTML(l) {
     const blocks = l.body.map((b) => {
         if (b.h2) return `                <h2>${fill(b.h2, l)}</h2>`;
         if (b.ul) return `                <ul class="landing-copy-list">\n` + b.ul.map((li) => `                    <li>${fill(li, l)}</li>`).join('\n') + `\n                </ul>`;
+        if (b.ol) return `                <ol class="landing-copy-list landing-copy-steps">\n` + b.ol.map((li) => `                    <li>${fill(li, l)}</li>`).join('\n') + `\n                </ol>`;
         if (b.table) {
             const head = b.table.head.map((c) => `<th>${fill(c, l)}</th>`).join('');
             const rows = b.table.rows.map((r) => `                        <tr>${r.map((c) => `<td>${fill(c, l)}</td>`).join('')}</tr>`).join('\n');
@@ -335,7 +336,7 @@ function build(l) {
     const items = listOf(l);
     if (!items.length) throw new Error(`${l.slug}: không có mẫu nào khớp bộ lọc`);
 
-    const w = l.body.reduce((n, b) => n + (b.ul ? b.ul.reduce((m, li) => m + words(fill(li, l)), 0)
+    const w = l.body.reduce((n, b) => n + ((b.ul || b.ol) ? (b.ul || b.ol).reduce((m, li) => m + words(fill(li, l)), 0)
         : b.table ? [...b.table.head, ...b.table.rows.flat()].reduce((m, c) => m + words(fill(c, l)), 0)
         : words(fill(b.p || b.h2, l))), 0);
     const wordsMax = l.wordsMax || WORDS_MAX;
@@ -431,7 +432,7 @@ function buildHub() {
 buildHub();
 
 // ── Bảng LANDING_MAP cho products.js (canonical + href chip lọc) ───────────────
-const mapEntries = LANDINGS.map((l) => {
+const mapEntries = LANDINGS.filter((l) => !l.noMap).map((l) => {
     const key = l.style ? `${l.category}|style:${l.style}` : l.event ? `${l.category}|event:${l.event}` : l.category;
     return `    '${key}': '${l.slug}',`;
 }).join('\n');
