@@ -155,7 +155,9 @@ function crumbs(l) {
 }
 
 function jsonLd(l) {
-    const items = listOf(l).slice(0, PER_PAGE);
+    // itemListAll: khai đủ mọi mẫu trong ItemList JSON-LD (lưới HTML vẫn PER_PAGE đầu,
+    // phần còn lại JS render). Dùng cho landing là trang đích SEO duy nhất của mảng.
+    const items = l.itemListAll ? listOf(l) : listOf(l).slice(0, PER_PAGE);
     const chain = crumbs(l);
     return {
         '@context': 'https://schema.org',
@@ -190,6 +192,11 @@ function copyHTML(l) {
     const blocks = l.body.map((b) => {
         if (b.h2) return `                <h2>${fill(b.h2, l)}</h2>`;
         if (b.ul) return `                <ul class="landing-copy-list">\n` + b.ul.map((li) => `                    <li>${fill(li, l)}</li>`).join('\n') + `\n                </ul>`;
+        if (b.table) {
+            const head = b.table.head.map((c) => `<th>${fill(c, l)}</th>`).join('');
+            const rows = b.table.rows.map((r) => `                        <tr>${r.map((c) => `<td>${fill(c, l)}</td>`).join('')}</tr>`).join('\n');
+            return `                <div class="landing-tbl-scroll">\n                    <table class="landing-price-table">\n                        <thead><tr>${head}</tr></thead>\n                        <tbody>\n${rows}\n                        </tbody>\n                    </table>\n                </div>`;
+        }
         return `                <p>${fill(b.p, l)}</p>`;
     }).join('\n');
 
@@ -251,8 +258,9 @@ if (fs.existsSync(HUB_FAQ_FILE)) {
 
 function checkFaq(l) {
     if (!l.faq) return;
-    if (!Array.isArray(l.faq) || l.faq.length < FAQ_MIN || l.faq.length > FAQ_MAX) {
-        throw new Error(`${l.slug}: faq cần ${FAQ_MIN}–${FAQ_MAX} câu (đang ${Array.isArray(l.faq) ? l.faq.length : 'sai kiểu'})`);
+    const faqMax = l.faqMax || FAQ_MAX;
+    if (!Array.isArray(l.faq) || l.faq.length < FAQ_MIN || l.faq.length > faqMax) {
+        throw new Error(`${l.slug}: faq cần ${FAQ_MIN}–${faqMax} câu (đang ${Array.isArray(l.faq) ? l.faq.length : 'sai kiểu'})`);
     }
     l.faq.forEach((f, i) => {
         if (!f.q || !f.a) throw new Error(`${l.slug}: faq[${i}] thiếu q hoặc a`);
@@ -327,8 +335,11 @@ function build(l) {
     const items = listOf(l);
     if (!items.length) throw new Error(`${l.slug}: không có mẫu nào khớp bộ lọc`);
 
-    const w = l.body.reduce((n, b) => n + (b.ul ? b.ul.reduce((m, li) => m + words(fill(li, l)), 0) : words(fill(b.p || b.h2, l))), 0);
-    if (w < WORDS_MIN || w > WORDS_MAX) throw new Error(`${l.slug}: intro ${w} từ, cần ${WORDS_MIN}–${WORDS_MAX} từ`);
+    const w = l.body.reduce((n, b) => n + (b.ul ? b.ul.reduce((m, li) => m + words(fill(li, l)), 0)
+        : b.table ? [...b.table.head, ...b.table.rows.flat()].reduce((m, c) => m + words(fill(c, l)), 0)
+        : words(fill(b.p || b.h2, l))), 0);
+    const wordsMax = l.wordsMax || WORDS_MAX;
+    if (w < WORDS_MIN || w > wordsMax) throw new Error(`${l.slug}: intro ${w} từ, cần ${WORDS_MIN}–${wordsMax} từ`);
     if (l.related.length < 3) throw new Error(`${l.slug}: cần >= 3 link chéo`);
     checkFaq(l);
 
