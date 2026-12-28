@@ -415,20 +415,19 @@
       box-sizing: border-box;
       max-width: var(--canvas-phone-max-width, 430px);
       width: 100%;
-      padding: 0 16px;
+      height: calc(33.333vh - 60px);
       position: fixed;
       bottom: 60px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 78;
       pointer-events: none;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
       transition: opacity 0.3s ease;
     }
     .guestbook-live-comment {
+      position: absolute;
+      left: 16px;
+      bottom: 0;
       background: var(--live-comment-bg);
       color: var(--live-comment-color);
       backdrop-filter: blur(4px);
@@ -439,13 +438,12 @@
       max-width: 270px;
       word-break: break-word;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-      animation: liveCommentIn 0.35s ease-out;
+      opacity: 0;
+      will-change: transform, opacity;
     }
     .guestbook-live-comment strong { font-weight: 600; margin-right: 4px; }
-    @keyframes liveCommentIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    #guestbook-live-comments.wishes-away { opacity: 0; }
+    /* Bay len dung moc 1/3 man hinh tu day la an han: JS tinh quang duong theo chieu cao tung bong */
 
     .card-live-message-toolbar {
       --toolbar-btn-bg: rgba(110, 96, 102, 0.56);
@@ -1633,26 +1631,187 @@
             '</time></div><p class="wish-item__msg">' + escHtml(w.message) + '</p></li>';
         }).join('');
       }
-      function renderLiveComment(entry) {
-        if (!entry) return;
-        liveCommentsEl.innerHTML =
-          '<div class="guestbook-live-comment"><strong>' + escHtml(entry.name) + ':</strong>' +
-          escHtml(entry.message) + '</div>';
-      }
+      /* Lời chúc tải từ Sheet ngay từ đầu trang, nhưng chỉ chạy khi khách
+         cuộn tới cuối trang: từng lời chúc bay từ dưới lên như bình luận,
+         tới đúng mốc 1/3 màn hình từ đáy là ẩn hẳn, không bay cao hơn; hết 1 vòng đợi 3 giây rồi
+         lặp lại danh sách. Cuộn đi chỗ khác thì ẩn + tạm dừng, quay lại
+         chạy tiếp đúng chỗ đang dở. */
+      var wishesLoaded = false;
+      var wishStreamStarted = false;
+      var wishStreamActive = false;
+      var wishStreamItems = [];
+      var wishStreamIdx = 0;
+      var wishActiveBubbles = 0;
+      var wishLoops = 0;
+      var wishTimer = null;
+      var wishTimerAction = null;
+      var wishTimerDue = 0;
+      var wishTimerRemaining = 0;
+      var WISH_SPEED_PX_S = 28; /* moi bong cung toc do px/s de khong de nhau */
+      var WISH_GAP_PX = 16;
+      var wishLastSpawnAt = 0;
+      var wishLastBubbleH = 0;
+      var wishAnimations = [];
+      var WISH_LOOP_WAIT_MS = 3000;
 
-      var liveIdx = 0;
-      function rotateLiveComments() {
-        var items = getWishes();
-        if (!items.length) return;
-        renderLiveComment(items[liveIdx % items.length]);
-        liveIdx++;
+      function nearPageBottom() {
+        var docEl = doc.documentElement;
+        var scrollY = window.scrollY || docEl.scrollTop || 0;
+        var height = Math.max(docEl.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+        return height - (scrollY + window.innerHeight) < 700;
       }
+      function clearWishTimer() {
+        if (wishTimer) { clearTimeout(wishTimer); wishTimer = null; }
+      }
+      function scheduleWish(action, delay) {
+        clearWishTimer();
+        wishTimerAction = action;
+        wishTimerRemaining = delay;
+        wishTimerDue = Date.now() + delay;
+        wishTimer = setTimeout(function () {
+          wishTimer = null;
+          var act = wishTimerAction; wishTimerAction = null;
+          if (!wishStreamActive) { wishTimerAction = act; wishTimerRemaining = 0; return; }
+          if (act === 'spawn') wishSpawnStep();
+          else if (act === 'loop') wishRestartLoop();
+        }, delay);
+      }
+      function spawnLiveComment(entry) {
+        if (!entry || !liveCommentsEl) return 0;
+        var div = doc.createElement('div');
+        div.className = 'guestbook-live-comment';
+        div.innerHTML = '<strong>' + escHtml(entry.name) + ':</strong>' + escHtml(entry.message);
+        liveCommentsEl.appendChild(div);
+        wishActiveBubbles++;
+        /* Moc an: mep tren bong bong cham dung 1/3 chieu cao man hinh
+           tinh tu day la opacity = 0, khong bay cao hon. Container nam
+           tren toolbar 60px nen quang duong = innerHeight/3 - 60 - cao bong. */
+        var bubbleH = div.offsetHeight || 40;
+        var travel = Math.max(24, window.innerHeight / 3 - 60 - bubbleH);
+        var duration = travel / WISH_SPEED_PX_S * 1000;
+        /* Transform tuyen tinh suot hanh trinh: toc do khong doi */
+        var anim = div.animate([
+          { opacity: 0, transform: 'translateY(0px)', offset: 0 },
+          { opacity: 1, transform: 'translateY(' + (-travel * 0.08) + 'px)', offset: 0.08 },
+          { opacity: 1, transform: 'translateY(' + (-travel * 0.62) + 'px)', offset: 0.62 },
+          { opacity: 0, transform: 'translateY(' + (-travel) + 'px)', offset: 1 }
+        ], { duration: duration, easing: 'linear', fill: 'forwards' });
+        if (!wishStreamActive) anim.pause();
+        wishAnimations.push(anim);
+        wishLastSpawnAt = Date.now();
+        wishLastBubbleH = bubbleH;
+        anim.onfinish = function () {
+          div.remove();
+          wishActiveBubbles = Math.max(0, wishActiveBubbles - 1);
+          var i = wishAnimations.indexOf(anim);
+          if (i >= 0) wishAnimations.splice(i, 1);
+          maybeScheduleLoop();
+        };
+        /* Bong sau chi xuat hien khi bong truoc da bay qua chieu cao cua
+           no + khoang cach, cung toc do nen khong bao gio de nhau. */
+        return Math.ceil((bubbleH + WISH_GAP_PX) / WISH_SPEED_PX_S * 1000);
+      }
+      function measureWishBubble(entry) {
+        var probe = doc.createElement('div');
+        probe.className = 'guestbook-live-comment';
+        probe.style.visibility = 'hidden';
+        probe.innerHTML = '<strong>' + escHtml(entry.name) + ':</strong>' + escHtml(entry.message);
+        liveCommentsEl.appendChild(probe);
+        var h = probe.offsetHeight || 40;
+        probe.remove();
+        return h;
+      }
+      /* Bong sau chi duoc xuat hien khi bong truoc da bay len du
+         chieu cao cua CHINH bong sau + khoang cach (bong dai 2-3 dong
+         can cho lau hon), cung toc do nen khong bao gio de nhau. */
+      function wishSpawnDelay(nextEntry) {
+        if (!wishLastSpawnAt || !nextEntry) return 0;
+        var need = (measureWishBubble(nextEntry) + WISH_GAP_PX) / WISH_SPEED_PX_S * 1000;
+        return Math.max(0, need - (Date.now() - wishLastSpawnAt));
+      }
+      function appendLiveComment(entry) {
+        /* Lời chúc khách vừa gửi: bay lên ngay nếu đang ở cuối trang,
+           đồng thời nối vào danh sách để vòng sau vẫn có. */
+        if (wishStreamStarted) {
+          wishStreamItems.push(entry);
+          if (wishStreamActive) {
+            var waitMs = wishSpawnDelay(entry);
+            if (waitMs > 0) setTimeout(function () { if (wishStreamActive) spawnLiveComment(entry); }, waitMs);
+            else spawnLiveComment(entry);
+          }
+        }
+      }
+      function maybeScheduleLoop() {
+        if (!wishStreamStarted || wishTimer || wishTimerAction) return;
+        if (wishStreamIdx >= wishStreamItems.length && wishActiveBubbles === 0) {
+          if (wishStreamActive) scheduleWish('loop', WISH_LOOP_WAIT_MS);
+          else { wishTimerAction = 'loop'; wishTimerRemaining = WISH_LOOP_WAIT_MS; }
+        }
+      }
+      function wishSpawnStep() {
+        if (!wishStreamActive) return;
+        if (wishStreamIdx < wishStreamItems.length) {
+          var waitMs = wishSpawnDelay(wishStreamItems[wishStreamIdx]);
+          if (waitMs > 0) { scheduleWish('spawn', waitMs); return; }
+          spawnLiveComment(wishStreamItems[wishStreamIdx]);
+          wishStreamIdx++;
+        }
+        if (wishStreamIdx < wishStreamItems.length) {
+          scheduleWish('spawn', wishSpawnDelay(wishStreamItems[wishStreamIdx]));
+        } else {
+          maybeScheduleLoop();
+        }
+      }
+      function wishRestartLoop() {
+        if (!wishStreamActive) return;
+        wishStreamItems = getWishes().slice().reverse(); /* cũ -> mới, gồm lời chúc mới */
+        wishStreamIdx = 0;
+        wishLoops++;
+        if (wishStreamItems.length) wishSpawnStep();
+      }
+      function startWishStream() {
+        if (wishStreamStarted || !wishesLoaded) return;
+        wishStreamItems = getWishes().slice().reverse(); /* cũ -> mới như bình luận */
+        if (!wishStreamItems.length) return;
+        wishStreamStarted = true;
+        wishSpawnStep();
+      }
+      function checkWishZone() {
+        var near = nearPageBottom();
+        if (near === wishStreamActive && (wishStreamStarted || !near)) {
+          if (liveCommentsEl) liveCommentsEl.classList.toggle('wishes-away', wishStreamStarted && !near);
+          return;
+        }
+        wishStreamActive = near;
+        if (liveCommentsEl) liveCommentsEl.classList.toggle('wishes-away', wishStreamStarted && !near);
+        wishAnimations.forEach(function (a) { try { near ? a.play() : a.pause(); } catch (_) {} });
+        if (near) {
+          if (!wishStreamStarted) { startWishStream(); return; }
+          if (wishTimerAction && !wishTimer) {
+            scheduleWish(wishTimerAction, wishTimerRemaining);
+          } else if (!wishTimer) {
+            maybeScheduleLoop();
+          }
+        } else if (wishTimer) {
+          /* Tạm dừng: giữ thời gian còn lại, quay lại chạy tiếp */
+          wishTimerRemaining = Math.max(0, wishTimerDue - Date.now());
+          clearWishTimer();
+        }
+      }
+      window.__wishStreamState = function () {
+        return { loaded: wishesLoaded, started: wishStreamStarted, active: wishStreamActive,
+          shown: wishStreamIdx, total: wishStreamItems.length, loops: wishLoops,
+          visible: liveCommentsEl ? liveCommentsEl.children.length : 0,
+          pending: wishTimerAction };
+      };
       renderWishList();
-      rotateLiveComments();
-      setInterval(rotateLiveComments, 5500);
       document.addEventListener('sheet-wishes-loaded', function () {
-        renderWishList(); liveIdx = 0; rotateLiveComments();
+        wishesLoaded = true;
+        renderWishList();
+        checkWishZone();
       });
+      window.addEventListener('scroll', checkWishZone, { passive: true });
+      window.addEventListener('resize', checkWishZone);
 
       doc.getElementById('openGuestbookBtn').addEventListener('click', function () {
         renderWishList();
@@ -1681,7 +1840,7 @@
         gbStatus.className = 'form-status';
         gbStatus.textContent = 'Cảm ơn bạn! Lời chúc đã được gửi tới Đỗ Nhài & Vũ Minh.';
         renderWishList();
-        renderLiveComment(entry);
+        if (wishStreamStarted) appendLiveComment(entry);
         showToast('Đã gửi lời chúc!');
       });
 
@@ -1787,7 +1946,11 @@ sides.addEventListener('click',open,{once:true});sides.addEventListener('touchen
       function postSheet(cols) {
         if (window.sheetsAPI && CFG.sheetId) sheetsAPI.post(CFG.sheetId, cols).catch(function () {});
       }
-      if (window.sheetsAPI && CFG.sheetId) {
+      /* Tải lời chúc từ Sheet ngay từ đầu; chỉ hiện bay lên khi cuộn tới cuối trang */
+      var sheetWishesRequested = false;
+      function loadSheetWishes() {
+        if (sheetWishesRequested || !window.sheetsAPI || !CFG.sheetId) return;
+        sheetWishesRequested = true;
         sheetsAPI.get(CFG.sheetId).then(function (rows) {
           var wishes = (rows || []).filter(function (r) {
             var name = String(r.A || '').trim();
@@ -1801,8 +1964,9 @@ sides.addEventListener('click',open,{once:true});sides.addEventListener('touchen
           }).reverse();
           window.__sheetWishes = wishes;
           document.dispatchEvent(new Event('sheet-wishes-loaded'));
-        }).catch(function () {});
+        }).catch(function () { sheetWishesRequested = false; setTimeout(loadSheetWishes, 4000); });
       }
+      loadSheetWishes();
       var rsvpForm = document.getElementById('rsvpForm');
       if (rsvpForm) document.addEventListener('submit', function (e) { if (e.target !== rsvpForm) return;
         var name = rsvpForm.elements.name.value.trim();
