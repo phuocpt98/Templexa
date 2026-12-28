@@ -439,11 +439,13 @@
       max-width: 270px;
       word-break: break-word;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-      animation: liveCommentIn 0.35s ease-out;
+      animation: liveCommentIn 0.85s ease-out;
     }
     .guestbook-live-comment strong { font-weight: 600; margin-right: 4px; }
+    .guestbook-live-comment.is-leaving { opacity: 0; transition: opacity 0.6s ease; }
+    #guestbook-live-comments.wishes-away { opacity: 0; }
     @keyframes liveCommentIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
@@ -1633,26 +1635,81 @@
             '</time></div><p class="wish-item__msg">' + escHtml(w.message) + '</p></li>';
         }).join('');
       }
-      function renderLiveComment(entry) {
-        if (!entry) return;
-        liveCommentsEl.innerHTML =
-          '<div class="guestbook-live-comment"><strong>' + escHtml(entry.name) + ':</strong>' +
-          escHtml(entry.message) + '</div>';
-      }
+      /* Lời chúc chỉ tải + hiện khi khách cuộn tới cuối trang.
+         Từng lời chúc trồi lên nối tiếp như bình luận, nhịp chậm;
+         cuộn đi rồi quay lại giữ nguyên trạng thái, không chạy lại từ đầu. */
+      var wishesLoaded = false;
+      var wishStreamStarted = false;
+      var wishStreamItems = [];
+      var wishStreamIdx = 0;
+      var wishStreamTimer = null;
+      var WISH_STREAM_MS = 2800;
+      var WISH_MAX_VISIBLE = 4;
 
-      var liveIdx = 0;
-      function rotateLiveComments() {
-        var items = getWishes();
-        if (!items.length) return;
-        renderLiveComment(items[liveIdx % items.length]);
-        liveIdx++;
+      function nearPageBottom() {
+        var docEl = doc.documentElement;
+        var scrollY = window.scrollY || docEl.scrollTop || 0;
+        var height = Math.max(docEl.scrollHeight, doc.body ? doc.body.scrollHeight : 0);
+        return height - (scrollY + window.innerHeight) < 700;
       }
+      function appendLiveComment(entry) {
+        if (!entry || !liveCommentsEl) return;
+        var div = doc.createElement('div');
+        div.className = 'guestbook-live-comment';
+        div.innerHTML = '<strong>' + escHtml(entry.name) + ':</strong>' + escHtml(entry.message);
+        liveCommentsEl.appendChild(div);
+        while (liveCommentsEl.children.length > WISH_MAX_VISIBLE) {
+          var first = liveCommentsEl.children[0];
+          first.classList.add('is-leaving');
+          (function (el) { setTimeout(function () { el.remove(); }, 650); })(first);
+          break;
+        }
+      }
+      function wishStreamStep() {
+        if (wishStreamIdx >= wishStreamItems.length) {
+          clearInterval(wishStreamTimer); wishStreamTimer = null; return;
+        }
+        appendLiveComment(wishStreamItems[wishStreamIdx]);
+        wishStreamIdx++;
+        if (wishStreamIdx >= wishStreamItems.length) {
+          clearInterval(wishStreamTimer); wishStreamTimer = null;
+        }
+      }
+      function startWishStream() {
+        if (wishStreamStarted || !wishesLoaded) return;
+        wishStreamItems = getWishes().slice().reverse(); /* cũ -> mới như bình luận */
+        if (!wishStreamItems.length) return;
+        wishStreamStarted = true;
+        wishStreamStep();
+        if (wishStreamIdx < wishStreamItems.length) {
+          wishStreamTimer = setInterval(wishStreamStep, WISH_STREAM_MS);
+        }
+      }
+      function checkWishZone() {
+        var near = nearPageBottom();
+        if (liveCommentsEl) liveCommentsEl.classList.toggle('wishes-away', wishStreamStarted && !near);
+        if (near) {
+          startWishStream();
+          if (wishStreamStarted && !wishStreamTimer && wishStreamIdx < wishStreamItems.length) {
+            wishStreamTimer = setInterval(wishStreamStep, WISH_STREAM_MS);
+          }
+        } else if (wishStreamTimer) {
+          clearInterval(wishStreamTimer); wishStreamTimer = null; /* tạm dừng, quay lại chạy tiếp */
+        }
+      }
+      window.__wishStreamState = function () {
+        return { loaded: wishesLoaded, started: wishStreamStarted,
+          shown: wishStreamIdx, total: wishStreamItems.length,
+          visible: liveCommentsEl ? liveCommentsEl.children.length : 0 };
+      };
       renderWishList();
-      rotateLiveComments();
-      setInterval(rotateLiveComments, 5500);
       document.addEventListener('sheet-wishes-loaded', function () {
-        renderWishList(); liveIdx = 0; rotateLiveComments();
+        wishesLoaded = true;
+        renderWishList();
+        checkWishZone();
       });
+      window.addEventListener('scroll', checkWishZone, { passive: true });
+      window.addEventListener('resize', checkWishZone);
 
       doc.getElementById('openGuestbookBtn').addEventListener('click', function () {
         renderWishList();
@@ -1681,7 +1738,7 @@
         gbStatus.className = 'form-status';
         gbStatus.textContent = 'Cảm ơn bạn! Lời chúc đã được gửi tới Đỗ Nhài & Vũ Minh.';
         renderWishList();
-        renderLiveComment(entry);
+        if (wishStreamStarted) appendLiveComment(entry);
         showToast('Đã gửi lời chúc!');
       });
 
@@ -1787,7 +1844,11 @@ sides.addEventListener('click',open,{once:true});sides.addEventListener('touchen
       function postSheet(cols) {
         if (window.sheetsAPI && CFG.sheetId) sheetsAPI.post(CFG.sheetId, cols).catch(function () {});
       }
-      if (window.sheetsAPI && CFG.sheetId) {
+      /* Tải lời chúc từ Sheet ngay từ đầu; chỉ hiện bay lên khi cuộn tới cuối trang */
+      var sheetWishesRequested = false;
+      function loadSheetWishes() {
+        if (sheetWishesRequested || !window.sheetsAPI || !CFG.sheetId) return;
+        sheetWishesRequested = true;
         sheetsAPI.get(CFG.sheetId).then(function (rows) {
           var wishes = (rows || []).filter(function (r) {
             var name = String(r.A || '').trim();
@@ -1801,8 +1862,9 @@ sides.addEventListener('click',open,{once:true});sides.addEventListener('touchen
           }).reverse();
           window.__sheetWishes = wishes;
           document.dispatchEvent(new Event('sheet-wishes-loaded'));
-        }).catch(function () {});
+        }).catch(function () { sheetWishesRequested = false; setTimeout(loadSheetWishes, 4000); });
       }
+      loadSheetWishes();
       var rsvpForm = document.getElementById('rsvpForm');
       if (rsvpForm) document.addEventListener('submit', function (e) { if (e.target !== rsvpForm) return;
         var name = rsvpForm.elements.name.value.trim();
