@@ -409,4 +409,11 @@ var WEDDING = {
         description: 'Thiệp cưới online của Đỗ Nhài ♥ Vũ Minh — Trân trọng kính mời quý khách đến dự Lễ Vu Quy 09:00 Thứ Bảy 09/01/2027 tại Tư Gia Nhà Gái, Xã Nam Minh, Ninh Bình.',
         image: '../../products/Invitation/Wedding/khach_do-nhai-vu-minh/og-cover.jpg',
     },
+    // Thành Đạt & Khánh Bằng — job-thanh-dat-khanh-bang (mẫu 198)
+    'thanh-dat-khanh-bang': {
+        src: '../../products/Invitation/Wedding/khach_thanh-dat-khanh-bang/index.html',
+        title: 'Thiệp Cưới Thành Đạt ♥ Khánh Bằng',
+        description: 'Thiệp cưới online của Thành Đạt & Khánh Bằng — Trân trọng kính mời quý khách đến dự Lễ Cưới 17:00 Chủ Nhật 17/01/2027 tại KĐT Quang Minh City, Phường Thuỷ Nguyên, Hải Phòng.',
+        image: '../../products/Invitation/Wedding/khach_thanh-dat-khanh-bang/customer/og-cover.jpg',
+    },
 };
