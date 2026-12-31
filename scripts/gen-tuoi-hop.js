@@ -392,7 +392,7 @@ ${faq.map(([q, a]) => `                    <details><summary>${esc(q)}</summary>
                 </details>
                 <div class="bp-aside-card">
                     <h4>Thiệp cưới online</h4>
-                    <p>Hợp tuổi, chọn ngày xong — tới lúc gửi thiệp. Hơn 50 mẫu có đếm ngược, bản đồ, xác nhận tham dự. Giao trong 24h.</p>
+                    <p>Hợp tuổi, chọn ngày xong — tới lúc gửi thiệp. Hơn 50 mẫu có đếm ngược, bản đồ, xác nhận tham dự. Xem demo trực tiếp.</p>
                     <a class="bl-btn" href="../thiep-cuoi.html">Xem mẫu thiệp</a>
                 </div>
             </aside>

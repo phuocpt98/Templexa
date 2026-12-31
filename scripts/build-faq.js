@@ -55,7 +55,7 @@ const webpage = {
     '@type': 'WebPage',
     '@id': PAGE_URL,
     'name': 'Câu hỏi thường gặp về thiệp cưới online — Templexa',
-    'description': `Giải đáp ${allItems.length} câu hỏi về thiệp cưới online: giá từ 150.000đ, làm trong 24h, cách gửi cho khách, RSVP, QR mừng cưới, thiệp thôi nôi, sinh nhật.`,
+    'description': `Giải đáp ${allItems.length} câu hỏi về thiệp cưới online: tính năng thiệp, cách gửi cho khách, RSVP, QR mừng cưới, thiệp thôi nôi, sinh nhật.`,
     'inLanguage': 'vi',
     'dateModified': faq.updated,
     'isPartOf': { '@type': 'WebSite', 'name': 'Templexa', 'url': SITE },
@@ -86,8 +86,8 @@ const html = `<!DOCTYPE html>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Câu Hỏi Thường Gặp Về Thiệp Cưới Online — Templexa</title>
-    <meta name="description" content="Giải đáp ${allItems.length} câu hỏi về thiệp cưới online: giá từ 150.000đ, làm trong 24h, cách gửi cho khách, RSVP, QR mừng cưới, thiệp thôi nôi, sinh nhật.">
-    <meta name="keywords" content="thiệp cưới online là gì, thiệp cưới online giá bao nhiêu, cách làm thiệp cưới online, thiệp mời online, thiệp thôi nôi online, RSVP thiệp cưới">
+    <meta name="description" content="Giải đáp ${allItems.length} câu hỏi về thiệp cưới online: tính năng thiệp, cách gửi cho khách, RSVP, QR mừng cưới, thiệp thôi nôi, sinh nhật.">
+    <meta name="keywords" content="thiệp cưới online là gì, tính năng thiệp cưới online, cách làm thiệp cưới online, thiệp mời online, thiệp thôi nôi online, RSVP thiệp cưới">
     <meta name="author" content="Templexa Studio">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
     <meta name="theme-color" content="#6366F1">
@@ -95,7 +95,7 @@ const html = `<!DOCTYPE html>
 
     <meta property="og:type" content="article">
     <meta property="og:title" content="Câu Hỏi Thường Gặp Về Thiệp Cưới Online — Templexa">
-    <meta property="og:description" content="Thiệp cưới online giá bao nhiêu, làm mất bao lâu, gửi cho khách thế nào? ${allItems.length} câu trả lời ngắn gọn từ Templexa.">
+    <meta property="og:description" content="Thiệp cưới online có tính năng gì, làm mất bao lâu, gửi cho khách thế nào? ${allItems.length} câu trả lời ngắn gọn từ Templexa.">
     <meta property="og:image" content="${SITE}/assets/images/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -104,7 +104,7 @@ const html = `<!DOCTYPE html>
     <meta property="og:locale" content="vi_VN">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Câu Hỏi Thường Gặp Về Thiệp Cưới Online — Templexa">
-    <meta name="twitter:description" content="${allItems.length} câu trả lời ngắn gọn về thiệp cưới online: giá, thời gian, cách gửi, tính năng.">
+    <meta name="twitter:description" content="${allItems.length} câu trả lời ngắn gọn về thiệp cưới online: tính năng, thời gian, cách gửi.">
     <meta name="twitter:image" content="${SITE}/assets/images/og-image.png">
 
     <!-- FAQ Structured Data — sinh tự động từ assets/data/faq.json (node scripts/build-faq.js) -->
@@ -152,7 +152,7 @@ ${JSON.stringify(webpage, null, 4)}
                     <li><a href="nhac-cuoi.html">Nhạc cưới</a></li>
                     <li><a href="blogs/index.html">Blog</a></li>
                     <li><a href="tien-ich.html">Tiện ích</a></li>
-                    <li><a href="contact.html">Dịch vụ</a></li>
+                    <li><a href="contact.html">Liên hệ</a></li>
                 </ul>
             </nav>
             <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
@@ -185,7 +185,7 @@ ${JSON.stringify(webpage, null, 4)}
                 <a href="index.html">Trang chủ</a><span>/</span><span>Câu hỏi thường gặp</span>
             </nav>
             <h1 class="hero-reveal"><span class="gradient-text">Câu Hỏi Thường Gặp</span><br>Về Thiệp Cưới Online</h1>
-            <p class="hero-reveal">${allItems.length} câu trả lời ngắn gọn về giá, thời gian giao, cách gửi cho khách, RSVP, QR mừng cưới và các loại thiệp mời online của Templexa. Cập nhật ${faq.updated.split('-').reverse().join('/')}.</p>
+            <p class="hero-reveal">${allItems.length} câu trả lời ngắn gọn về tính năng, thời gian làm thiệp, cách gửi cho khách, RSVP, QR mừng cưới và các loại thiệp mời online của Templexa. Cập nhật ${faq.updated.split('-').reverse().join('/')}.</p>
             <div class="faq-toc hero-reveal">
                 ${toc}
             </div>
@@ -199,7 +199,7 @@ ${groupsHTML}
 
             <section class="faq-cta">
                 <h2>Chưa thấy câu trả lời bạn cần?</h2>
-                <p>Nhắn Zalo, Templexa phản hồi trong vài phút vào giờ làm việc — hoặc xem thử hơn 150 mẫu thiệp rồi đặt ngay.</p>
+                <p>Nhắn Zalo, Templexa phản hồi trong vài phút vào giờ làm việc — hoặc xem thử hơn 150 mẫu thiệp rồi liên hệ trao đổi.</p>
                 <div class="faq-cta-actions">
                     <a href="https://zalo.me/0334884895" target="_blank" rel="noopener" class="btn-terracotta">Chat Zalo 0334 884 895</a>
                     <a href="thiep-online.html" class="btn-gold-outline">Xem mẫu thiệp</a>
@@ -217,7 +217,7 @@ ${groupsHTML}
                     <a href="index.html" class="logo">
                         <img src="./assets/images/logo_v2.svg" alt="Templexa" class="logo-icon">
                     </a>
-                    <p>Thiệp cưới &amp; thiệp sự kiện online sang trọng, giao trong 24h. Kèm kho mẫu website cá nhân hoá cho riêng bạn.</p>
+                    <p>Trang giới thiệu mẫu thiệp cưới, thiệp sự kiện online và tính năng thiệp. Kèm kho mẫu website để xem demo trực tiếp.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Thiệp Cưới Online</h4>
@@ -249,17 +249,17 @@ ${groupsHTML}
                         <li><a href="products.html?category=e-commerce">E-commerce</a></li>
                         <li><a href="products.html?category=portfolio">Portfolio</a></li>
                         <li><a href="products.html?category=education">Giáo dục</a></li>
-                        <li><a href="contact.html#web-design">Gói thiết kế web</a></li>
+                        <li><a href="contact.html#web-design">Thiết kế web</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Hỗ Trợ &amp; Liên Hệ</h4>
                     <ul>
-                        <li><a href="contact.html#pricing-section">Bảng giá thiệp</a></li>
+                        <li><a href="contact.html#tinh-nang">Tính năng thiệp</a></li>
                         <li><a href="xem-ngay-cuoi-dep.html">Xem ngày cưới đẹp</a></li>
                         <li><a href="blogs/index.html">Blogs</a></li>
                         <li><a href="cau-hoi-thuong-gap.html">Câu hỏi thường gặp</a></li>
-                        <li><a href="contact.html#contactForm">Yêu cầu báo giá</a></li>
+                        <li><a href="contact.html#contactForm">Liên hệ trao đổi</a></li>
                         <li><a href="https://zalo.me/0334884895" target="_blank" rel="noopener">Zalo 0334 884 895</a></li>
                         <li><a href="mailto:templexa.contact@gmail.com">templexa.contact@gmail.com</a></li>
                         <li><a href="https://www.tiktok.com/@templexa" target="_blank" rel="noopener">TikTok @templexa</a></li>
@@ -291,13 +291,13 @@ console.log(`✓ ${PAGE}: ${faq.groups.length} nhóm, ${allItems.length} câu h�
 const INLINE = {
     'thiep-online.html': {
         title: 'Câu hỏi thường gặp về thiệp cưới online',
-        intro: 'Giải đáp nhanh về giá, thời gian giao, cách gửi và tính năng thiệp mời online của Templexa.',
+        intro: 'Giải đáp nhanh về tính năng, thời gian làm thiệp và cách gửi thiệp mời online của Templexa.',
         questions: [
             'Thiệp cưới online là gì?',
-            'Thiệp cưới online giá bao nhiêu?',
+            'Thiệp cưới online của Templexa có những tính năng nào?',
             'Làm thiệp cưới online mất bao lâu?',
             'Gửi thiệp cưới online cho khách bằng cách nào?',
-            'Có thiệp cưới online miễn phí không?',
+            'Xem mẫu thiệp cưới online ở đâu?',
             'Khách có cần cài app để xem thiệp online không?',
             'Thiệp thôi nôi, đầy tháng online có những gì?',
             'Link thiệp cưới online có thời hạn không?',
@@ -305,13 +305,13 @@ const INLINE = {
     },
     'index.html': {
         title: 'Câu hỏi thường gặp',
-        intro: 'Những điều cặp đôi hay hỏi trước khi đặt thiệp cưới online.',
+        intro: 'Những điều cặp đôi hay hỏi khi xem mẫu và tính năng thiệp cưới online.',
         questions: [
             'Thiệp cưới online là gì?',
-            'Thiệp cưới online giá bao nhiêu?',
+            'Thiệp cưới online của Templexa có những tính năng nào?',
             'Làm thiệp cưới online mất bao lâu?',
-            'Đặt thiệp cưới online cần chuẩn bị những gì?',
-            'Thiệp cưới online có phí duy trì hàng năm không?',
+            'Làm thiệp cưới online cần chuẩn bị những gì?',
+            'Link thiệp cưới online dùng được bao lâu?',
         ],
     },
     'xem-ngay-cuoi-dep.html': {
@@ -323,7 +323,7 @@ const INLINE = {
             'Kim lâu là gì và tính thế nào?',
             'Hoang ốc và tam tai khác nhau thế nào?',
             'Phạm kim lâu thì có cưới được không?',
-            'Chọn được ngày cưới rồi thì đặt thiệp thế nào?',
+            'Chọn được ngày cưới rồi thì làm thiệp thế nào?',
         ],
     },
 };

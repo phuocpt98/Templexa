@@ -335,7 +335,7 @@ ${faq.map(([q, a]) => `                    <details><summary>${esc(q)}</summary>
 
                 <h2 data-toc="skip">Lời cuối</h2>
                 <p>Tháng ${MONTH}/${YEAR} có ${days.length} ngày đẹp${excellentDays.length ? `, trong đó ${excellentDays.length} ngày xuất sắc (≥85 điểm)` : ''}. Bảng trên tính tự động từ engine xem ngày cưới của Templexa — cùng bộ luật với <a href="../xem-ngay-cuoi-dep.html">công cụ tra ngày</a> trên website.</p>
-                <p>Chốt ngày xong, bước tiếp theo là <a href="../thiep-cuoi.html">chọn mẫu thiệp cưới online</a> và gửi cho khách. Templexa có hơn 50 mẫu, giao trong 24h, có đếm ngược và xác nhận tham dự. <a href="../contact.html#pricing-section">Xem bảng giá</a> hoặc nhắn Zalo <strong>0334 884 895</strong> để được tư vấn.</p>
+                <p>Chốt ngày xong, bước tiếp theo là <a href="../thiep-cuoi.html">chọn mẫu thiệp cưới online</a> và gửi cho khách. Templexa giới thiệu hơn 50 mẫu có đếm ngược và xác nhận tham dự. <a href="../contact.html#tinh-nang">Xem tính năng</a> hoặc nhắn Zalo <strong>0334 884 895</strong> để trao đổi.</p>
                 <p><em>Nội dung dựa trên phong tục dân gian Việt Nam (sao hoàng đạo, 12 trực, tam nương, nguyệt kỵ), mang tính tham khảo. Ngày tốt nhất là ngày cả hai cùng sẵn sàng.</em></p>
 
                 <div class="bp-tags">
@@ -367,7 +367,7 @@ ${faq.map(([q, a]) => `                    <details><summary>${esc(q)}</summary>
                 </details>
                 <div class="bp-aside-card">
                     <h4>Thiệp cưới online</h4>
-                    <p>Chốt ngày rồi — gửi thiệp thôi! Hơn 50 mẫu có đếm ngược, bản đồ, xác nhận tham dự. Giao trong 24h.</p>
+                    <p>Chốt ngày rồi — gửi thiệp thôi! Hơn 50 mẫu có đếm ngược, bản đồ, xác nhận tham dự. Xem demo trực tiếp.</p>
                     <a class="bl-btn" href="../thiep-cuoi.html">Xem mẫu thiệp</a>
                 </div>
             </aside>

@@ -196,7 +196,7 @@ function copyHTML(l) {
         if (b.table) {
             const head = b.table.head.map((c) => `<th>${fill(c, l)}</th>`).join('');
             const rows = b.table.rows.map((r) => `                        <tr>${r.map((c) => `<td>${fill(c, l)}</td>`).join('')}</tr>`).join('\n');
-            return `                <div class="landing-tbl-scroll">\n                    <table class="landing-price-table">\n                        <thead><tr>${head}</tr></thead>\n                        <tbody>\n${rows}\n                        </tbody>\n                    </table>\n                </div>`;
+            return `                <div class="landing-tbl-scroll">\n                    <table class="landing-feature-table">\n                        <thead><tr>${head}</tr></thead>\n                        <tbody>\n${rows}\n                        </tbody>\n                    </table>\n                </div>`;
         }
         return `                <p>${fill(b.p, l)}</p>`;
     }).join('\n');
@@ -233,7 +233,7 @@ ${rel}
                 </ul>${postsBlock}
                 <h2>Hỗ trợ</h2>
                 <ul>
-                    <li><a href="contact.html#pricing-section">Bảng giá thiệp mời online</a></li>
+                    <li><a href="contact.html#tinh-nang">Tính năng thiệp mời online</a></li>
                     <li><a href="cau-hoi-thuong-gap.html">Câu hỏi thường gặp</a></li>
                 </ul>
             </aside>
@@ -371,7 +371,7 @@ function build(l) {
     // FAQ chỉ giữ trên hub — 12 landing dùng chung 1 bộ FAQ sẽ thành nội dung lặp
     html = must(html, /\n    <!-- FAQ-LD:START -->[\s\S]*?<!-- FAQ-LD:END -->\n/, '\n', 'FAQ-LD');
     html = must(html, /\n    <!-- FAQ:START[\s\S]*?<!-- FAQ:END -->\n/, '\n', 'FAQ section');
-    // Khối "Cẩm nang trước khi đặt thiệp" chỉ có trên hub — landing dùng field posts riêng trong aside
+    // Khối cẩm nang chỉ có trên hub — landing dùng field posts riêng trong aside
     html = must(html, /\n    <!-- HUB-BLOGS:START[\s\S]*?<!-- HUB-BLOGS:END -->\n/, '\n', 'HUB-BLOGS section');
 
     // ── body ──

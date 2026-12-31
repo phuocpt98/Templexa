@@ -82,7 +82,7 @@ const landingHref = (slug) => slug + '.html';
     });
     Object.assign(SEO['products']['e-commerce'], {
         h1: 'Mẫu <span class="gradient-text">Website Bán Hàng</span><br>Giao Diện E-commerce',
-        intro: 'Giao diện website bán hàng online: trang danh mục, chi tiết sản phẩm, giỏ hàng và thanh toán. Xem demo trực tiếp trước khi đặt.',
+        intro: 'Giao diện website bán hàng online: trang danh mục, chi tiết sản phẩm và giỏ hàng. Xem demo trực tiếp, liên hệ trao đổi khi muốn làm riêng.',
     });
     Object.assign(SEO['products'].portfolio, {
         h1: 'Mẫu <span class="gradient-text">Website Portfolio</span><br>Hồ Sơ Năng Lực Cá Nhân',
@@ -741,9 +741,6 @@ const landingHref = (slug) => slug + '.html';
         var categoryLabel = CATEGORIES.find(function (c) { return c.id === product.category; });
         categoryLabel = categoryLabel ? categoryLabel.label : product.category;
 
-        var priceClass = product.price === 'free' ? 'free' : 'paid';
-        var priceLabel = product.price === 'free' ? 'FREE' : product.price;
-
         var featuresHTML = (product.features || []).map(function (f) {
             return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>' + f + '</li>';
         }).join('');
@@ -792,7 +789,7 @@ const landingHref = (slug) => slug + '.html';
         var customBtn = isFreeProduct
             ? '<a href="https://zalo.me/0334884895" target="_blank" rel="noopener" class="btn-custom">Liên hệ Zalo — thiết kế riêng</a>'
             : product.type === 'invitation'
-            ? '<a href="contact.html#pricing-section" class="btn-custom">Bảng giá dịch vụ</a>'
+            ? '<a href="contact.html#tinh-nang" class="btn-custom">Tính năng & liên hệ</a>'
             : '<a href="contact.html" class="btn-custom">Yêu cầu tùy chỉnh</a>';
 
         popupBody.innerHTML =
@@ -810,7 +807,6 @@ const landingHref = (slug) => slug + '.html';
                     variantsHTML +
                 '</div>' +
                 '<div class="popup-sidebar">' +
-                    (priceLabel ? '<span class="price-badge ' + priceClass + '">' + priceLabel + '</span>' : '') +
                     (isFreeProduct
                         ? '<button class="btn-primary" id="popupBtnGetTemplate">Tạo QR ngay <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>'
                         // Nhắn Facebook Page (ref = mẫu đang xem → Page biết khách hỏi mẫu nào)
@@ -915,7 +911,7 @@ const landingHref = (slug) => slug + '.html';
     // ── Main render ─────────────────────────────
     // ── Update nav "Dịch Vụ" link based on type ──
     function updateServiceNavLink() {
-        var href = currentType === 'invitation' ? 'contact.html#pricing-section' : 'contact.html';
+        var href = currentType === 'invitation' ? 'contact.html#tinh-nang' : 'contact.html';
         document.querySelectorAll('.nav-menu a').forEach(function (a) {
             if (a.textContent.trim() === 'Dịch Vụ') a.href = href;
         });

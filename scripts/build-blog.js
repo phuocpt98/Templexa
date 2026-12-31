@@ -235,7 +235,7 @@ ${gridPosts.map(p => cardHtml(p).split('\n').map(l => '                ' + l).jo
 
             <section class="bl-cta">
                 <h2>Đọc xong rồi, tới lúc gửi thiệp?</h2>
-                <p>Thiệp cưới online Templexa có đếm ngược, bản đồ, xác nhận tham dự và sổ lưu bút — giao trong 24h, từ 150.000đ. Gửi qua Zalo là khách nhận được ngay.</p>
+                <p>Templexa giới thiệu mẫu thiệp cưới online có đếm ngược, bản đồ, xác nhận tham dự và sổ lưu bút. Xem demo trực tiếp, ưng mẫu nào thì liên hệ trao đổi.</p>
                 <div class="bl-cta-actions">
                     <a class="bl-btn" href="../thiep-cuoi.html">Xem mẫu thiệp cưới</a>
                     <a class="bl-btn bl-btn--ghost" href="../xem-ngay-cuoi-dep.html">Xem ngày cưới đẹp</a>
@@ -337,7 +337,7 @@ function headerHtml(rel, active) {
                     <li><a href="${rel}nhac-cuoi.html"${a('nhac')}>Nhạc cưới</a></li>
                     <li><a href="${rel}blogs/index.html"${a('blogs')}>Blog</a></li>
                     <li><a href="${rel}tien-ich.html"${a('tien-ich')}>Tiện ích</a></li>
-                    <li><a href="${rel}contact.html"${a('contact')}>Dịch vụ</a></li>
+                    <li><a href="${rel}contact.html"${a('contact')}>Liên hệ</a></li>
                 </ul>
             </nav>
             <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode">
@@ -371,7 +371,7 @@ function footerHtml(rel) {
                     <a href="${rel}" class="logo">
                         <img src="${rel}assets/images/logo_v2.svg" alt="Templexa" class="logo-icon">
                     </a>
-                    <p>Thiệp cưới &amp; thiệp sự kiện online sang trọng, giao trong 24h. Kèm kho mẫu website cá nhân hoá cho riêng bạn.</p>
+                    <p>Trang giới thiệu mẫu thiệp cưới, thiệp sự kiện online và tính năng thiệp. Kèm kho mẫu website để xem demo trực tiếp.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Thiệp Cưới Online</h4>
@@ -403,17 +403,17 @@ function footerHtml(rel) {
                         <li><a href="${rel}products.html?category=e-commerce">E-commerce</a></li>
                         <li><a href="${rel}products.html?category=portfolio">Portfolio</a></li>
                         <li><a href="${rel}products.html?category=education">Giáo dục</a></li>
-                        <li><a href="${rel}contact.html#web-design">Gói thiết kế web</a></li>
+                        <li><a href="${rel}contact.html#web-design">Thiết kế web</a></li>
                     </ul>
                 </div>
                 <div class="footer-col">
                     <h4>Hỗ Trợ &amp; Liên Hệ</h4>
                     <ul>
-                        <li><a href="${rel}contact.html#pricing-section">Bảng giá thiệp</a></li>
+                        <li><a href="${rel}contact.html#tinh-nang">Tính năng thiệp</a></li>
                         <li><a href="${rel}xem-ngay-cuoi-dep.html">Xem ngày cưới đẹp</a></li>
                         <li><a href="${rel}blogs/index.html">Blogs</a></li>
                         <li><a href="${rel}cau-hoi-thuong-gap.html">Câu hỏi thường gặp</a></li>
-                        <li><a href="${rel}contact.html#contactForm">Yêu cầu báo giá</a></li>
+                        <li><a href="${rel}contact.html#contactForm">Liên hệ trao đổi</a></li>
                         <li><a href="https://zalo.me/0334884895" target="_blank" rel="noopener">Zalo 0334 884 895</a></li>
                         <li><a href="mailto:templexa.contact@gmail.com">templexa.contact@gmail.com</a></li>
                         <li><a href="https://www.tiktok.com/@templexa" target="_blank" rel="noopener">TikTok @templexa</a></li>

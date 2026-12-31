@@ -195,7 +195,6 @@ const ld = [
         'description': 'Công cụ tra ngày cưới đẹp theo âm lịch Việt Nam: kim lâu, hoang ốc, tam tai, ngày hoàng đạo và 12 trực.',
         'datePublished': PUBLISHED,
         'dateModified': TODAY_ISO,
-        'offers': { '@type': 'Offer', 'price': '0', 'priceCurrency': 'VND' },
         'publisher': { '@type': 'Organization', 'name': 'Templexa', 'url': `${SITE}/` },
     },
     {
