@@ -1,0 +1,15 @@
+// Tìm đường đi bộ trên lưới 0,25 m, né mọi vật cản (kể cả ở khu chưa dựng). Dùng cho "Chỉ đường" trên bản đồ.
+const O=.25,SAT=.32,THOANG=.62; // cạnh ô, sát nhất, khoảng thoáng muốn giữ
+function xa(v,x,z){const dx=x-v.x,dz=z-v.z;if(v.kieu==='tron')return Math.hypot(dx,dz)-v.r;const c=Math.cos(v.xoay||0),s=Math.sin(v.xoay||0),a=Math.abs(dx*c-dz*s)-v.rx,b=Math.abs(dx*s+dz*c)-v.rz;return a>0&&b>0?Math.hypot(a,b):Math.max(a,b)}
+export function taoTimDuong(vatCan,bien){
+  const W=Math.floor((bien.x1-bien.x0)/O)+1,H=Math.floor((bien.z1-bien.z0)/O)+1,gia=new Float32Array(W*H).fill(1),X=i=>bien.x0+(i%W)*O,Z=i=>bien.z0+((i/W)|0)*O;
+  for(const v of vatCan){const r=(v.kieu==='tron'?v.r:Math.hypot(v.rx,v.rz))+THOANG,a=Math.max(0,Math.floor((v.x-r-bien.x0)/O)),b=Math.min(W-1,Math.ceil((v.x+r-bien.x0)/O)),c=Math.max(0,Math.floor((v.z-r-bien.z0)/O)),d=Math.min(H-1,Math.ceil((v.z+r-bien.z0)/O));
+    for(let j=c;j<=d;j++)for(let i=a;i<=b;i++){const k=j*W+i,l=xa(v,X(k),Z(k));if(l<SAT)gia[k]=0;else if(l<THOANG&&gia[k])gia[k]=Math.max(gia[k],1+(THOANG-l)*6)}}
+  const gan=(x,z)=>{const ci=Math.round((x-bien.x0)/O),cj=Math.round((z-bien.z0)/O);let tot=-1,d=1e9;for(let j=cj-8;j<=cj+8;j++)for(let i=ci-8;i<=ci+8;i++){if(i<0||j<0||i>=W||j>=H)continue;const k=j*W+i;if(!gia[k])continue;const l=Math.hypot(X(k)-x,Z(k)-z);if(l<d){d=l;tot=k}}return tot};
+  const thang=(a,b)=>{const x0=X(a),z0=Z(a),x1=X(b),z1=Z(b),n=Math.ceil(Math.hypot(x1-x0,z1-z0)/(O*.5));for(let i=0;i<=n;i++){const k=Math.round((z0+(z1-z0)*i/n-bien.z0)/O)*W+Math.round((x0+(x1-x0)*i/n-bien.x0)/O);if(!gia[k]||gia[k]>1.9)return false}return true};
+  /** Trả mảng điểm {x,z} hoặc null nếu không có đường. */
+  return function tim(tu,den){const s=gan(tu.x,tu.z),e=gan(den.x,den.z);if(s<0||e<0)return null;const g=new Float32Array(W*H).fill(Infinity),cha=new Int32Array(W*H).fill(-1),dong=[],f=new Float32Array(W*H);
+    const uoc=k=>Math.hypot(X(k)-X(e),Z(k)-Z(e))/O,len=i=>{const k=dong[i];while(i){const p=(i-1)>>1;if(f[dong[p]]<=f[k])break;dong[i]=dong[p];i=p}dong[i]=k},xuong=()=>{const k=dong[0],c=dong.pop();if(!dong.length)return k;let i=0;for(;;){let j=2*i+1;if(j>=dong.length)break;if(j+1<dong.length&&f[dong[j+1]]<f[dong[j]])j++;if(f[dong[j]]>=f[c])break;dong[i]=dong[j];i=j}dong[i]=c;return k};
+    const xong=new Uint8Array(W*H);g[s]=0;f[s]=uoc(s);dong.push(s);while(dong.length){const k=xuong();if(k===e)break;if(xong[k])continue;xong[k]=1;const i=k%W,j=(k/W)|0;
+      for(let dj=-1;dj<2;dj++)for(let di=-1;di<2;di++){if(!di&&!dj)continue;const a=i+di,b=j+dj;if(a<0||b<0||a>=W||b>=H)continue;const q=b*W+a;if(!gia[q]||xong[q]||(di&&dj&&(!gia[j*W+a]||!gia[b*W+i])))continue;const m=g[k]+(di&&dj?1.4142:1)*gia[q];if(m<g[q]){g[q]=m;cha[q]=k;f[q]=m+uoc(q);dong.push(q);len(dong.length-1)}}}
+    if(g[e]===Infinity)return null;const d=[];for(let k=e;k>=0;k=cha[k])d.push(k);d.reverse();const ra=[d[0]];for(let i=0;i<d.length-1;){let j=Math.min(d.length-1,i+90);while(j>i+1&&!thang(d[i],d[j]))j--;ra.push(d[j]);i=j}return ra.map(k=>({x:X(k),z:Z(k)}))}}
